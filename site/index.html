@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · 漫剧视频 · 配音克隆 · PyTorch</title>
-  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：国内免代理直下安全脚本，内置 16 篇带高清流程图解的高频报错修复指南，全面覆盖 Ollama、ComfyUI、Wan2.2 漫剧视频生成、GPT-SoVITS/CosyVoice 声音克隆、InsightFace 角色一致、RTX 50 系 sm_120 与 Cherry Studio 知识库。">
-  <meta name="keywords" content="Windows本地AI排错,AI漫剧本地部署,Wan2.2 Triton SageAttention,ComfyUI漫剧视频黑屏OOM,FFmpeg VHS没声音,InsightFace VC++14.0,GPT-SoVITS CosyVoice cudnn pynini,HF_ENDPOINT镜像,NumPy 2.x冲突,Ollama C盘迁移,RTX 5090 sm_120,Cherry Studio Embedding">
+  <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · 漫剧视频 · 数字人口播 · AI编程 MCP</title>
+  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：国内免代理直下安全脚本，内置 20 篇带高清矢量图解的高频报错指南，全面覆盖 Ollama、ComfyUI、Wan2.2 漫剧视频、GPT-SoVITS/CosyVoice 声音克隆、数字人口播 Docker/WSL2、Cursor/Claude Code/OpenClaw MCP 与 RTX 50 系 sm_120。">
+  <meta name="keywords" content="Windows本地AI排错,AI漫剧本地部署,Wan2.2 Triton SageAttention,数字人口播MuseTalk dlib,HeyGem Docker WSL2显卡直通,Cursor Claude Code MCP spawn npx ENOENT,OpenClaw PowerShell禁止运行脚本,Git Bash路径,GPT-SoVITS CosyVoice pynini,RTX 5090 sm_120,Ollama C盘迁移">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/">
 
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Windows Local AI Fix">
   <meta property="og:title" content="Windows 本地 AI 环境排错与工具箱（国内免代理直下）">
-  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 16 篇带高清图解的高频报错修复方案：覆盖 Ollama、ComfyUI、AI 漫剧视频、声音克隆配音、RTX 50 系 PyTorch/CUDA 与 Cherry Studio。">
+  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 20 篇带高清图解的高频报错指南：覆盖 Ollama、ComfyUI、漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch。">
   <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/">
 
   <!-- FAQPage Structured Data -->
@@ -149,6 +149,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "运行 setx HF_ENDPOINT \"https://hf-mirror.com\" 与 setx HF_HUB_ENABLE_HF_TRANSFER \"1\" 开启国内镜像高速下载，或使用 modelscope download 魔搭 CLI；遇到 NumPy 2.x 依赖崩溃执行 pip install \"numpy<2\" --force-reinstall，并确保各 AI 工具使用独立虚拟环境。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib 或对口型不同步怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "使用 Python 3.10 独立 Conda 环境通过 conda install -c conda-forge dlib cmake 跳过源码编译并安装 onnxruntime-gpu；推理前用 FFmpeg 将原始底片转为固定 25fps yuv420p、音频转为 16kHz 单声道 WAV，即可根治口型漂移。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新或 GPU 显卡直通失败怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "管理员 PowerShell 执行 wsl --update 与 wsl --set-default-version 2，更新宿主机新版 NVIDIA 驱动（无需在 WSL 内重装 Linux 驱动），用 docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi 验证直通；并在 Docker Desktop Settings 中把 Disk image location 迁至 D 盘防 C 盘爆满。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[AI编程/MCP] Windows 配置 Cursor / Claude Code / Antigravity 的 MCP Server 报错 spawn npx ENOENT 怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 下 npx 实际是 npx.cmd，MCP JSON 不能照搬 macOS 写法，必须把 command 改为 \"cmd\"、args 改为 [\"/c\", \"npx\", \"-y\", ...]；同时执行 npm config set registry https://registry.npmmirror.com 切换国内镜像并提前在终端跑一遍预缓存。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[AI编程/Agent] Windows 跑 Claude Code / OpenClaw 报错 PowerShell 禁止运行脚本、缺 Git Bash 或中文乱码怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "执行 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser 安全放行当前用户脚本；用 setx CLAUDE_CODE_GIT_BASH_PATH 指向本机 Git\\bin\\bash.exe；并将终端切至 UTF-8（chcp 65001）或安装 PowerShell 7（pwsh）彻底根治中文乱码。"
         }
       }
     ]
@@ -1048,7 +1080,7 @@
         <div class="hero-eyebrow">纯官方合规思路 · 零外部依赖国内秒开 · 脚本开源可审查</div>
         <h1>Windows 本地 AI 环境排错与工具箱</h1>
         <p class="hero-desc">
-          专为 Windows 独显/本地部署用户整理：免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、AI 漫剧视频生成、声音克隆配音、CUDA / PyTorch 与 Cherry Studio 16 大高频疑难，全篇配高清流程图解与一键复制命令。
+          专为 Windows 独显/本地部署与 AI 编程用户整理：免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、AI 漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch 20 大高频疑难，全篇配高清矢量图解。
         </p>
 
         <div class="search-wrap">
@@ -1058,7 +1090,7 @@
             class="search-input"
             type="search"
             autocomplete="off"
-            placeholder="输入中文关键词或粘贴英文报错，如：sm_120、triton、InsightFace、pynini、CUDA out of memory、FFmpeg..."
+            placeholder="输入中文关键词或粘贴英文报错，如：spawn npx、禁止运行脚本、dlib、WSL、triton、sm_120、OLLAMA_MODELS..."
             aria-label="搜索本地 AI 报错方案"
           >
           <button id="clearSearchBtn" class="search-clear" type="button">清空</button>
@@ -1067,12 +1099,12 @@
         <div class="quick-tags" aria-label="高频报错快捷词">
           <span>高频速查：</span>
           <button class="quick-tag" type="button" data-query="triton">漫剧 Triton/Sage</button>
-          <button class="quick-tag" type="button" data-query="InsightFace">角色一致 InsightFace</button>
-          <button class="quick-tag" type="button" data-query="pynini">配音 pynini/cuDNN</button>
-          <button class="quick-tag" type="button" data-query="ffmpeg">FFmpeg 无声</button>
+          <button class="quick-tag" type="button" data-query="dlib">数字人 dlib/25fps</button>
+          <button class="quick-tag" type="button" data-query="WSL">Docker GPU/WSL2</button>
+          <button class="quick-tag" type="button" data-query="spawn npx">MCP npx ENOENT</button>
+          <button class="quick-tag" type="button" data-query="禁止运行脚本">Claude/OpenClaw</button>
           <button class="quick-tag" type="button" data-query="sm_120">RTX 50系 sm_120</button>
-          <button class="quick-tag" type="button" data-query="OLLAMA_MODELS">OLLAMA_MODELS</button>
-          <button class="quick-tag" type="button" data-query="HF_ENDPOINT">HF 下载超时</button>
+          <button class="quick-tag" type="button" data-query="pynini">配音 pynini/cuDNN</button>
         </div>
       </div>
     </section>
@@ -1130,15 +1162,15 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">16 大高频报错实操排查库（全篇配高清矢量图解）</h2>
-            <p class="section-sub">覆盖大模型、生图、漫剧视频、声音克隆与角色一致性；点击卡片展开图解与命令，点图解可全屏放大。</p>
+            <h2 class="section-title">20 大高频报错实操排查库（全篇配高清矢量图解）</h2>
+            <p class="section-sub">覆盖大模型、生图、漫剧视频、声音克隆、数字人口播与 AI 编程 MCP；点击卡片展开图解与命令，点图解可全屏放大。</p>
           </div>
         </div>
 
         <div class="toolbar">
           <div id="categoryTabs" class="tabs" role="tablist" aria-label="报错分类筛选"></div>
           <div class="toolbar-actions">
-            <span id="resultCount">共 16 条方案</span>
+            <span id="resultCount">共 20 条方案</span>
             <button id="toggleAllBtn" class="text-btn" type="button">展开全部</button>
           </div>
         </div>
@@ -1207,6 +1239,8 @@
       { id: "all", label: "全部" },
       { id: "漫剧 & 视频", label: "漫剧 & 视频" },
       { id: "配音 & 角色一致", label: "配音 & 角色一致" },
+      { id: "数字人口播", label: "数字人口播" },
+      { id: "AI编程 & MCP", label: "AI编程 & MCP" },
       { id: "Ollama", label: "Ollama" },
       { id: "ComfyUI", label: "ComfyUI" },
       { id: "CUDA & PyTorch", label: "CUDA & PyTorch" },
@@ -1727,6 +1761,126 @@
           }
         ],
         verify: "新终端输出 HF_ENDPOINT=https://hf-mirror.com，python -c \"import numpy; print(numpy.__version__)\" 显示 1.26.x，权重满速下载且各工具独立启动无冲突。"
+      },
+      {
+        id: "17",
+        category: "数字人口播",
+        title: "[数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib / mediapipe 或对口型卡顿不同步",
+        image: "./images/fix-17-digital-human-lipsync.svg",
+        imageCaption: "图解：数字人口播装库零编译（Conda dlib）与 25fps + 16kHz 口型防漂移标准预处理",
+        errorSnippet: "Failed building wheel for dlib / CMake must be installed / 对口型嘴型延迟漂移",
+        brief: "锁定 Python 3.10 + Conda 预编译通道秒装 dlib 与 onnxruntime-gpu；推理前必用 FFmpeg 将底片统一为 25fps + 16kHz 单声道。",
+        symptoms: [
+          "安装 MuseTalk / LivePortrait / LatentSync 时 pip 编译 dlib 失败报缺 CMake，或 Python 3.13+ 找不到 mediapipe。",
+          "数字人口播成片嘴型越到后面越慢半拍、头部抽搐或尾段静音。"
+        ],
+        causes: [
+          "dlib 在 Windows 直接 pip 编译门槛极高，需走 conda-forge 预编译包；mediapipe 需锁定 Python 3.10。",
+          "手机拍的 29.97/60fps 可变帧率（VFR）底片与非 16kHz 音频直接喂给对口型模型必致时序漂移。"
+        ],
+        steps: [
+          {
+            label: "PowerShell / Conda — 1. Python 3.10 独立环境零编译秒装 dlib + mediapipe + GPU ONNX",
+            code: "conda create -n digital_human python=3.10 -y\nconda activate digital_human\nconda install -y -c conda-forge dlib cmake\npip install mediapipe onnxruntime-gpu"
+          },
+          {
+            label: "PowerShell — 2. 推理前必做：FFmpeg 强制标准化为 25fps CFR 底片 + 16kHz 单声道音频",
+            code: "ffmpeg -i raw_avatar.mp4 -r 25 -c:v libx264 -pix_fmt yuv420p -an avatar_25fps.mp4\nffmpeg -i raw_voice.mp3 -ar 16000 -ac 1 -c:a pcm_s16le voice_16k.wav"
+          },
+          {
+            label: "PowerShell — 3. 校验 dlib、mediapipe 与 GPU 推理加速就绪",
+            code: "python -c \"import dlib, mediapipe, onnxruntime as ort; print('dlib:', dlib.__version__, 'GPU:', 'CUDAExecutionProvider' in ort.get_available_providers())\""
+          }
+        ],
+        verify: "检测输出 dlib 版本且 GPU 为 True，用预处理后的 25fps 底片与 16kHz 音频跑出 10 秒口播，口型严丝合缝无漂移。"
+      },
+      {
+        id: "18",
+        category: "数字人口播",
+        title: "[数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满",
+        image: "./images/fix-18-docker-wsl-gpu.svg",
+        imageCaption: "图解：Windows 本地数字人 Docker WSL2 内核升级、容器 GPU 直通实测与数据盘迁出 C 盘",
+        errorSnippet: "WSL 2 requires an update / could not select device driver \"\" with capabilities: [[gpu]]",
+        brief: "管理员更新 WSL2 内核，宿主机升级 NVIDIA 驱动实测容器 nvidia-smi 直通，并把 Docker 虚拟磁盘迁至 D 盘防爆盘。",
+        symptoms: [
+          "安装 Docker Desktop 跑 HeyGem / Duix 数字人或 Dify 时报 WSL 2 installation is incomplete 或无法调用 GPU。",
+          "拉完数字人容器镜像后 C 盘瞬间蒸发 30~80GB（docker_data.vhdx 撑爆系统盘）。"
+        ],
+        causes: [
+          "WSL2 内核过旧或未勾选 Use the WSL 2 based engine；宿主机 NVIDIA 驱动版本过旧（注意切勿在 WSL 内部重复装 Linux 驱动）。",
+          "Docker Desktop 默认把镜像虚拟磁盘放在 C 盘 %LOCALAPPDATA%\\Docker\\wsl。"
+        ],
+        steps: [
+          {
+            label: "管理员 PowerShell — 1. 一键升级 WSL2 内核并设为默认版本 2",
+            code: "wsl --update\nwsl --set-default-version 2\nwsl --status"
+          },
+          {
+            label: "PowerShell — 2. 官方命令实测 Docker 容器已成功直通宿主机 NVIDIA 独显",
+            code: "docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi"
+          }
+        ],
+        verify: "wsl --status 显示默认版本 2，容器内 nvidia-smi 清晰打印本机显卡型号，并在 Docker Desktop → Settings → Resources → Advanced 中将 Disk image location 迁移至 D:\\DockerData。"
+      },
+      {
+        id: "19",
+        category: "AI编程 & MCP",
+        title: "[AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时",
+        image: "./images/fix-19-mcp-npx-windows.svg",
+        imageCaption: "图解：Windows MCP 配置必须改用 cmd /c 包装 npx 并切换国内 npmmirror 镜像",
+        errorSnippet: "Error: spawn npx ENOENT / MCP error -32000: Connection closed / npm ETIMEDOUT",
+        brief: "Windows 下 npx 是 .cmd 脚本，不能照搬 macOS 的 \"command\": \"npx\"，必须改用 cmd /c 包装并切国内 npmmirror 镜像。",
+        symptoms: [
+          "在 Cursor、Claude Code 或 Antigravity 粘贴官方文档 MCP JSON 后一直红灯，报 spawn npx ENOENT 或 Connection closed。",
+          "首次启动 npx -y 卡住 60 秒后报超时失败。"
+        ],
+        causes: [
+          "Windows 子进程直接 spawn \"npx\" 无法识别 npx.cmd，必须用 \"command\": \"cmd\", \"args\": [\"/c\", \"npx\", \"-y\", ...]。",
+          "未安装 Node.js LTS / uvx，或国内直连官方 npmjs 仓库下载慢触发 MCP 握手超时。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 补齐 Node.js LTS 与 uv（提供 npx / uvx）并切国内阿里云 npm 镜像",
+            code: "winget install --id OpenJS.NodeJS.LTS -e --source winget\nwinget install --id astral-sh.uv -e --source winget\nnpm config set registry https://registry.npmmirror.com"
+          },
+          {
+            label: "JSON — 2. Windows 专用 MCP 配置标准写法（替换原 \"command\": \"npx\"）",
+            code: "{\n  \"mcpServers\": {\n    \"example-server\": {\n      \"command\": \"cmd\",\n      \"args\": [\"/c\", \"npx\", \"-y\", \"@modelcontextprotocol/server-filesystem\", \"D:\\\\Work\"]\n    }\n  }\n}"
+          }
+        ],
+        verify: "npm config get registry 输出 https://registry.npmmirror.com/，在终端先预跑一次 npx -y 包名缓存后重启编辑器，MCP 面板状态变绿 Connected。"
+      },
+      {
+        id: "20",
+        category: "AI编程 & MCP",
+        title: "[AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码",
+        image: "./images/fix-20-agent-ps-gitbash.svg",
+        imageCaption: "图解：Claude Code 与 OpenClaw 的 PowerShell 脚本策略放行、Git Bash 绑定与 UTF-8 乱码根治",
+        errorSnippet: "无法加载文件 xxx.ps1，因为在此系统上禁止运行脚本 / requires git-bash / 中文输出乱码",
+        brief: "用 CurrentUser 级别 RemoteSigned 安全放行脚本、自动写入 CLAUDE_CODE_GIT_BASH_PATH，并切换 UTF-8 或 PowerShell 7 告别乱码。",
+        symptoms: [
+          "安装完 Claude Code / OpenClaw 后敲命令报 PSSecurityException：在此系统上禁止运行脚本。",
+          "提示 Claude Code on Windows requires git-bash，或终端交互/日志中文全变乱码。"
+        ],
+        causes: [
+          "Windows 默认 PowerShell 执行策略为 Restricted，会拦截 npm 全局生成的 .ps1 入口脚本。",
+          "Git 安装在自定义目录导致找不到 bash.exe；旧版 PowerShell 5.1 默认 GBK 编码与 Agent UTF-8 冲突。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 安全放行当前用户本地脚本（免管理员权限、不降全局安全）",
+            code: "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force\nGet-ExecutionPolicy -Scope CurrentUser"
+          },
+          {
+            label: "PowerShell — 2. 自动定位本机 Git bash.exe 并永久写入环境变量",
+            code: "$gitExe = (Get-Command git -ErrorAction Stop).Source\n$bashPath = Join-Path (Split-Path (Split-Path $gitExe -Parent) -Parent) \"bin\\bash.exe\"\nif (Test-Path $bashPath) { setx CLAUDE_CODE_GIT_BASH_PATH \"$bashPath\"; Write-Host \"已绑定:\" $bashPath }"
+          },
+          {
+            label: "PowerShell — 3. 统一当前终端为 UTF-8（推荐顺手用 winget 升级 PowerShell 7）",
+            code: "chcp 65001 > $null\n[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)\nwinget install --id Microsoft.PowerShell -e --source winget"
+          }
+        ],
+        verify: "Get-ExecutionPolicy -Scope CurrentUser 返回 RemoteSigned，重开终端后 Claude Code / OpenClaw 正常启动，命令输出与中文日志全部清晰无乱码。"
       }
     ];
 

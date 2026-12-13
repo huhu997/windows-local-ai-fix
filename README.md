@@ -1,6 +1,6 @@
 # Windows Local AI Fix — Windows 本地 AI 环境排错与工具箱
 
-面向 Windows 用户的本地 AI（Ollama / ComfyUI / 漫剧视频生成 / 声音克隆配音 / CUDA & PyTorch / Cherry Studio）开源排错工具箱与图文报错知识库。
+面向 Windows 用户的本地 AI（Ollama / ComfyUI / 漫剧视频 / 配音克隆 / 数字人口播 / AI 编程 MCP / CUDA & PyTorch / Cherry Studio）开源排错工具箱与图文报错知识库。
 
 - **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://windows-local-ai-fix.pages.dev`
 - **GitHub 开源仓库**：`https://github.com/huhu997/windows-local-ai-fix`
@@ -13,7 +13,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显用户最常踩的 **16 个坑**（覆盖大模型、生图、漫剧视频、声音克隆、角色一致性与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **20 个坑**（覆盖大模型、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 16 大高频报错排查直达表（`docs/`，全篇配高清图解）
+## 20 大高频报错排查直达表（`docs/`，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -49,6 +49,10 @@
 | 14 | `配音/角色` | 跑 Flux / PuLID / IP-Adapter 装 `InsightFace` 报错缺 `VC++ 14.0` 或 ONNX 退回 CPU | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#comic-insightface-pulid) |
 | 15 | `配音/角色` | GPT-SoVITS / CosyVoice / IndexTTS 漫剧配音报错缺 `cudnn`/`cublas64_12.dll` 或 `pynini` 编译失败 | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#voice-clone-cudnn-pynini) |
 | 16 | `Python/Git` | HuggingFace 下载权重超时 `MaxRetryError` 与 `NumPy 2.x` 多工具依赖冲突一键修复 | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#hf-mirror-numpy-fix) |
+| 17 | `数字人` | MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 `dlib`/`mediapipe` 或对口型卡顿不同步 | [digital-human-fixes.md](./docs/digital-human-fixes.md#digital-human-lipsync) |
+| 18 | `数字人` | 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满 | [digital-human-fixes.md](./docs/digital-human-fixes.md#digital-human-wsl-docker) |
+| 19 | `AI编程/MCP` | Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 `spawn npx ENOENT` / 连接超时 | [ai-coding-mcp-fixes.md](./docs/ai-coding-mcp-fixes.md#ai-coding-mcp-npx) |
+| 20 | `AI编程/MCP` | Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码 | [ai-coding-mcp-fixes.md](./docs/ai-coding-mcp-fixes.md#ai-coding-ps-gitbash) |
 
 ---
 
@@ -59,9 +63,9 @@ windows-local-ai-fix/
 ├── .gitattributes          # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
 ├── README.md               # 项目总览与排错直达索引
 ├── scripts/                # 3 个 Windows 排错脚本 + Issue 批量发布脚本
-├── docs/                   # 6 份深度排错文档（覆盖 16 大高频报错，全篇配图解）
-├── issues/                 # 16 条结构化 SEO GitHub Issue 模板数据
-└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 16 张高清 SVG 图解）
+├── docs/                   # 8 份深度排错文档（覆盖 20 大高频报错，全篇配图解）
+├── issues/                 # 20 条结构化 SEO GitHub Issue 模板数据
+└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 20 张高清 SVG 图解）
 ```
 
 ---

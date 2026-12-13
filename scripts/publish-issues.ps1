@@ -51,6 +51,8 @@ $labelMeta = @{
     "Python/Git"   = @{ Color = "006B75"; Description = "Windows Python、pip 镜像、HF 下载与 Git 环境排查" }
     "漫剧/视频"     = @{ Color = "C2185B"; Description = "AI 漫剧、Wan2.2/Hunyuan 视频生成、Triton 与 FFmpeg 排查" }
     "配音/角色"     = @{ Color = "8B5CF6"; Description = "GPT-SoVITS/CosyVoice 声音克隆与 InsightFace/PuLID 角色一致排查" }
+    "数字人"        = @{ Color = "0284C7"; Description = "MuseTalk/LivePortrait/HeyGem 数字人口播、唇形同步与 Docker GPU 排查" }
+    "AI编程/MCP"    = @{ Color = "0F766E"; Description = "Cursor/Claude Code/OpenClaw MCP Server、PowerShell 与 Git Bash 排查" }
 }
 
 $requiredLabels = New-Object System.Collections.Generic.HashSet[string]

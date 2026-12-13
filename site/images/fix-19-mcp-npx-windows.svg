@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Windows MCP Server 报错 spawn npx ENOENT 与 cmd /c 包装修复图解">
+  <defs>
+    <marker id="arr-19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #19</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">Windows 配置 MCP（Cursor / Claude Code / Antigravity）spawn npx 修复</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">Windows 下 npx 是 .cmd 脚本，不能照搬 macOS 写法！必须用 cmd /c 包装 + 切换国内 npmmirror 镜像。</text>
+
+  <!-- Left: macOS/Linux wrong on Win -->
+  <rect x="24" y="84" width="382" height="186" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+  <rect x="24" y="84" width="382" height="34" rx="10" fill="#fee2e2"/>
+  <rect x="24" y="106" width="382" height="12" fill="#fee2e2"/>
+  <text x="215" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b91c1c">✗ 照搬 macOS 官方写法（Windows 必红灯）</text>
+  <rect x="40" y="132" width="350" height="86" rx="7" fill="#0f172a"/>
+  <text x="52" y="154" class="mono" font-size="11.5" fill="#94a3b8">{</text>
+  <text x="66" y="174" class="mono" font-size="11.5" fill="#fca5a5">"command": "npx",</text>
+  <text x="66" y="194" class="mono" font-size="11.5" fill="#e2e8f0">"args": ["-y", "@modelcontextprotocol/..."]</text>
+  <text x="52" y="212" class="mono" font-size="11.5" fill="#94a3b8">}</text>
+  <text x="40" y="242" class="mono" font-size="11" fill="#b91c1c">Error: spawn npx ENOENT / Connection closed</text>
+  <text x="40" y="258" class="sans" font-size="11.5" fill="#7f1d1d">原因：子进程无法直接执行 npx.cmd，且直连 npmjs 超时</text>
+
+  <line x1="410" y1="177" x2="452" y2="177" stroke="#047857" stroke-width="3" marker-end="url(#arr-19)"/>
+
+  <!-- Right: Windows Correct JSON -->
+  <rect x="460" y="84" width="396" height="186" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="460" y="84" width="396" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="460" y="106" width="396" height="12" fill="#d1fae5"/>
+  <text x="658" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">✓ Windows 专用标准写法（秒变绿灯）</text>
+  <rect x="476" y="132" width="364" height="86" rx="7" fill="#0f172a"/>
+  <text x="488" y="154" class="mono" font-size="11.5" fill="#94a3b8">{</text>
+  <text x="502" y="174" class="mono" font-size="11.5" fill="#4ade80">"command": "cmd",</text>
+  <text x="502" y="194" class="mono" font-size="11.5" fill="#38bdf8">"args": ["/c", "npx", "-y", "@modelcontext..."]</text>
+  <text x="488" y="212" class="mono" font-size="11.5" fill="#94a3b8">}</text>
+  <text x="476" y="242" class="mono" font-size="11" fill="#047857">npm config set registry https://registry.npmmirror.com</text>
+  <text x="476" y="258" class="sans" font-size="11.5" fill="#065f46">先在终端跑一遍 npx -y 预缓存，再重启 IDE 秒连</text>
+
+  <rect x="24" y="286" width="832" height="36" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="440" y="309" text-anchor="middle" class="sans" font-size="12.5" fill="#334155">补齐基础运行环境：<tspan class="mono" font-weight="700" fill="#0369a1">winget install OpenJS.NodeJS.LTS</tspan> + <tspan class="mono" font-weight="700" fill="#0369a1">winget install astral-sh.uv</tspan>（支持 npx 与 uvx）</text>
+</svg>
