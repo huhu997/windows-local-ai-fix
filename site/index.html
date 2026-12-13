@@ -855,6 +855,34 @@
       margin-top: 8px;
     }
 
+    .card-helper-bar {
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .card-helper-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .card-helper-links a {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     .diagram-badge {
       font-size: 11.5px;
       font-weight: 600;
@@ -2021,6 +2049,19 @@
           )
           : "";
 
+        const isAdvancedTrack = parseInt(item.id, 10) >= 11;
+        const helperBarHtml = isAdvancedTrack
+          ? (
+            '<div class="card-helper-bar">' +
+              '<span>不想手动逐行配置？省事资料包已内置对应开箱 .bat 模板与 20 篇离线 PDF 手册</span>' +
+              '<span class="card-helper-links">' +
+                '<a href="#support" data-config-action="netdiskUrl">免费领省事资料包 &rarr;</a>' +
+                '<a href="#support" data-config-action="serviceUrl">1v1 远程跑通</a>' +
+              '</span>' +
+            '</div>'
+          )
+          : "";
+
         return (
           '<article class="fix-card' + (isOpen ? " open" : "") + '" id="fix-' + item.id + '" data-id="' + item.id + '">' +
             '<button type="button" class="fix-summary" aria-expanded="' + (isOpen ? "true" : "false") + '" data-toggle-id="' + item.id + '">' +
@@ -2057,6 +2098,7 @@
               '<div class="detail-block">' +
                 '<div class="detail-label">验证成功标准</div>' +
                 '<div class="verify-box">' + highlightText(item.verify, searchQuery) + '</div>' +
+                helperBarHtml +
               '</div>' +
             '</div>' +
           '</article>'
@@ -2162,6 +2204,20 @@
     });
 
     document.getElementById("fixesList").addEventListener("click", function (e) {
+      const cfgLink = e.target.closest("[data-config-action]");
+      if (cfgLink) {
+        e.preventDefault();
+        const key = cfgLink.getAttribute("data-config-action");
+        const val = SITE_CONFIG[key];
+        if (!val || val.indexOf("YOUR_") === 0) {
+          document.getElementById("support").scrollIntoView({ behavior: "smooth", block: "center" });
+          alert("该入口正在上架配置中，你可先免费下载上方全部排错脚本，或点击右上角 GitHub 源码提交 Issue 留言。");
+        } else {
+          window.open(val, "_blank", "noopener,noreferrer");
+        }
+        return;
+      }
+
       const zoomBtn = e.target.closest("[data-zoom-src]");
       if (zoomBtn) {
         const lb = document.getElementById("lightbox");
