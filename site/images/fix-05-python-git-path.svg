@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Windows Python Git 与 pip 环境变量一键修复图解">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #05</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">Windows 跑开源 AI 必备基础环境 · 4 项常见堵点一键打通</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">一次解决 pip 超时、找不到 git / python 命令、微软商店占位符劫持与 PATH 不刷新。</text>
+
+  <!-- 2x2 Grid -->
+  <!-- Box 1 -->
+  <rect x="24" y="80" width="406" height="108" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="38" y="94" width="26" height="26" rx="6" fill="#0369a1"/>
+  <text x="51" y="112" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="74" y="112" class="sans" font-size="14" font-weight="700" fill="#0f172a">pip 超时 → 切换清华大学 PyPI 镜像源</text>
+  <rect x="38" y="128" width="378" height="48" rx="6" fill="#0f172a"/>
+  <text x="48" y="148" class="mono" font-size="11" fill="#4ade80">pip config set global.index-url</text>
+  <text x="48" y="164" class="mono" font-size="11" fill="#38bdf8">  https://pypi.tuna.tsinghua.edu.cn/simple</text>
+
+  <!-- Box 2 -->
+  <rect x="450" y="80" width="406" height="108" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="464" y="94" width="26" height="26" rx="6" fill="#0369a1"/>
+  <text x="477" y="112" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="500" y="112" class="sans" font-size="14" font-weight="700" fill="#0f172a">找不到 git / python → 官方 winget 秒装</text>
+  <rect x="464" y="128" width="378" height="48" rx="6" fill="#0f172a"/>
+  <text x="474" y="148" class="mono" font-size="11" fill="#e2e8f0">winget install --id Git.Git -e</text>
+  <text x="474" y="164" class="mono" font-size="11" fill="#38bdf8">winget install --id Python.Python.3.11 -e</text>
+
+  <!-- Box 3 -->
+  <rect x="24" y="204" width="406" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="38" y="218" width="26" height="26" rx="6" fill="#b45309"/>
+  <text x="51" y="236" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="74" y="236" class="sans" font-size="14" font-weight="700" fill="#0f172a">输入 python 弹微软商店 → 关应用执行别名</text>
+  <rect x="38" y="252" width="378" height="50" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="50" y="273" class="sans" font-size="12" fill="#78350f">Windows 设置 → 应用 → 高级应用设置 → 应用执行别名</text>
+  <text x="50" y="292" class="sans" font-size="12" font-weight="700" fill="#b45309">关闭 python.exe 与 python3.exe 两个占位开关</text>
+
+  <!-- Box 4 -->
+  <rect x="450" y="204" width="406" height="112" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="464" y="218" width="26" height="26" rx="6" fill="#047857"/>
+  <text x="477" y="236" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#ffffff">4</text>
+  <text x="500" y="236" class="sans" font-size="14" font-weight="700" fill="#0f172a">装完还不生效 → 新开终端 + 三项验收</text>
+  <rect x="464" y="252" width="378" height="50" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="476" y="273" class="mono" font-size="11.5" font-weight="700" fill="#065f46">python --version  |  git --version  |  pip config list</text>
+  <text x="476" y="292" class="sans" font-size="12" fill="#047857">✓ 也可直接运行本工具箱 set-pip-mirror.bat 一键换源</text>
+</svg>

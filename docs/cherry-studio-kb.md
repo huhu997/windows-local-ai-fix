@@ -7,6 +7,8 @@
 <a id="cherrystudio-ollama-host"></a>
 ## 9. [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）
 
+![Cherry Studio 接入本地与局域网 Ollama 网络拓扑图](../site/images/fix-09-cherry-ollama-host.svg)
+
 ### 触发症状
 - 在 Cherry Studio 设置 Ollama 提供商并点击「检查 / 管理模型」时失败，弹出以下原始英文报错：
   - `Error: connect ECONNREFUSED 127.0.0.1:11434`
@@ -56,6 +58,8 @@ New-NetFirewallRule -DisplayName "Ollama Local LAN 11434" -Direction Inbound -Pr
 
 <a id="cherrystudio-embedding-dim"></a>
 ## 10. [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查
+
+![Cherry Studio 与 Ollama 本地知识库 Embedding 维度匹配避坑图](../site/images/fix-10-embedding-dim.svg)
 
 ### 触发症状
 - 在 Cherry Studio 新建知识库上传 PDF / Markdown / Word 文档进行向量化时失败（出现红色感叹号或卡死），常见报错包括：

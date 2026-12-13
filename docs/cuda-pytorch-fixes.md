@@ -7,6 +7,8 @@
 <a id="pytorch-rtx50-sm120"></a>
 ## 3. [PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device
 
+![RTX 50系 Blackwell sm_120 兼容对比与 CUDA 12.8 修复图](../site/images/fix-03-rtx50-sm120.svg)
+
 ### 触发症状
 - 使用 RTX 5090 / 5080 / 5070 Ti / 5070 等 **Blackwell 架构（`sm_120`）** 显卡运行 ComfyUI、SD WebUI、Whisper 或 PyTorch 推理脚本时崩溃，终端报以下原始英文错误：
   - `RuntimeError: CUDA error: no kernel image is available for execution on the device`
@@ -53,6 +55,8 @@ python -c "import torch; print('PyTorch:', torch.__version__, 'CUDA:', torch.ver
 <a id="pytorch-cuda-false"></a>
 ## 4. [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单
 
+![torch.cuda.is_available 返回 False 排查决策树](../site/images/fix-04-cuda-false.svg)
+
 ### 触发症状
 - 电脑已插 NVIDIA 独立显卡，任务管理器也能看到 GPU，但在 Python 中运行 `torch.cuda.is_available()` 却返回 `False`，模型被迫退回纯 CPU 龟速运行。
 - 常见附带信息：
@@ -97,6 +101,8 @@ python -c "import torch; print('Available:', torch.cuda.is_available()); print('
 
 <a id="python-git-pip-fix"></a>
 ## 5. [Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复
+
+![Windows Python Git pip 环境变量一键修复图解](../site/images/fix-05-python-git-path.svg)
 
 ### 触发症状
 - 克隆或安装开源 AI 项目依赖时频繁遇到以下英文报错：

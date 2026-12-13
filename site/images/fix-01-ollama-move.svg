@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Ollama C盘模型安全迁移到D盘4步流程图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #01</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">Ollama 模型安全移出 C 盘 · 4 步闭环（绝不误删原文件）</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">为什么 OLLAMA_MODELS 经常不生效？90% 是未先退出右下角托盘进程，或未重开终端刷新变量。</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="84" width="186" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="84" width="186" height="34" rx="10" fill="#fee2e2"/>
+  <rect x="24" y="106" width="186" height="12" fill="#fee2e2"/>
+  <text x="117" y="106" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#b91c1c">① 彻底退出 Ollama</text>
+  <text x="38" y="142" class="sans" font-size="12.5" fill="#334155">右下角任务栏托盘右键</text>
+  <text x="38" y="162" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">点击 Quit Ollama</text>
+  <rect x="36" y="180" width="162" height="44" rx="6" fill="#0f172a"/>
+  <text x="44" y="198" class="mono" font-size="10.5" fill="#e2e8f0">Stop-Process -Name</text>
+  <text x="44" y="214" class="mono" font-size="10.5" fill="#38bdf8">"ollama","ollama app"</text>
+  <text x="38" y="246" class="sans" font-size="11.5" fill="#b91c1c">关键：防文件占用锁死</text>
+
+  <line x1="210" y1="172" x2="234" y2="172" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="240" y="84" width="186" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="240" y="84" width="186" height="34" rx="10" fill="#e0f2fe"/>
+  <rect x="240" y="106" width="186" height="12" fill="#e0f2fe"/>
+  <text x="333" y="106" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0369a1">② 写入用户环境变量</text>
+  <text x="254" y="142" class="sans" font-size="12.5" fill="#334155">新建 D 盘模型目录并</text>
+  <text x="254" y="162" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">永久写入 OLLAMA_MODELS</text>
+  <rect x="252" y="180" width="162" height="44" rx="6" fill="#0f172a"/>
+  <text x="260" y="198" class="mono" font-size="10.5" fill="#e2e8f0">setx OLLAMA_MODELS</text>
+  <text x="260" y="214" class="mono" font-size="10.5" fill="#38bdf8">"D:\OllamaModels"</text>
+  <text x="254" y="246" class="sans" font-size="11.5" fill="#0369a1">写入当前用户级变量</text>
+
+  <line x1="426" y1="172" x2="450" y2="172" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="456" y="84" width="186" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="456" y="84" width="186" height="34" rx="10" fill="#fef3c7"/>
+  <rect x="456" y="106" width="186" height="12" fill="#fef3c7"/>
+  <text x="549" y="106" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#b45309">③ 安全复制旧模型</text>
+  <text x="470" y="142" class="sans" font-size="12.5" fill="#334155">将 C 盘已有模型完整</text>
+  <text x="470" y="162" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">复制到新目录（只复制）</text>
+  <rect x="468" y="180" width="162" height="44" rx="6" fill="#0f172a"/>
+  <text x="476" y="198" class="mono" font-size="10.5" fill="#e2e8f0">robocopy .ollama\models</text>
+  <text x="476" y="214" class="mono" font-size="10.5" fill="#fde047">D:\OllamaModels /E</text>
+  <text x="470" y="246" class="sans" font-size="11.5" fill="#b45309">原目录保留作安全备份</text>
+
+  <line x1="642" y1="172" x2="666" y2="172" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="672" y="84" width="184" height="176" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="672" y="84" width="184" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="672" y="106" width="184" height="12" fill="#d1fae5"/>
+  <text x="764" y="106" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#047857">④ 重启验证再清理</text>
+  <text x="686" y="142" class="sans" font-size="12.5" fill="#334155">重开 Ollama + 新终端</text>
+  <text x="686" y="162" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">确认模型列表与对话正常</text>
+  <rect x="684" y="180" width="160" height="44" rx="6" fill="#0f172a"/>
+  <text x="692" y="198" class="mono" font-size="10.5" fill="#4ade80">ollama list</text>
+  <text x="692" y="214" class="mono" font-size="10.5" fill="#e2e8f0">正常后再手动删旧目录</text>
+  <text x="686" y="246" class="sans" font-size="11.5" fill="#047857">✓ 彻底释放 C 盘空间</text>
+
+  <!-- Footer bar -->
+  <rect x="24" y="278" width="832" height="42" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="303" class="sans" font-size="12.5" fill="#334155">省事推荐：直接运行本工具箱免费的</text>
+  <rect x="260" y="287" width="182" height="24" rx="5" fill="#e0f2fe"/>
+  <text x="351" y="303" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0369a1">move-ollama-models.bat</text>
+  <text x="452" y="303" class="sans" font-size="12.5" fill="#334155">，全自动完成步骤 ②③，绝不自动删除 C 盘原文件。</text>
+</svg>

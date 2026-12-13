@@ -7,6 +7,8 @@
 <a id="comfyui-crash-nocuda"></a>
 ## 6. [ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled
 
+![ComfyUI 启动闪退与内置 PyTorch CUDA 修复三步图](../site/images/fix-06-comfyui-crash.svg)
+
 ### 触发症状
 - 双击 `run_nvidia_gpu.bat` 后黑色终端窗口一闪而过，浏览器未自动弹出，也来不及看清报错内容。
 - 手动在命令行运行后看到以下原始英文错误：
@@ -46,6 +48,8 @@
 
 <a id="comfyui-oom-lowvram"></a>
 ## 7. [ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）
+
+![ComfyUI 8G与12G显存防 OOM 参数档位与三板斧图解](../site/images/fix-07-comfyui-oom.svg)
 
 ### 触发症状
 - 加载 SDXL、Flux、视频生成（Wan / Hunyuan）或高分辨率放大工作流时，走到 `KSampler` 或 `VAE Decode` 节点突然中断，弹窗/终端报：
@@ -93,6 +97,8 @@ nvidia-smi
 
 <a id="comfyui-manager-github"></a>
 ## 8. [ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com
+
+![ComfyUI-Manager 插件装不上与 GitHub 超时 4 步畅通链路图](../site/images/fix-08-comfyui-manager.svg)
 
 ### 触发症状
 - 点击 ComfyUI-Manager 的 `Install Missing Custom Nodes` 或手动 `git clone` 节点时长时间转圈最终失败，日志出现：

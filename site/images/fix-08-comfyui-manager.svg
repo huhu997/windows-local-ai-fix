@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="ComfyUI-Manager 插件装不上与 GitHub 连接超时修复链路图">
+  <defs>
+    <marker id="arr-08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #08</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">ComfyUI-Manager 插件装不上 / GitHub 超时 · 4 步畅通链路</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">装插件卡死通常是「Git 残留失效代理」+「便携包内置 python_embeded 没换国内 PyPI 源」双重导致。</text>
+
+  <!-- 4 Steps -->
+  <rect x="24" y="88" width="186" height="178" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="88" width="186" height="34" rx="10" fill="#fee2e2"/>
+  <rect x="24" y="110" width="186" height="12" fill="#fee2e2"/>
+  <text x="117" y="110" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#b91c1c">① 清 Git 失效代理</text>
+  <text x="36" y="144" class="sans" font-size="12" fill="#334155">先查 git 全局配置，清掉</text>
+  <text x="36" y="162" class="sans" font-size="12" fill="#334155">已关闭的死代理端口：</text>
+  <rect x="34" y="176" width="166" height="52" rx="6" fill="#0f172a"/>
+  <text x="42" y="194" class="mono" font-size="10" fill="#fca5a5">git config --global</text>
+  <text x="42" y="209" class="mono" font-size="10" fill="#e2e8f0">  --unset http.proxy</text>
+  <text x="42" y="223" class="mono" font-size="10" fill="#e2e8f0">  --unset https.proxy</text>
+  <text x="36" y="252" class="sans" font-size="11" fill="#b91c1c">排查第一高发元凶</text>
+
+  <line x1="210" y1="177" x2="234" y2="177" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-08)"/>
+
+  <rect x="240" y="88" width="186" height="178" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="240" y="88" width="186" height="34" rx="10" fill="#e0f2fe"/>
+  <rect x="240" y="110" width="186" height="12" fill="#e0f2fe"/>
+  <text x="333" y="110" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0369a1">② 防大仓库断流</text>
+  <text x="252" y="144" class="sans" font-size="12" fill="#334155">增大 Git 缓存并关闭</text>
+  <text x="252" y="162" class="sans" font-size="12" fill="#334155">低速自动断开阈值：</text>
+  <rect x="250" y="176" width="166" height="52" rx="6" fill="#0f172a"/>
+  <text x="258" y="194" class="mono" font-size="10" fill="#38bdf8">http.postBuffer</text>
+  <text x="258" y="209" class="mono" font-size="10" fill="#e2e8f0">  524288000</text>
+  <text x="258" y="223" class="mono" font-size="10" fill="#fde047">http.lowSpeedLimit 0</text>
+  <text x="252" y="252" class="sans" font-size="11" fill="#0369a1">克隆节点不易半途失败</text>
+
+  <line x1="426" y1="177" x2="450" y2="177" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-08)"/>
+
+  <rect x="456" y="88" width="186" height="178" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="456" y="88" width="186" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="456" y="110" width="186" height="12" fill="#d1fae5"/>
+  <text x="549" y="110" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#047857">③ 内置 pip 换清华源</text>
+  <text x="468" y="144" class="sans" font-size="12" fill="#334155">关键！必须给便携包的</text>
+  <text x="468" y="162" class="sans" font-size="12" fill="#334155">内置 Python 单独换源：</text>
+  <rect x="466" y="176" width="166" height="52" rx="6" fill="#0f172a"/>
+  <text x="474" y="194" class="mono" font-size="10" fill="#4ade80">.\python_embeded\python</text>
+  <text x="474" y="209" class="mono" font-size="10" fill="#e2e8f0">  -m pip config set</text>
+  <text x="474" y="223" class="mono" font-size="10" fill="#38bdf8">  global.index-url 清华源</text>
+  <text x="468" y="252" class="sans" font-size="11" fill="#047857">节点依赖秒速装完</text>
+
+  <line x1="642" y1="177" x2="666" y2="177" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-08)"/>
+
+  <rect x="672" y="88" width="184" height="178" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="672" y="88" width="184" height="34" rx="10" fill="#fef3c7"/>
+  <rect x="672" y="110" width="184" height="12" fill="#fef3c7"/>
+  <text x="764" y="110" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#b45309">④ 官方 Release 兜底</text>
+  <text x="684" y="144" class="sans" font-size="12" fill="#334155">在线克隆不稳时，解压</text>
+  <text x="684" y="162" class="sans" font-size="12" fill="#334155">官方压缩包到以下目录：</text>
+  <rect x="682" y="176" width="164" height="52" rx="6" fill="#0f172a"/>
+  <text x="690" y="194" class="mono" font-size="10" fill="#fde047">ComfyUI\custom_nodes\</text>
+  <text x="690" y="209" class="mono" font-size="10" fill="#e2e8f0">  ComfyUI-Manager\</text>
+  <text x="690" y="223" class="mono" font-size="10" fill="#4ade80">再 pip install -r req.txt</text>
+  <text x="684" y="252" class="sans" font-size="11" fill="#b45309">100% 稳妥的官方方案</text>
+
+  <rect x="24" y="284" width="832" height="36" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="440" y="307" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#065f46">✓ 验证标准：重启 ComfyUI 无红色 IMPORT FAILED 报错，界面右上角正常显示 Manager 按钮并可装节点</text>
+</svg>

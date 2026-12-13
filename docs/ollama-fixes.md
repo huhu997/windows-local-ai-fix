@@ -7,6 +7,8 @@
 <a id="ollama-move-models"></a>
 ## 1. [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 
+![Ollama 模型安全移出 C 盘 4 步流程图](../site/images/fix-01-ollama-move.svg)
+
 ### 触发症状
 - 下载 1~2 个大模型（如 `deepseek-r1:14b`、`qwen2.5:14b`）后，C 盘迅速飘红甚至报磁盘空间不足：
   - `write C:\Users\<用户名>\.ollama\models\blobs\sha256-xxxx: There is not enough space on the disk.`
@@ -56,6 +58,8 @@ robocopy "%USERPROFILE%\.ollama\models" "D:\OllamaModels" /E /COPY:DAT /R:2 /W:3
 
 <a id="ollama-pull-eof"></a>
 ## 2. [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
+
+![Ollama 拉取断流 EOF 三路排查策略图](../site/images/fix-02-ollama-pull.svg)
 
 ### 触发症状
 - 执行 `ollama pull` 时进度条卡在 99%、速度掉到几十 KB/s，或频繁中断并报以下英文错误：

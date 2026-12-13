@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Cherry Studio 与 Ollama 本地知识库 Embedding 维度匹配图解">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #10</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">Cherry Studio + Ollama 知识库 Embedding 报错与维度冲突避坑</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">两大铁律：① 必须用专用 Embedding 模型（不能用对话模型）；② 同一知识库终身固定同一维度模型。</text>
+
+  <!-- Left: Common Pitfalls -->
+  <rect x="24" y="82" width="406" height="236" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+  <rect x="24" y="82" width="406" height="34" rx="10" fill="#fee2e2"/>
+  <rect x="24" y="104" width="406" height="12" fill="#fee2e2"/>
+  <text x="227" y="104" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b91c1c">✗ 三大典型报错原因</text>
+
+  <rect x="40" y="130" width="374" height="52" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="150" class="sans" font-size="12.5" font-weight="700" fill="#991b1b">1. 把对话模型当成嵌入模型</text>
+  <text x="52" y="170" class="mono" font-size="11" fill="#b91c1c">qwen2.5 / deepseek-r1 → does not support embeddings</text>
+
+  <rect x="40" y="192" width="374" height="52" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="212" class="sans" font-size="12.5" font-weight="700" fill="#991b1b">2. 同一知识库中途换了不同维度模型</text>
+  <text x="52" y="232" class="mono" font-size="11" fill="#b91c1c">nomic (768维) 混入 bge-m3 (1024维) → dimension mismatch</text>
+
+  <rect x="40" y="254" width="374" height="50" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="52" y="274" class="sans" font-size="12.5" font-weight="700" fill="#991b1b">3. 分段过大或上传了纯图片扫描 PDF</text>
+  <text x="52" y="294" class="mono" font-size="11" fill="#b91c1c">Chunk &gt; 1000 → input length exceeds context length</text>
+
+  <!-- Right: Correct Setup -->
+  <rect x="450" y="82" width="406" height="236" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="450" y="82" width="406" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="450" y="104" width="406" height="12" fill="#d1fae5"/>
+  <text x="653" y="104" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">✓ 推荐黄金配置（普通电脑稳跑）</text>
+
+  <rect x="466" y="130" width="180" height="66" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="478" y="151" class="sans" font-size="12.5" font-weight="700" fill="#065f46">首选：bge-m3</text>
+  <text x="478" y="169" class="mono" font-size="11" fill="#047857">1024 维 · 中英双语强</text>
+  <text x="478" y="186" class="mono" font-size="10.5" fill="#334155">ollama pull bge-m3</text>
+
+  <rect x="658" y="130" width="182" height="66" rx="7" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="670" y="151" class="sans" font-size="12.5" font-weight="700" fill="#075985">轻薄本：nomic-embed</text>
+  <text x="670" y="169" class="mono" font-size="11" fill="#0369a1">768 维 · 仅 274MB</text>
+  <text x="670" y="186" class="mono" font-size="10.5" fill="#334155">nomic-embed-text</text>
+
+  <rect x="466" y="208" width="374" height="44" rx="7" fill="#0f172a"/>
+  <text x="478" y="226" class="sans" font-size="11.5" fill="#94a3b8">Cherry Studio 知识库稳妥参数：</text>
+  <text x="478" y="243" class="mono" font-size="11.5" fill="#4ade80">Chunk Size: 500~800  |  Overlap: 80~120</text>
+
+  <rect x="466" y="262" width="374" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="478" y="280" class="sans" font-size="12" font-weight="700" fill="#92400e">已报维度冲突怎么办？</text>
+  <text x="478" y="296" class="sans" font-size="11.5" fill="#78350f">直接新建一个干净知识库，固定选定 bge-m3 重新导入文档即可！</text>
+</svg>

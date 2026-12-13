@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="torch.cuda.is_available 返回 False 排查决策树">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #04</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">有独显却返回 torch.cuda.is_available() == False · 1 分钟定位树</text>
+
+  <!-- Root diagnostic command -->
+  <rect x="170" y="66" width="540" height="50" rx="9" fill="#0f172a"/>
+  <text x="440" y="87" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#38bdf8">第一步：在当前运行项目的 Python 中执行 1 行定性命令</text>
+  <text x="440" y="106" text-anchor="middle" class="mono" font-size="11.5" fill="#e2e8f0">python -c "import sys,torch; print(sys.executable, torch.__version__, torch.version.cuda)"</text>
+
+  <!-- Connectors -->
+  <line x1="290" y1="116" x2="157" y2="150" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <line x1="440" y1="116" x2="440" y2="150" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <line x1="590" y1="116" x2="723" y2="150" stroke="#0369a1" stroke-width="1.8" marker-end="url(#arr-b)"/>
+
+  <!-- Branch 1 -->
+  <rect x="24" y="156" width="266" height="162" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+  <rect x="24" y="156" width="266" height="32" rx="10" fill="#fee2e2"/>
+  <rect x="24" y="176" width="266" height="12" fill="#fee2e2"/>
+  <text x="157" y="177" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#b91c1c">情况 1（占 80%）：装成 CPU 版</text>
+  <text x="38" y="208" class="mono" font-size="11.5" fill="#b91c1c">cuda = None 或版本带 +cpu</text>
+  <text x="38" y="228" class="sans" font-size="12" fill="#334155">直接 pip install torch 默认拉 CPU 版。</text>
+  <rect x="36" y="242" width="242" height="62" rx="6" fill="#0f172a"/>
+  <text x="44" y="260" class="mono" font-size="10.5" fill="#e2e8f0">pip uninstall -y torch ...</text>
+  <text x="44" y="276" class="mono" font-size="10.5" fill="#4ade80">pip install torch --index-url</text>
+  <text x="44" y="292" class="mono" font-size="10.5" fill="#38bdf8">.../whl/cu124 (50系换 cu128)</text>
+
+  <!-- Branch 2 -->
+  <rect x="307" y="156" width="266" height="162" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="307" y="156" width="266" height="32" rx="10" fill="#fef3c7"/>
+  <rect x="307" y="176" width="266" height="12" fill="#fef3c7"/>
+  <text x="440" y="177" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#b45309">情况 2：有 CUDA 版本但仍 False</text>
+  <text x="321" y="208" class="mono" font-size="11.5" fill="#b45309">nvidia-smi 驱动版本过旧</text>
+  <text x="321" y="228" class="sans" font-size="12" fill="#334155">右上角驱动支持的 CUDA Version</text>
+  <text x="321" y="246" class="sans" font-size="12" fill="#334155">低于 PyTorch 编译 CUDA 版本。</text>
+  <rect x="319" y="262" width="242" height="42" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="440" y="280" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#92400e">前往 NVIDIA 官网升级最新驱动</text>
+  <text x="440" y="296" text-anchor="middle" class="sans" font-size="11.5" fill="#92400e">要求驱动 CUDA &gt;= torch.version.cuda</text>
+
+  <!-- Branch 3 -->
+  <rect x="590" y="156" width="266" height="162" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <rect x="590" y="156" width="266" height="32" rx="10" fill="#e0f2fe"/>
+  <rect x="590" y="176" width="266" height="12" fill="#e0f2fe"/>
+  <text x="723" y="177" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0369a1">情况 3：虚拟环境错位 / Py 版本过高</text>
+  <text x="604" y="208" class="mono" font-size="11.5" fill="#0369a1">sys.executable 指向错了环境</text>
+  <text x="604" y="228" class="sans" font-size="12" fill="#334155">在全局装了 GPU 版，跑项目却用</text>
+  <text x="604" y="246" class="sans" font-size="12" fill="#334155">了另一个 venv / Conda 环境。</text>
+  <rect x="602" y="262" width="242" height="42" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+  <text x="723" y="280" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#075985">先激活项目 venv 再重装 Torch</text>
+  <text x="723" y="296" text-anchor="middle" class="sans" font-size="11.5" fill="#075985">AI 项目强烈推荐 Python 3.10 / 3.11</text>
+</svg>
