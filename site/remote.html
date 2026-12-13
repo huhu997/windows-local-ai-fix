@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1v1 远程环境排错预约 | Windows 本地 AI 排错与工具箱</title>
+  <meta name="description" content="Windows 本地 AI 环境 1v1 安全远程排错与部署服务：覆盖 Ollama、ComfyUI、RTX 50 系 PyTorch/CUDA 12.8、AI 漫剧视频、GPT-SoVITS/CosyVoice 声音克隆、数字人口播与 Cursor/Claude Code MCP。先体检评估，跑不通全额退。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/remote.html">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 58px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; font-weight: 500; align-items: center; }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 30px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 33px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0 0 20px;
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 15.5px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .trust-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Sections */
+    .section { padding: 30px 0 6px; }
+    .section-title { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+    .section-sub { margin: 0 0 18px; font-size: 13.5px; color: var(--text-muted); }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .hot-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tier-name { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+    .tier-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 4px 0 4px;
+      font-family: var(--font-mono);
+    }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--text-muted); font-family: var(--font-sans); }
+    .tier-eta { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+    .tier-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .tier-list li { margin-bottom: 6px; }
+    .tier-goal {
+      background: var(--success-soft);
+      color: #065f46;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 7px;
+      margin-bottom: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-block { width: 100%; }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 14.5px; }
+    .step-card p { margin: 0; font-size: 13px; color: var(--text-secondary); }
+
+    /* Form Generator */
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .field select, .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      min-height: 210px;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .contact-channels {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Boundary */
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .bound-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .bound-card.ok { border-left: 4px solid var(--success); }
+    .bound-card.no { border-left: 4px solid var(--danger); }
+    .bound-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .bound-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text-secondary); }
+    .bound-card li { margin-bottom: 5px; }
+
+    .privacy-banner {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      margin-bottom: 34px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 34px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid, .steps-grid, .builder-card, .boundary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">AI</span>
+        <span>Windows Local AI Fix</span>
+      </a>
+      <nav class="nav-links" aria-label="导航">
+        <a href="./index.html">← 返回免费 20 篇排错库</a>
+        <a href="#pricing">透明价目</a>
+        <a href="#booking">生成诊断单</a>
+        <a href="#boundary">服务边界</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">先免费看体检图评估 · 确认能修再拍 · 跑不通全额退</div>
+        <h1>Windows 本地 AI 环境 1v1 安全远程排错</h1>
+        <p class="hero-desc">
+          如果你已经被 RTX 40/50 系显卡 CUDA 报错、ComfyUI 闪退爆显存、漫剧视频 Triton/SageAttention、声音克隆配音或 Claude Code / MCP 折磨超过半小时，可以直接预约 1v1 远程——15~30 分钟帮你一次性配稳、现场跑通。
+        </p>
+        <div class="hero-trust">
+          <span class="trust-chip">✓ ToDesk / 向日葵全程可视操作</span>
+          <span class="trust-chip">✓ 纯官方开源渠道，零盗版/零捆绑</span>
+          <span class="trust-chip">✓ 验收标准：现场跑通首条对话/首张图/首段视频</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2 class="section-title">透明 3 档标准化服务（无隐形加价）</h2>
+        <p class="section-sub">先发体检截图免费判断是否能搞定、属于哪一档，你确认认可后再下单预约时间。</p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <h3 class="tier-name">A 档 · 基础单报错快修</h3>
+              <div class="tier-price">¥49 <span>/ 次</span></div>
+              <div class="tier-eta">预计耗时：10 ~ 20 分钟</div>
+              <ul class="tier-list">
+                <li>Ollama 模型安全迁出 C 盘 &amp; 拉取断流解决</li>
+                <li>Cherry Studio 接入本地/局域网 Ollama</li>
+                <li>本地知识库 Embedding 选型与维度报错修复</li>
+                <li>Python / Git / pip / HuggingFace 国内高速环境打通</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tier-goal">交付标准：本地大模型对话与知识库检索实测正常</div>
+              <button type="button" class="btn btn-secondary btn-block" data-pick-tier="A 档 · 基础单报错快修 (¥49)">选择此档生成预约单</button>
+            </div>
+          </article>
+
+          <article class="price-card featured">
+            <span class="hot-tag">最受欢迎</span>
+            <div>
+              <h3 class="tier-name">B 档 · 显卡 / ComfyUI / AI 编程专项</h3>
+              <div class="tier-price">¥88 <span>/ 次</span></div>
+              <div class="tier-eta">预计耗时：15 ~ 30 分钟</div>
+              <ul class="tier-list">
+                <li>RTX 50 系（sm_120）CUDA 12.8 PyTorch 专项修复</li>
+                <li><code>torch.cuda.is_available() == False</code> 多环境冲突根治</li>
+                <li>ComfyUI 闪退、8G/12G 显存防 OOM 优化与 Manager 插件修复</li>
+                <li>Cursor / Claude Code / OpenClaw MCP 与 PowerShell 一次配通</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tier-goal">交付标准：显卡满血识别，现场跑通首张高清出图或 MCP 绿灯</div>
+              <button type="button" class="btn btn-primary btn-block" data-pick-tier="B 档 · 显卡/ComfyUI/AI编程专项 (¥88)">选择此档生成预约单</button>
+            </div>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3 class="tier-name">C 档 · 漫剧视频 / 配音克隆 / 数字人整套</h3>
+              <div class="tier-price">¥149 <span>/ 套</span></div>
+              <div class="tier-eta">预计耗时：25 ~ 45 分钟</div>
+              <ul class="tier-list">
+                <li>Wan2.1/Wan2.2/HunyuanVideo 漫剧环境（Triton / GGUF / BlockSwap / FFmpeg）</li>
+                <li>Flux / PuLID / IP-Adapter 角色一致（InsightFace + ONNX GPU）</li>
+                <li>GPT-SoVITS / CosyVoice / IndexTTS 声音克隆（Conda pynini + cuDNN）</li>
+                <li>数字人口播（MuseTalk / LivePortrait）或 Docker WSL2 显卡直通</li>
+              </ul>
+            </div>
+            <div>
+              <div class="tier-goal">交付标准：现场跑通首段测试漫剧视频 / 首句克隆配音 / 首条口播</div>
+              <button type="button" class="btn btn-secondary btn-block" data-pick-tier="C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)">选择此档生成预约单</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">4 步极速远程流程（安全透明）</h2>
+        <p class="section-sub">先体检再评估，绝不让你花冤枉钱。</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>先跑免费体检脚本</h3>
+            <p>下载运行 <a href="./downloads/check-ai-env.bat" download="check-ai-env.bat">check-ai-env.bat</a>（纯只读不改文件），截一张硬件与环境体检图。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>生成并发送诊断单</h3>
+            <p>在下方勾选你的显卡与报错，一键复制诊断单，连同报错截图发给店铺客服免费评估。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>确认可行再拍下</h3>
+            <p>评估能修且报价透明后，拍下对应档位，打开 ToDesk 或向日葵发临时验证码开始远程。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>现场跑通再确认收货</h3>
+            <p>全程在屏幕前监督，亲眼看到首句对话 / 首张图 / 首段视频成功跑出后再确认完成。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section">
+      <div class="container">
+        <h2 class="section-title">自助生成「1v1 诊断预约单」（省去 80% 沟通时间）</h2>
+        <p class="section-sub">填完下方 4 项点击复制，直接发到合规店铺或客服窗口即可快速排期。</p>
+
+        <div class="builder-card">
+          <div>
+            <div class="field">
+              <label for="fTier">1. 意向服务档位</label>
+              <select id="fTier">
+                <option value="A 档 · 基础单报错快修 (¥49)">A 档 · 基础单报错快修 (¥49)</option>
+                <option value="B 档 · 显卡/ComfyUI/AI编程专项 (¥88)" selected>B 档 · 显卡/ComfyUI/AI编程专项 (¥88)</option>
+                <option value="C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)">C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)</option>
+                <option value="不确定属于哪一档，先帮我免费评估">不确定属于哪一档，先帮我免费评估</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTrack">2. 你要跑通的本地 AI 工具</label>
+              <select id="fTrack">
+                <option value="ComfyUI 生图 / RTX 50系 CUDA 报错">ComfyUI 生图 / RTX 50系 CUDA 报错</option>
+                <option value="AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）">AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）</option>
+                <option value="声音克隆配音 / 角色一致（GPT-SoVITS / CosyVoice / InsightFace）">声音克隆配音 / 角色一致（GPT-SoVITS / CosyVoice / InsightFace）</option>
+                <option value="数字人口播 / Docker WSL2 GPU 直通">数字人口播 / Docker WSL2 GPU 直通</option>
+                <option value="AI 编程与 MCP（Cursor / Claude Code / OpenClaw）">AI 编程与 MCP（Cursor / Claude Code / OpenClaw）</option>
+                <option value="Ollama 迁移 C 盘 / Cherry Studio 本地知识库">Ollama 迁移 C 盘 / Cherry Studio 本地知识库</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fGpu">3. 你的电脑配置（显卡型号 + 显存 + 内存）</label>
+              <input id="fGpu" type="text" placeholder="例如：RTX 5070 Ti 16G + 32G 内存 + Win11">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="fErr">4. 当前卡住的报错关键词或目标（选填）</label>
+              <textarea id="fErr" rows="3" placeholder="例如：跑 ComfyUI 报 no kernel image，或者想在 D 盘从零跑通 Wan2.2 漫剧视频"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">预览诊断预约单（自动实时生成）</label>
+            <div id="orderPreview" class="preview-box"></div>
+            <button id="copyOrderBtn" type="button" class="btn btn-primary btn-block">一键复制诊断预约单</button>
+
+            <div class="contact-channels">
+              <div><strong>下单与联系渠道：</strong></div>
+              <div id="contactNote" style="margin-top:4px;"></div>
+              <div class="contact-actions">
+                <a id="shopBtn" class="btn btn-secondary" href="#booking">前往合规店铺下单（闲鱼 / 小红书）</a>
+                <a class="btn btn-secondary" href="./downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundary" class="section">
+      <div class="container">
+        <h2 class="section-title">明确交付边界与隐私安全承诺</h2>
+        <p class="section-sub">把边界写在明处，合作才高效、省心、零扯皮。</p>
+
+        <div class="boundary-grid">
+          <div class="bound-card ok">
+            <h3>✅ 我们负责解决（交付范围）</h3>
+            <ul>
+              <li>Windows 本地 AI 环境安装、多版本 Python / Conda / CUDA 冲突修复；</li>
+              <li>官方开源项目报错排查（Ollama / ComfyUI / 漫剧视频 / 配音 / 数字人 / MCP）；</li>
+              <li>现场验收跑通<strong>首条对话 / 首张出图 / 首段测试视频 / 首句克隆配音</strong>；</li>
+              <li>提供对应防踩坑启动脚本与后续简单使用说明。</li>
+            </ul>
+          </div>
+          <div class="bound-card no">
+            <h3>❌ 不承接范围（请知悉）</h3>
+            <ul>
+              <li>不接大模型微调训练、LoRA 炼丹与商业软件二次开发；</li>
+              <li>不提供任何盗版软件、付费破解补丁、违规代理或违规模型权重；</li>
+              <li>不接硬件物理故障维修（如显卡掉驱动硬件损坏、主板故障）；</li>
+              <li>不包含长期免费工作流审美调优与无限次商业项目代做。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="privacy-banner">
+          <strong>🔒 远程安全与隐私声明：</strong>全程使用您本机主动打开的 <strong>ToDesk 或向日葵</strong> 一次性临时控制码，所有鼠标键盘操作均在您眼前实时可见；安装仅走官方/合规开源渠道，远程结束后您退出软件即彻底断开连接，绝不留存任何后台程序或个人数据。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="./index.html">返回 Windows Local AI Fix 免费排错主页</a> ·
+      <a href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领取夸克省事资料包</a> ·
+      <a href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 开源源码</a>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 集中配置区：后续填入你的闲鱼/小红书店铺链接或微信号，页面自动同步生效
+    // =========================================================================
+    const REMOTE_CONFIG = {
+      shopUrl: "YOUR_XHS_OR_XIANYU_URL",
+      shopLabel: "前往闲鱼 / 小红书合规店铺下单",
+      wechatId: "", // 可选：填你的微信号，如 "your_wechat_id"，留空则仅引导店铺/GitHub
+      githubIssues: "https://github.com/huhu997/windows-local-ai-fix/issues"
+    };
+
+    const fTier = document.getElementById("fTier");
+    const fTrack = document.getElementById("fTrack");
+    const fGpu = document.getElementById("fGpu");
+    const fErr = document.getElementById("fErr");
+    const preview = document.getElementById("orderPreview");
+    const copyBtn = document.getElementById("copyOrderBtn");
+    const shopBtn = document.getElementById("shopBtn");
+    const contactNote = document.getElementById("contactNote");
+
+    function buildOrderText() {
+      const gpu = fGpu.value.trim() || "（稍后附 check-ai-env.bat 体检截图）";
+      const err = fErr.value.trim() || "（稍后附报错窗口截图）";
+      return [
+        "【Windows 本地 AI 1v1 远程排错预约单】",
+        "• 意向档位：" + fTier.value,
+        "• 目标工具：" + fTrack.value,
+        "• 电脑配置：" + gpu,
+        "• 报错/需求：" + err,
+        "• 已了解服务边界：仅限环境安装、报错修复与跑通首条测试，ToDesk/向日葵全程可视远程。"
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      preview.textContent = buildOrderText();
+    }
+
+    [fTier, fTrack, fGpu, fErr].forEach(function (el) {
+      el.addEventListener("input", updatePreview);
+      el.addEventListener("change", updatePreview);
+    });
+
+    document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fTier.value = btn.getAttribute("data-pick-tier");
+        updatePreview();
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    copyBtn.addEventListener("click", function () {
+      const txt = buildOrderText();
+      function done() {
+        copyBtn.textContent = "已复制诊断预约单 ✓ 可直接粘贴发给客服";
+        copyBtn.classList.remove("btn-primary");
+        copyBtn.classList.add("btn-success");
+        setTimeout(function () {
+          copyBtn.textContent = "一键复制诊断预约单";
+          copyBtn.classList.remove("btn-success");
+          copyBtn.classList.add("btn-primary");
+        }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+      } else {
+        fallbackCopy(txt, done);
+      }
+    });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function initContact() {
+      const hasShop = REMOTE_CONFIG.shopUrl && REMOTE_CONFIG.shopUrl.indexOf("YOUR_") !== 0;
+      const hasWx = REMOTE_CONFIG.wechatId && REMOTE_CONFIG.wechatId.trim().length > 0;
+
+      if (hasShop) {
+        shopBtn.textContent = REMOTE_CONFIG.shopLabel;
+        shopBtn.href = REMOTE_CONFIG.shopUrl;
+        shopBtn.target = "_blank";
+        shopBtn.rel = "noopener noreferrer";
+      } else {
+        shopBtn.textContent = "先在 GitHub Issue 留言免费初诊 →";
+        shopBtn.href = REMOTE_CONFIG.githubIssues;
+        shopBtn.target = "_blank";
+        shopBtn.rel = "noopener noreferrer";
+      }
+
+      if (hasShop && hasWx) {
+        contactNote.textContent = "复制上方预约单后，可直接点击下方店铺下单，或添加微信（" + REMOTE_CONFIG.wechatId + "）发送体检截图免费评估。";
+      } else if (hasShop) {
+        contactNote.textContent = "复制上方预约单后，点击下方按钮进入合规店铺发给客服即可免费初诊排期。";
+      } else if (hasWx) {
+        contactNote.textContent = "复制上方预约单后，添加微信（" + REMOTE_CONFIG.wechatId + "）并发送体检截图即可免费初诊排期。";
+      } else {
+        contactNote.textContent = "店铺直达链接正在上架审核中，可先复制预约单到 GitHub Issues 留言免费初诊（或通过原博主主页私信发送）。";
+      }
+    }
+
+    updatePreview();
+    initContact();
+  </script>
+</body>
+</html>

@@ -1226,7 +1226,7 @@
           </div>
           <div class="support-actions">
             <a class="btn btn-secondary" data-config-link="netdiskUrl" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领取省事资料包（夸克网盘 · PDF手册+脚本）</a>
-            <a class="btn btn-primary" data-config-link="serviceUrl" href="YOUR_XHS_OR_XIANYU_URL" target="_blank" rel="noopener noreferrer">预约 1v1 远程环境排错（合规店铺）</a>
+            <a class="btn btn-primary" data-config-link="serviceUrl" href="./remote.html">预约 1v1 远程环境排错（查看价目与预约单）</a>
           </div>
         </div>
       </div>
@@ -1260,7 +1260,7 @@
       siteUrl: "https://windows-local-ai-fix.pages.dev",
       githubRepo: "https://github.com/huhu997/windows-local-ai-fix",
       netdiskUrl: "https://pan.quark.cn/s/e7aa2368122e",
-      serviceUrl: "YOUR_XHS_OR_XIANYU_URL"
+      serviceUrl: "./remote.html"
     };
 
     const CATEGORIES = [
@@ -1931,6 +1931,10 @@
           });
         } else {
           el.setAttribute("href", val);
+          if (val.indexOf("./") === 0) {
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+          }
         }
       });
     }
@@ -2212,6 +2216,8 @@
         if (!val || val.indexOf("YOUR_") === 0) {
           document.getElementById("support").scrollIntoView({ behavior: "smooth", block: "center" });
           alert("该入口正在上架配置中，你可先免费下载上方全部排错脚本，或点击右上角 GitHub 源码提交 Issue 留言。");
+        } else if (val.indexOf("./") === 0) {
+          window.location.href = val;
         } else {
           window.open(val, "_blank", "noopener,noreferrer");
         }
