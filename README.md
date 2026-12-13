@@ -1,6 +1,6 @@
 # Windows Local AI Fix — Windows 本地 AI 环境排错与工具箱
 
-面向 Windows 用户的本地 AI（Ollama / ComfyUI / CUDA & PyTorch / Cherry Studio）开源排错工具箱与中文报错知识库。
+面向 Windows 用户的本地 AI（Ollama / ComfyUI / 漫剧视频生成 / 声音克隆配音 / CUDA & PyTorch / Cherry Studio）开源排错工具箱与图文报错知识库。
 
 - **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://windows-local-ai-fix.pages.dev`
 - **GitHub 开源仓库**：`https://github.com/huhu997/windows-local-ai-fix`
@@ -13,7 +13,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显用户最常踩的 10 个坑，每条均给出原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显用户最常踩的 **16 个坑**（覆盖大模型、生图、漫剧视频、声音克隆、角色一致性与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 10 大高频报错排查直达表（`docs/`）
+## 16 大高频报错排查直达表（`docs/`，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -43,6 +43,12 @@
 | 08 | `ComfyUI` | Manager 插件装不上 / GitHub 连接超时 `Failed to connect to github.com` | [comfyui-fixes.md](./docs/comfyui-fixes.md#comfyui-manager-github) |
 | 09 | `CherryStudio` | 接入本地 Ollama 报错 `Connection Refused` / 局域网无法访问（`OLLAMA_HOST=0.0.0.0`） | [cherry-studio-kb.md](./docs/cherry-studio-kb.md#cherrystudio-ollama-host) |
 | 10 | `CherryStudio` | 普通电脑 Cherry Studio + Ollama 搭本地知识库，Embedding 报错与维度不匹配排查 | [cherry-studio-kb.md](./docs/cherry-studio-kb.md#cherrystudio-embedding-dim) |
+| 11 | `漫剧/视频` | Wan2.1 / Wan2.2 / HunyuanVideo 报错 `No module named 'triton'` 或 `SageAttention` 编译失败 | [comic-video-fixes.md](./docs/comic-video-fixes.md#comic-triton-sageattention) |
+| 12 | `漫剧/视频` | 8G~16G 显存生成漫剧视频显存爆炸 / 黑屏花屏 / 速度极慢（GGUF + BlockSwap + 分块 VAE） | [comic-video-fixes.md](./docs/comic-video-fixes.md#comic-video-oom-black) |
+| 13 | `漫剧/视频` | `FFmpeg` 找不到 / 导出漫剧视频没声音 / `VideoHelperSuite (VHS)` 合成报错排查 | [comic-video-fixes.md](./docs/comic-video-fixes.md#comic-ffmpeg-vhs) |
+| 14 | `配音/角色` | 跑 Flux / PuLID / IP-Adapter 装 `InsightFace` 报错缺 `VC++ 14.0` 或 ONNX 退回 CPU | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#comic-insightface-pulid) |
+| 15 | `配音/角色` | GPT-SoVITS / CosyVoice / IndexTTS 漫剧配音报错缺 `cudnn`/`cublas64_12.dll` 或 `pynini` 编译失败 | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#voice-clone-cudnn-pynini) |
+| 16 | `Python/Git` | HuggingFace 下载权重超时 `MaxRetryError` 与 `NumPy 2.x` 多工具依赖冲突一键修复 | [voice-clone-fixes.md](./docs/voice-clone-fixes.md#hf-mirror-numpy-fix) |
 
 ---
 
@@ -53,9 +59,9 @@ windows-local-ai-fix/
 ├── .gitattributes          # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
 ├── README.md               # 项目总览与排错直达索引
 ├── scripts/                # 3 个 Windows 排错脚本 + Issue 批量发布脚本
-├── docs/                   # 4 份深度排错文档（覆盖 10 大高频报错）
-├── issues/                 # 10 条结构化 SEO GitHub Issue 模板数据
-└── site/                   # Cloudflare Pages 零外部依赖静态镜像站
+├── docs/                   # 6 份深度排错文档（覆盖 16 大高频报错，全篇配图解）
+├── issues/                 # 16 条结构化 SEO GitHub Issue 模板数据
+└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 16 张高清 SVG 图解）
 ```
 
 ---

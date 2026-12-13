@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · PyTorch · Cherry Studio</title>
-  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：提供国内免代理直下的环境体检、Ollama C盘安全迁移、pip 镜像切换脚本，以及 RTX 50系 sm_120、CUDA out of memory、ComfyUI 闪退、Cherry Studio 知识库 Embedding 等 10 大高频报错实操修复方案。">
-  <meta name="keywords" content="Windows本地AI排错,Ollama C盘迁移,OLLAMA_MODELS不生效,RTX 5090 sm_120,no kernel image,torch.cuda.is_available False,ComfyUI闪退,CUDA out of memory,ComfyUI Manager超时,Cherry Studio Connection Refused,OLLAMA_HOST,本地知识库Embedding维度不匹配">
+  <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · 漫剧视频 · 配音克隆 · PyTorch</title>
+  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：国内免代理直下安全脚本，内置 16 篇带高清流程图解的高频报错修复指南，全面覆盖 Ollama、ComfyUI、Wan2.2 漫剧视频生成、GPT-SoVITS/CosyVoice 声音克隆、InsightFace 角色一致、RTX 50 系 sm_120 与 Cherry Studio 知识库。">
+  <meta name="keywords" content="Windows本地AI排错,AI漫剧本地部署,Wan2.2 Triton SageAttention,ComfyUI漫剧视频黑屏OOM,FFmpeg VHS没声音,InsightFace VC++14.0,GPT-SoVITS CosyVoice cudnn pynini,HF_ENDPOINT镜像,NumPy 2.x冲突,Ollama C盘迁移,RTX 5090 sm_120,Cherry Studio Embedding">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/">
 
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Windows Local AI Fix">
   <meta property="og:title" content="Windows 本地 AI 环境排错与工具箱（国内免代理直下）">
-  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 10 大高频报错可复制修复方案：覆盖 Ollama、ComfyUI、RTX 50 系 PyTorch/CUDA 与 Cherry Studio 知识库。">
+  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 16 篇带高清图解的高频报错修复方案：覆盖 Ollama、ComfyUI、AI 漫剧视频、声音克隆配音、RTX 50 系 PyTorch/CUDA 与 Cherry Studio。">
   <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/">
 
   <!-- FAQPage Structured Data -->
@@ -101,6 +101,54 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "知识库必须使用专用嵌入模型（如 ollama pull bge-m3 或 nomic-embed-text），不可使用对话模型；若中途换模型导致 dimension mismatch，需新建知识库固定单一 Embedding 模型并重新导入；建议将 Chunk Size 设为 500-800 防止上下文超限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "官方 triton 仅支持 Linux，Windows 请在 ComfyUI 内置 python_embeded 中安装 triton-windows（pip install -U \"triton-windows<3.4\"）；若缺少 MSVC 编译器导致 sageattention 编译失败，可直接在视频加载节点将 attention_mode 切换为 PyTorch 原生 sdpa 零报错跑通。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[漫剧/视频] 8G~16G 显存生成本地漫剧视频显存爆炸、出黑屏花屏或速度极慢怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "8G~12G 显存优先选用 Wan 1.3B/5B 或 14B GGUF Q4_K_M 量化权重，开启 BlockSwap 分层块卸载并改用 VAE Decode (Tiled) 分块解码；若出现全黑/全绿帧（NaN 精度溢出），核对 VAE 版本并在启动脚本加入 --lowvram --fp32-vae。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[漫剧/合成] FFmpeg 找不到或 VideoHelperSuite (VHS) 导出漫剧视频没声音怎么解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "执行 winget install --id Gyan.FFmpeg -e 一键安装并配置 PATH，为 ComfyUI 内置 Python 补装 imageio-ffmpeg；VHS 节点选择 video/h264-mp4、pix_fmt 选 yuv420p 并接好 audio 引脚，确保导出的 MP4 在剪映、微信与手机端均有声有画。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[角色一致] 跑 Flux / PuLID / IP-Adapter 装 insightface 报错 Microsoft Visual C++ 14.0 is required 怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "用 winget 安装官方 Microsoft Visual Studio 2022 Build Tools（含 C++ 工具集）后再在内置 Python 中安装 insightface，同时卸载 CPU 版 onnxruntime 并换装 onnxruntime-gpu，确保 get_available_providers() 包含 CUDAExecutionProvider。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 漫剧配音缺 cudnn/cublas64_12.dll 或 pynini 编译失败怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "pynini 在 Windows 无法直接 pip 编译，请使用 Conda 从 conda-forge 安装预编译包（conda install -c conda-forge pynini==2.1.5）；缺失 DLL 则执行 pip install -U nvidia-cublas-cu12 nvidia-cudnn-cu12 并将对应 nvidia/*/bin 目录加入当前会话 PATH。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[模型下载/环境] HuggingFace 权重下载超时 MaxRetryError 与 NumPy 2.x 多工具冲突怎么一键解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "运行 setx HF_ENDPOINT \"https://hf-mirror.com\" 与 setx HF_HUB_ENABLE_HF_TRANSFER \"1\" 开启国内镜像高速下载，或使用 modelscope download 魔搭 CLI；遇到 NumPy 2.x 依赖崩溃执行 pip install \"numpy<2\" --force-reinstall，并确保各 AI 工具使用独立虚拟环境。"
         }
       }
     ]
@@ -1000,7 +1048,7 @@
         <div class="hero-eyebrow">纯官方合规思路 · 零外部依赖国内秒开 · 脚本开源可审查</div>
         <h1>Windows 本地 AI 环境排错与工具箱</h1>
         <p class="hero-desc">
-          专为 Windows 独显/本地部署用户整理：免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、CUDA / PyTorch 与 Cherry Studio 10 大高频疑难，所有命令即点即复制。
+          专为 Windows 独显/本地部署用户整理：免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、AI 漫剧视频生成、声音克隆配音、CUDA / PyTorch 与 Cherry Studio 16 大高频疑难，全篇配高清流程图解与一键复制命令。
         </p>
 
         <div class="search-wrap">
@@ -1010,7 +1058,7 @@
             class="search-input"
             type="search"
             autocomplete="off"
-            placeholder="输入中文关键词或粘贴英文报错，如：sm_120、OLLAMA_MODELS、CUDA out of memory、EOF..."
+            placeholder="输入中文关键词或粘贴英文报错，如：sm_120、triton、InsightFace、pynini、CUDA out of memory、FFmpeg..."
             aria-label="搜索本地 AI 报错方案"
           >
           <button id="clearSearchBtn" class="search-clear" type="button">清空</button>
@@ -1018,12 +1066,13 @@
 
         <div class="quick-tags" aria-label="高频报错快捷词">
           <span>高频速查：</span>
-          <button class="quick-tag" type="button" data-query="OLLAMA_MODELS">OLLAMA_MODELS</button>
+          <button class="quick-tag" type="button" data-query="triton">漫剧 Triton/Sage</button>
+          <button class="quick-tag" type="button" data-query="InsightFace">角色一致 InsightFace</button>
+          <button class="quick-tag" type="button" data-query="pynini">配音 pynini/cuDNN</button>
+          <button class="quick-tag" type="button" data-query="ffmpeg">FFmpeg 无声</button>
           <button class="quick-tag" type="button" data-query="sm_120">RTX 50系 sm_120</button>
-          <button class="quick-tag" type="button" data-query="is_available">CUDA False</button>
-          <button class="quick-tag" type="button" data-query="CUDA out of memory">OOM 爆显存</button>
-          <button class="quick-tag" type="button" data-query="Connection Refused">Connection Refused</button>
-          <button class="quick-tag" type="button" data-query="Embedding">Embedding 维度</button>
+          <button class="quick-tag" type="button" data-query="OLLAMA_MODELS">OLLAMA_MODELS</button>
+          <button class="quick-tag" type="button" data-query="HF_ENDPOINT">HF 下载超时</button>
         </div>
       </div>
     </section>
@@ -1081,15 +1130,15 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">10 大高频报错实操排查库</h2>
-            <p class="section-sub">点击任意卡片展开完整步骤；所有代码块右上角支持一键复制。</p>
+            <h2 class="section-title">16 大高频报错实操排查库（全篇配高清矢量图解）</h2>
+            <p class="section-sub">覆盖大模型、生图、漫剧视频、声音克隆与角色一致性；点击卡片展开图解与命令，点图解可全屏放大。</p>
           </div>
         </div>
 
         <div class="toolbar">
           <div id="categoryTabs" class="tabs" role="tablist" aria-label="报错分类筛选"></div>
           <div class="toolbar-actions">
-            <span id="resultCount">共 10 条方案</span>
+            <span id="resultCount">共 16 条方案</span>
             <button id="toggleAllBtn" class="text-btn" type="button">展开全部</button>
           </div>
         </div>
@@ -1156,6 +1205,8 @@
 
     const CATEGORIES = [
       { id: "all", label: "全部" },
+      { id: "漫剧 & 视频", label: "漫剧 & 视频" },
+      { id: "配音 & 角色一致", label: "配音 & 角色一致" },
       { id: "Ollama", label: "Ollama" },
       { id: "ComfyUI", label: "ComfyUI" },
       { id: "CUDA & PyTorch", label: "CUDA & PyTorch" },
@@ -1484,6 +1535,198 @@
           }
         ],
         verify: "接口返回向量维度 1024（nomic-embed-text 为 768）；发生维度冲突时在 Cherry Studio 新建干净知识库固定选用 bge-m3，分段大小设为 500~800、重叠 80~120，导入文档变绿且「搜索测试」能准确召回原文。"
+      },
+      {
+        id: "11",
+        category: "漫剧 & 视频",
+        title: "[漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败",
+        image: "./images/fix-11-wan-triton-sage.svg",
+        imageCaption: "图解：Wan2.2 / Hunyuan 漫剧视频报错 Triton 与 SageAttention 修复流程",
+        errorSnippet: "ModuleNotFoundError: No module named 'triton' / Cannot find compiler 'cl.exe' in PATH",
+        brief: "Windows 必须安装 triton-windows 适配包到内置 python_embeded；不折腾编译也可将 attention_mode 切换为 sdpa 零报错跑通。",
+        symptoms: [
+          "运行 Wan2.1 / Wan2.2 / HunyuanVideo / FramePack 等漫剧视频工作流时报错 No module named 'triton' 或 No module named 'sageattention'。",
+          "pip 安装 sageattention 时报 Cannot find compiler 'cl.exe' 或 Failed building wheel。"
+        ],
+        causes: [
+          "OpenAI 官方 triton 仅原生支持 Linux，Windows 必须使用 triton-windows 社区适配包。",
+          "SageAttention 强依赖 triton-windows 与 MSVC 编译器，且常误装到系统全局 Python 而非便携包内置 python_embeded。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 核对 ComfyUI 内置 Python、PyTorch 与 CUDA 版本",
+            code: ".\\python_embeded\\python.exe -c \"import sys, torch; print('Python:', sys.version.split()[0], 'Torch:', torch.__version__, 'CUDA:', torch.version.cuda)\""
+          },
+          {
+            label: "PowerShell — 2. 在内置 Python 中安装 Windows 专用 triton-windows",
+            code: ".\\python_embeded\\python.exe -m pip install -U \"triton-windows<3.4\""
+          },
+          {
+            label: "PowerShell — 3. 安装 sageattention（或直接在节点将 attention_mode 改为 sdpa 兜底）",
+            code: ".\\python_embeded\\python.exe -m pip install sageattention --no-build-isolation"
+          }
+        ],
+        verify: "运行 .\\python_embeded\\python.exe -c \"import triton; print('Triton OK:', triton.__version__)\" 打印版本号，且漫剧视频工作流正常加载与采样。"
+      },
+      {
+        id: "12",
+        category: "漫剧 & 视频",
+        title: "[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案",
+        image: "./images/fix-12-video-oom-black.svg",
+        imageCaption: "图解：8G~16G 显存跑本地漫剧视频 OOM / 黑屏花屏四件套解法",
+        errorSnippet: "CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)",
+        brief: "优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。",
+        symptoms: [
+          "8G/12G/16G 独显跑 Wan 14B 或长帧漫剧视频时报错 CUDA out of memory。",
+          "导出视频画面全黑、全绿或噪点花屏，或单段 5 秒视频耗时超过 20 分钟。"
+        ],
+        causes: [
+          "14B 视频模型 FP16 权重超 28GB，未启用量化与 BlockSwap 会瞬间撑爆显存。",
+          "fp16 数值下溢（NaN）或 Wan2.1/Wan2.2 VAE 版本混用导致黑屏；普通 VAE 一次解 81 帧极易 OOM。"
+        ],
+        steps: [
+          {
+            label: "BAT — 8G~12G 显存防崩启动参数（编辑 run_nvidia_gpu.bat）",
+            code: ".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --lowvram --reserve-vram 1.5 --disable-smart-memory\npause"
+          },
+          {
+            label: "BAT — 若出现全黑/全绿画面，追加 --fp32-vae 消除精度下溢",
+            code: ".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --lowvram --fp32-vae\npause"
+          },
+          {
+            label: "PowerShell — 检查物理内存与虚拟内存（跑 BlockSwap 建议总可用 >= 32GB）",
+            code: "Get-CimInstance Win32_OperatingSystem | Select-Object @{n='FreeRAM_GB';e={[math]::Round($_.FreePhysicalMemory/1MB,2)}}, @{n='FreeVirtual_GB';e={[math]::Round($_.FreeVirtualMemory/1MB,2)}}"
+          }
+        ],
+        verify: "选用 GGUF Q4_K_M + WanVideoBlockSwap（8G 设 25~35）+ TeaCache + VAE Decode (Tiled)，用 480×832、33~49 帧顺利跑通且画面色彩正常无黑屏。"
+      },
+      {
+        id: "13",
+        category: "漫剧 & 视频",
+        title: "[漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查",
+        image: "./images/fix-13-ffmpeg-vhs-audio.svg",
+        imageCaption: "图解：FFmpeg 找不到与 ComfyUI VHS 导出漫剧无声音标准合成流水线",
+        errorSnippet: "FileNotFoundError: [WinError 2] / 'ffmpeg' is not recognized / 导出 MP4 无声音或剪映黑屏",
+        brief: "用 winget 一键装好 FFmpeg 并补齐 imageio-ffmpeg；VHS 统一选 video/h264-mp4 + yuv420p 并接好 audio 引脚。",
+        symptoms: [
+          "ComfyUI VideoHelperSuite (VHS_VideoCombine) 或 Python 漫剧合成脚本报找不到 ffmpeg / WinError 2。",
+          "视频成功导出但打开完全静音，或导入微信/剪映显示黑屏。"
+        ],
+        causes: [
+          "Windows 默认未装 ffmpeg/ffprobe 或未加入 PATH；便携包缺少 imageio-ffmpeg。",
+          "VHS 忘接 audio 输入口，或误选 gif/webp/yuv444p 导致无音轨或跨平台不兼容。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 官方 winget 一键安装 FFmpeg 并自动加入系统 PATH",
+            code: "winget install --id Gyan.FFmpeg -e --source winget"
+          },
+          {
+            label: "PowerShell — 2. 为 ComfyUI 内置 Python 补装 imageio-ffmpeg 并验证版本",
+            code: ".\\python_embeded\\python.exe -m pip install -U imageio-ffmpeg\nffmpeg -version"
+          },
+          {
+            label: "PowerShell — 3. 漫剧无声视频 + 配音一键封装为全平台通吃标准 MP4",
+            code: "ffmpeg -i video_silent.mp4 -i voice.wav -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest output_ready.mp4"
+          }
+        ],
+        verify: "新终端 ffmpeg -version 正常输出，VHS 选用 video/h264-mp4 + yuv420p 并连接 audio 后，导出的 MP4 在剪映、微信与手机端均有声有画。"
+      },
+      {
+        id: "14",
+        category: "配音 & 角色一致",
+        title: "[角色一致] 跑 Flux / PuLID / IP-Adapter 装 InsightFace 报错 Microsoft Visual C++ 14.0 is required 或 ONNX 退回 CPU",
+        image: "./images/fix-14-insightface-pulid.svg",
+        imageCaption: "图解：InsightFace 编译失败与 ONNX Runtime GPU 加速一劳永逸修复",
+        errorSnippet: "error: Microsoft Visual C++ 14.0 or greater is required / CUDAExecutionProvider is not available",
+        brief: "通过 winget 补齐官方 Visual Studio 2022 C++ Build Tools 解决编译报错，并把 CPU 版 onnxruntime 换装为 onnxruntime-gpu。",
+        symptoms: [
+          "安装 ComfyUI-PuLID、InstantID、ReActor 或 IP-Adapter FaceID 保主角脸一致时，insightface 报缺 Microsoft Visual C++ 14.0。",
+          "勉强装完后提取人脸特征极慢，日志显示 CUDAExecutionProvider 不可用而退回纯 CPU。"
+        ],
+        causes: [
+          "Windows 默认缺少 MSVC C++ 编译工具，无法编译 insightface 的 Cython 扩展。",
+          "默认依赖装成了 CPU 版 onnxruntime，未安装支持独显的 onnxruntime-gpu。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 一键安装官方轻量 Microsoft Visual C++ 2022 Build Tools",
+            code: "winget install --id Microsoft.VisualStudio.2022.BuildTools -e --source winget --override \"--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended\""
+          },
+          {
+            label: "PowerShell — 2. 在 ComfyUI 内置 Python 安装 insightface 并换装 onnxruntime-gpu",
+            code: ".\\python_embeded\\python.exe -m pip install -U pip setuptools wheel cython\n.\\python_embeded\\python.exe -m pip install insightface --no-build-isolation\n.\\python_embeded\\python.exe -m pip uninstall -y onnxruntime onnxruntime-gpu\n.\\python_embeded\\python.exe -m pip install onnxruntime-gpu"
+          },
+          {
+            label: "PowerShell — 3. 验收 InsightFace 与 GPU 推理后端",
+            code: ".\\python_embeded\\python.exe -c \"import insightface, onnxruntime as ort; print('InsightFace:', insightface.__version__); print('Providers:', ort.get_available_providers())\""
+          }
+        ],
+        verify: "命令正常输出 insightface 版本号，且 Providers 列表包含 CUDAExecutionProvider。"
+      },
+      {
+        id: "15",
+        category: "配音 & 角色一致",
+        title: "[配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 启动报错缺 cudnn / cublas64_12.dll 或 pynini 编译失败",
+        image: "./images/fix-15-tts-cudnn-pynini.svg",
+        imageCaption: "图解：GPT-SoVITS / CosyVoice 漫剧配音缺 cuDNN DLL 与 pynini 预编译方案",
+        errorSnippet: "Could not load library cudnn_ops64_9.dll / cublas64_12.dll not found / Failed building wheel for pynini",
+        brief: "Windows 装 pynini 必须走 Conda 的 conda-forge 预编译通道；缺 cuDNN/cuBLAS 直接 pip 装官方 nvidia 运行时包并注入 PATH。",
+        symptoms: [
+          "部署漫剧配音工具 GPT-SoVITS / CosyVoice / IndexTTS / Faster-Whisper 时报找不到 cudnn_ops64_9.dll 或 cublas64_12.dll。",
+          "pip 安装中文文本正则依赖 WeTextProcessing / pynini 在 Windows 必然编译失败。"
+        ],
+        causes: [
+          "pynini 底层依赖 Linux OpenFst 编译环境，Windows 下只能用 conda-forge 预编译包。",
+          "语音框架查找 CUDA 12 / cuDNN 9 动态库时，未安装 nvidia-cudnn-cu12 或对应 bin 目录不在 PATH 中。"
+        ],
+        steps: [
+          {
+            label: "PowerShell / Anaconda — 1. 用 Conda 预编译通道秒装 pynini 与 WeTextProcessing",
+            code: "conda create -n voice_ai python=3.10 -y\nconda activate voice_ai\nconda install -y -c conda-forge pynini==2.1.5\npip install WeTextProcessing"
+          },
+          {
+            label: "PowerShell — 2. 补齐官方 CUDA/cuDNN 运行时动态库（严禁乱下野鸡网站 DLL）",
+            code: "pip install -U nvidia-cublas-cu12 nvidia-cudnn-cu12"
+          },
+          {
+            label: "PowerShell — 3. 启动配音 WebUI 前自动把当前环境 nvidia DLL 目录加入会话 PATH",
+            code: "$sitePkg = python -c \"import site; print(site.getsitepackages()[-1])\"\n$nvBins = Get-ChildItem -Path (Join-Path $sitePkg \"nvidia\") -Filter \"bin\" -Directory -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }\nif ($nvBins) { $env:Path = ($nvBins -join \";\") + \";\" + $env:Path }\nWrite-Host \"已注入 CUDA/cuDNN DLL 路径数:\" $nvBins.Count"
+          }
+        ],
+        verify: "运行 python -c \"import pynini, torch; print('pynini OK, CUDA:', torch.cuda.is_available())\" 无报错，WebUI 输入含数字中文台词能流畅合成配音。"
+      },
+      {
+        id: "16",
+        category: "Python & Git",
+        title: "[模型下载/环境] HuggingFace 下载权重超时 MaxRetryError 与 NumPy 2.x 依赖冲突一键修复",
+        image: "./images/fix-16-hf-mirror-numpy.svg",
+        imageCaption: "图解：HF_ENDPOINT 国内镜像高速拉权重 + 锁 NumPy<2 与多工具环境隔离",
+        errorSnippet: "MaxRetryError: huggingface.co / A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x",
+        brief: "全局配置 HF_ENDPOINT=https://hf-mirror.com 与魔搭 CLI 提速拉权重；遇到 NumPy 2.x 崩溃一键降回 numpy<2，多工具务必分环境隔离。",
+        symptoms: [
+          "漫剧/视频/配音项目首次自动下载模型权重时卡死报 ConnectTimeout / MaxRetryError: huggingface.co。",
+          "新装一个插件或配音工具后，旧项目突然报 NumPy 1.x cannot be run in NumPy 2.x 或端口 7860 冲突。"
+        ],
+        causes: [
+          "国内直连 huggingface.co 极易中断，未设置国内开源镜像变量 HF_ENDPOINT。",
+          "新依赖自动拉了破坏性升级的 NumPy 2.x，导致 OpenCV/InsightFace/SoVITS 集体崩溃。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 全局配置国内合规开源镜像 HF_ENDPOINT 与多线程下载加速",
+            code: "setx HF_ENDPOINT \"https://hf-mirror.com\"\nsetx HF_HUB_ENABLE_HF_TRANSFER \"1\"\npip install -U huggingface_hub hf_transfer modelscope"
+          },
+          {
+            label: "PowerShell — 2. 使用魔搭 ModelScope CLI 满速拉取大型漫剧/配音权重",
+            code: "modelscope download --model Wan-AI/Wan2.1-T2V-1.3B --local_dir D:\\AIModels\\Wan2.1-T2V-1.3B"
+          },
+          {
+            label: "PowerShell — 3. 一键回退 NumPy 2.x 冲突（ComfyUI 请用内置 python_embeded 执行）",
+            code: "pip install \"numpy<2\" --force-reinstall"
+          }
+        ],
+        verify: "新终端输出 HF_ENDPOINT=https://hf-mirror.com，python -c \"import numpy; print(numpy.__version__)\" 显示 1.26.x，权重满速下载且各工具独立启动无冲突。"
       }
     ];
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="HuggingFace国内镜像加速与NumPy 2.x多工具冲突修复图解">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #16</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">HuggingFace 下载权重超时 &amp; NumPy 2.x 多工具打架 · 全局根治</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">一次配好 HF_ENDPOINT 与魔搭高速通道，并用「锁定 NumPy &lt; 2 + 独立环境」彻底杜绝工具互毁。</text>
+
+  <!-- Left: HF Mirror + ModelScope -->
+  <rect x="24" y="84" width="406" height="232" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+  <rect x="24" y="84" width="406" height="34" rx="10" fill="#e0f2fe"/>
+  <rect x="24" y="106" width="406" height="12" fill="#e0f2fe"/>
+  <text x="227" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#0369a1">① 权重下载超时 → 国内合规高速双通道</text>
+
+  <text x="40" y="140" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">通道 1：全局环境变量（所有 HF 项目自动生效）</text>
+  <rect x="40" y="150" width="374" height="52" rx="6" fill="#0f172a"/>
+  <text x="50" y="170" class="mono" font-size="11" fill="#4ade80">setx HF_ENDPOINT "https://hf-mirror.com"</text>
+  <text x="50" y="188" class="mono" font-size="11" fill="#38bdf8">setx HF_HUB_ENABLE_HF_TRANSFER "1"</text>
+
+  <text x="40" y="226" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">通道 2：魔搭 ModelScope CLI 满速拉大型权重</text>
+  <rect x="40" y="236" width="374" height="58" rx="6" fill="#0f172a"/>
+  <text x="50" y="255" class="mono" font-size="10.5" fill="#e2e8f0">pip install -U modelscope hf_transfer</text>
+  <text x="50" y="272" class="mono" font-size="10.5" fill="#fde047">modelscope download --model Wan-AI/Wan2.1-T2V-1.3B</text>
+  <text x="50" y="286" class="mono" font-size="10.5" fill="#38bdf8">  --local_dir D:\AIModels\Wan2.1-T2V-1.3B</text>
+
+  <!-- Right: NumPy & Isolation -->
+  <rect x="450" y="84" width="406" height="232" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="450" y="84" width="406" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="450" y="106" width="406" height="12" fill="#d1fae5"/>
+  <text x="653" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">② 装新工具弄崩旧工具 → 依赖锁版 + 隔离</text>
+
+  <text x="466" y="140" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">急救：一键修复 NumPy 2.x 破坏性报错</text>
+  <rect x="466" y="150" width="374" height="44" rx="6" fill="#0f172a"/>
+  <text x="476" y="170" class="mono" font-size="11" fill="#4ade80">pip install "numpy&lt;2" --force-reinstall</text>
+  <text x="476" y="185" class="mono" font-size="10" fill="#94a3b8"># 回退至 1.26.x，恢复 OpenCV / InsightFace / SoVITS</text>
+
+  <text x="466" y="218" class="sans" font-size="12.5" font-weight="700" fill="#0f172a">多工具和平共存铁律（永不冲突）：</text>
+  <rect x="466" y="228" width="374" height="68" rx="7" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="478" y="248" class="sans" font-size="12" fill="#065f46">• ComfyUI 用自带 python_embeded（独立目录）</text>
+  <text x="478" y="267" class="sans" font-size="12" fill="#065f46">• CosyVoice / GPT-SoVITS 各自新建独立 Conda 环境</text>
+  <text x="478" y="286" class="sans" font-size="12" fill="#065f46">• 同时开多个 WebUI 遇到端口冲突加 --port 7861</text>
+</svg>
