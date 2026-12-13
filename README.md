@@ -1,0 +1,70 @@
+# Windows Local AI Fix — Windows 本地 AI 环境排错与工具箱
+
+面向 Windows 用户的本地 AI（Ollama / ComfyUI / CUDA & PyTorch / Cherry Studio）开源排错工具箱与中文报错知识库。
+
+- **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://windows-local-ai-fix.pages.dev`
+- **GitHub 开源仓库**：`https://github.com/huhu997/windows-local-ai-fix`
+
+---
+
+## 为什么做这个项目？
+
+中文搜索本地 AI 报错时，充斥着大量过时教程、失效链接与夹带捆绑软件的“一键包”。本项目的原则只有三条：
+
+1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
+2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
+3. **直击高频真实报错**：聚焦 Windows 独显用户最常踩的 10 个坑，每条均给出原始英文报错、核心原因、可直接复制的命令与验证标准。
+
+---
+
+## 免费排错脚本速查表（`scripts/`）
+
+> 国内访问 GitHub 下载慢？请直接前往镜像站 `https://windows-local-ai-fix.pages.dev` 免代理秒下（与本仓 `scripts/` 内容完全一致）。
+
+| 脚本文件 | 核心功能 | 安全机制 |
+| :--- | :--- | :--- |
+| [`scripts/check-ai-env.bat`](./scripts/check-ai-env.bat) | **一键环境体检**：依次输出 NVIDIA 显卡/驱动/显存、`nvcc`、全局 Python、Git、Ollama 及 `OLLAMA_MODELS`、C 盘剩余空间（GB） | 纯只读检测，无任何写入操作，结尾自动暂停方便截图 |
+| [`scripts/move-ollama-models.bat`](./scripts/move-ollama-models.bat) | **安全迁移 Ollama 模型出 C 盘**：交互输入目标目录、写入 `OLLAMA_MODELS`、`robocopy` 安全复制旧模型 | **绝不自动删除原 C 盘目录**，验证无误后由用户手动清理 |
+| [`scripts/set-pip-mirror.bat`](./scripts/set-pip-mirror.bat) | **pip 镜像源切换器**：1 清华源 / 2 阿里云源 / 3 恢复官方默认源，改完自动打印 `pip config list` 验证 | 先检测 pip 可用性，仅操作用户级 `pip config` |
+
+---
+
+## 10 大高频报错排查直达表（`docs/`）
+
+| # | 分类 | 高频报错主题 | 文档直达 |
+| :-: | :--- | :--- | :--- |
+| 01 | `Ollama` | Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（`OLLAMA_MODELS` 不生效解决） | [ollama-fixes.md](./docs/ollama-fixes.md#ollama-move-models) |
+| 02 | `Ollama` | 拉取模型下载速度慢 / 断流 / 报错 `EOF` 或 `connection reset` 解决方法 | [ollama-fixes.md](./docs/ollama-fixes.md#ollama-pull-eof) |
+| 03 | `CUDA/PyTorch` | RTX 50 系显卡报错 `no kernel image is available for execution on the device`（`sm_120` / CUDA 12.8+） | [cuda-pytorch-fixes.md](./docs/cuda-pytorch-fixes.md#pytorch-rtx50-sm120) |
+| 04 | `CUDA/PyTorch` | 明明装了独显，为什么 `torch.cuda.is_available()` 返回 `False`？排查清单 | [cuda-pytorch-fixes.md](./docs/cuda-pytorch-fixes.md#pytorch-cuda-false) |
+| 05 | `Python/Git` | Windows 跑开源 AI 项目报错 `pip` 超时 / 找不到 `git` / 环境变量不生效一键修复 | [cuda-pytorch-fixes.md](./docs/cuda-pytorch-fixes.md#python-git-pip-fix) |
+| 06 | `ComfyUI` | 启动闪退 / 终端一闪而过 / 报错 `Torch not compiled with CUDA enabled` | [comfyui-fixes.md](./docs/comfyui-fixes.md#comfyui-crash-nocuda) |
+| 07 | `ComfyUI` | 8G/12G 显存生图报错 `CUDA out of memory`（`--lowvram` / `--medvram` 防崩溃参数） | [comfyui-fixes.md](./docs/comfyui-fixes.md#comfyui-oom-lowvram) |
+| 08 | `ComfyUI` | Manager 插件装不上 / GitHub 连接超时 `Failed to connect to github.com` | [comfyui-fixes.md](./docs/comfyui-fixes.md#comfyui-manager-github) |
+| 09 | `CherryStudio` | 接入本地 Ollama 报错 `Connection Refused` / 局域网无法访问（`OLLAMA_HOST=0.0.0.0`） | [cherry-studio-kb.md](./docs/cherry-studio-kb.md#cherrystudio-ollama-host) |
+| 10 | `CherryStudio` | 普通电脑 Cherry Studio + Ollama 搭本地知识库，Embedding 报错与维度不匹配排查 | [cherry-studio-kb.md](./docs/cherry-studio-kb.md#cherrystudio-embedding-dim) |
+
+---
+
+## 项目目录说明
+
+```text
+windows-local-ai-fix/
+├── .gitattributes          # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
+├── README.md               # 项目总览与排错直达索引
+├── scripts/                # 3 个 Windows 排错脚本 + Issue 批量发布脚本
+├── docs/                   # 4 份深度排错文档（覆盖 10 大高频报错）
+├── issues/                 # 10 条结构化 SEO GitHub Issue 模板数据
+└── site/                   # Cloudflare Pages 零外部依赖静态镜像站
+```
+
+---
+
+## 省事工具包 & 1v1 远程环境排错说明
+
+如果不想自己逐条排查，或环境冲突较复杂希望直接一次跑通：
+
+- **省事资料包 / 离线排错工具集**：`YOUR_NETDISK_TOOLBOX_URL`
+- **1v1 远程环境排错（合规店铺入口）**：`YOUR_XHS_OR_XIANYU_URL`
+
+> **明确服务边界**：1v1 远程排错**仅限本地 AI 环境安装、报错修复与跑通首条对话 / 首张出图，不接定制开发与模型训练**。建议联系前先运行 `check-ai-env.bat` 截图留存，大幅缩短定位时间。

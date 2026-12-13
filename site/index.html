@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · PyTorch · Cherry Studio</title>
+  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：提供国内免代理直下的环境体检、Ollama C盘安全迁移、pip 镜像切换脚本，以及 RTX 50系 sm_120、CUDA out of memory、ComfyUI 闪退、Cherry Studio 知识库 Embedding 等 10 大高频报错实操修复方案。">
+  <meta name="keywords" content="Windows本地AI排错,Ollama C盘迁移,OLLAMA_MODELS不生效,RTX 5090 sm_120,no kernel image,torch.cuda.is_available False,ComfyUI闪退,CUDA out of memory,ComfyUI Manager超时,Cherry Studio Connection Refused,OLLAMA_HOST,本地知识库Embedding维度不匹配">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Windows Local AI Fix">
+  <meta property="og:title" content="Windows 本地 AI 环境排错与工具箱（国内免代理直下）">
+  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 10 大高频报错可复制修复方案：覆盖 Ollama、ComfyUI、RTX 50 系 PyTorch/CUDA 与 Cherry Studio 知识库。">
+  <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/">
+
+  <!-- FAQPage Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "[Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先在 Windows 右下角托盘右键彻底退出 Ollama，然后创建目标目录（如 D:\\OllamaModels），执行 setx OLLAMA_MODELS \"D:\\OllamaModels\" 写入用户环境变量，并使用 robocopy 将 %USERPROFILE%\\.ollama\\models 安全复制到新目录。重启 Ollama 并在新终端运行 ollama list 确认正常后，再手动删除旧目录。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[Ollama] 拉取模型下载速度慢、断流、报错 EOF 或 connection reset 怎么解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "利用 Ollama 断点续传特性在 PowerShell 中循环重试 ollama pull；同时检查并清除失效的 HTTP_PROXY/HTTPS_PROXY 残留代理变量；热门开源模型也可通过国内合规的 ModelScope 魔搭社区直接执行 ollama run modelscope.cn/... 拉取 GGUF。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device 怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RTX 50 系 Blackwell 架构算力代号为 sm_120，必须更新支持 CUDA 12.8+ 的 NVIDIA 驱动，并在项目虚拟环境中卸载旧 PyTorch，重新安装支持 cu128 的 PyTorch：pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128，并用 GPU 矩阵乘法验证。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "最常见原因是直接执行 pip install torch 装成了 CPU-only 版本（torch.version.cuda 为 None），或虚拟环境错位、显卡驱动过旧。卸载后使用官方 --index-url https://download.pytorch.org/whl/cu124（50系用 cu128）重装即可。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[Python/Git] Windows 跑开源 AI 项目报错 pip 超时、找不到 git 或环境变量不生效怎么修？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "运行 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple 切换国内镜像并延长 timeout；使用 winget 补装 Git 与 Python 3.11；在 Windows 应用执行别名中关闭微软商店 python.exe 占位符，并重新打开终端刷新 PATH。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[ComfyUI] 启动闪退、终端一闪而过或报错 Torch not compiled with CUDA enabled 怎么排查？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "在 ComfyUI_windows_portable 目录打开 PowerShell 手动运行 .\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build 保留报错；若显示 Torch not compiled with CUDA enabled，使用内置 python_embeded 卸载并用 cu124/cu128 重装 PyTorch，同时确保目录在纯英文短路径。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[ComfyUI] 8G/12G 显存生图报错 CUDA out of memory 怎么配置启动参数？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "8G 显存在 run_nvidia_gpu.bat 中添加 --lowvram --fp8_e4m3fn-unet --fp8_e4m3fn-text-enc --disable-smart-memory；12G 显存添加 --normalvram --fp8_e4m3fn-unet；并在工作流中将 VAE Decode 替换为分块解码节点 VAE Decode (Tiled)，优先选用 FP8/GGUF 量化权重。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[ComfyUI] Manager 插件装不上、GitHub 连接超时 Failed to connect to github.com 怎么解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先清理 Git 全局失效代理（git config --global --unset http.proxy / https.proxy），增大 http.postBuffer 并关闭低速断开限制；为 ComfyUI 内置 python_embeded 配置清华 PyPI 镜像源；网络仍不稳时可下载官方 Release 压缩包解压至 custom_nodes 并手动安装 requirements.txt。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[Cherry Studio] 接入本地 Ollama 报错 Connection Refused 或局域网无法访问怎么配置？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "确认 Ollama 已启动后，退出托盘进程并设置 setx OLLAMA_HOST \"0.0.0.0:11434\" 与 setx OLLAMA_ORIGINS \"*\"，在管理员 PowerShell 对专用网络放行 TCP 11434 防火墙入站规则，重启 Ollama 后在 Cherry Studio 填写 http://127.0.0.1:11434 或局域网主机 IP。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "[本地知识库] Cherry Studio + Ollama 搭知识库，Embedding 报错与维度不匹配怎么解决？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "知识库必须使用专用嵌入模型（如 ollama pull bge-m3 或 nomic-embed-text），不可使用对话模型；若中途换模型导致 dimension mismatch，需新建知识库固定单一 Embedding 模型并重新导入；建议将 Chunk Size 设为 500-800 防止上下文超限。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --mark-bg: #fde047;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text) !important;
+      font-size: 13px;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent) !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      max-width: 780px;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      max-width: 760px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 96px 14px 44px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .quick-tag {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.12s ease;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Section */
+    .section {
+      padding: 30px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Script cards */
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .script-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .script-file {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .safe-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .script-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .script-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Filter tabs */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      font-size: 12px;
+      opacity: 0.78;
+      margin-left: 4px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .text-btn {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .text-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Issue cards */
+    .fixes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fix-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .fix-card.open {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .fix-summary {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .fix-summary:hover {
+      background: #f8fafc;
+    }
+
+    .fix-summary-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fix-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .fix-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cat-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .fix-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .fix-error-snippet {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .fix-brief {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .toggle-indicator {
+      flex-shrink: 0;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .fix-card.open .toggle-indicator {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .fix-body {
+      display: none;
+      padding: 0 20px 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fix-card.open .fix-body {
+      display: block;
+    }
+
+    .detail-block {
+      margin-top: 16px;
+    }
+
+    .detail-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Code blocks */
+    .code-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-sm);
+      margin: 10px 0 12px;
+      overflow: hidden;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    .verify-box {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    mark {
+      background: var(--mark-bg);
+      color: var(--text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Support / CTA */
+    .support-card {
+      margin: 34px 0 42px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .support-card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--text);
+    }
+
+    .support-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .boundary-note {
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .support-actions .btn {
+      width: 100%;
+      padding: 11px 16px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .scripts-grid {
+        grid-template-columns: 1fr;
+      }
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 0 22px;
+      }
+      .fix-summary {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">AI</span>
+        <span>Windows Local AI Fix</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#scripts">脚本直下</a>
+        <a href="#fixes">报错检索</a>
+        <a href="#support">省事支持</a>
+        <a class="nav-pill" data-config-link="githubRepo" href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">纯官方合规思路 · 零外部依赖国内秒开 · 脚本开源可审查</div>
+        <h1>Windows 本地 AI 环境排错与工具箱</h1>
+        <p class="hero-desc">
+          专为 Windows 独显/本地部署用户整理：免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、CUDA / PyTorch 与 Cherry Studio 10 大高频疑难，所有命令即点即复制。
+        </p>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="输入中文关键词或粘贴英文报错，如：sm_120、OLLAMA_MODELS、CUDA out of memory、EOF..."
+            aria-label="搜索本地 AI 报错方案"
+          >
+          <button id="clearSearchBtn" class="search-clear" type="button">清空</button>
+        </div>
+
+        <div class="quick-tags" aria-label="高频报错快捷词">
+          <span>高频速查：</span>
+          <button class="quick-tag" type="button" data-query="OLLAMA_MODELS">OLLAMA_MODELS</button>
+          <button class="quick-tag" type="button" data-query="sm_120">RTX 50系 sm_120</button>
+          <button class="quick-tag" type="button" data-query="is_available">CUDA False</button>
+          <button class="quick-tag" type="button" data-query="CUDA out of memory">OOM 爆显存</button>
+          <button class="quick-tag" type="button" data-query="Connection Refused">Connection Refused</button>
+          <button class="quick-tag" type="button" data-query="Embedding">Embedding 维度</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scripts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">免费排错脚本（国内免梯子直接下载）</h2>
+            <p class="section-sub">全部 .bat 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可审查源码，绝不自动删除用户文件、不改高危注册表。</p>
+          </div>
+        </div>
+
+        <div class="scripts-grid">
+          <article class="script-card">
+            <div>
+              <div class="script-head">
+                <span class="script-file">check-ai-env.bat</span>
+                <span class="safe-badge">纯只读体检</span>
+              </div>
+              <p class="script-desc">一键输出 NVIDIA 显卡/驱动/显存、CUDA (nvcc)、Python、Git、Ollama 与 OLLAMA_MODELS 路径及 C 盘剩余 GB，结尾暂停方便截图排查。</p>
+              <div class="script-meta">国内免梯子直接下载 · 源码开源可审查 · 无 wmic 兼容 Win11</div>
+            </div>
+            <a class="btn btn-primary" href="./downloads/check-ai-env.bat" download="check-ai-env.bat">直接下载 check-ai-env.bat</a>
+          </article>
+
+          <article class="script-card">
+            <div>
+              <div class="script-head">
+                <span class="script-file">move-ollama-models.bat</span>
+                <span class="safe-badge">只复制不删源</span>
+              </div>
+              <p class="script-desc">安全将 Ollama 模型迁移出 C 盘：交互输入目标路径、写入 OLLAMA_MODELS 环境变量，并用 robocopy 安全复制已有模型（绝不自动删除旧目录）。</p>
+              <div class="script-meta">国内免梯子直接下载 · 源码开源可审查 · 验证后再手动删旧</div>
+            </div>
+            <a class="btn btn-primary" href="./downloads/move-ollama-models.bat" download="move-ollama-models.bat">直接下载 move-ollama-models.bat</a>
+          </article>
+
+          <article class="script-card">
+            <div>
+              <div class="script-head">
+                <span class="script-file">set-pip-mirror.bat</span>
+                <span class="safe-badge">可随时恢复</span>
+              </div>
+              <p class="script-desc">交互式切换 Python pip 镜像源：支持 1 清华大学源 / 2 阿里云源 / 3 恢复官方默认源，改完自动运行 pip config list 校验生效结果。</p>
+              <div class="script-meta">国内免梯子直接下载 · 源码开源可审查 · 仅修改 pip 配置</div>
+            </div>
+            <a class="btn btn-primary" href="./downloads/set-pip-mirror.bat" download="set-pip-mirror.bat">直接下载 set-pip-mirror.bat</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fixes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">10 大高频报错实操排查库</h2>
+            <p class="section-sub">点击任意卡片展开完整步骤；所有代码块右上角支持一键复制。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div id="categoryTabs" class="tabs" role="tablist" aria-label="报错分类筛选"></div>
+          <div class="toolbar-actions">
+            <span id="resultCount">共 10 条方案</span>
+            <button id="toggleAllBtn" class="text-btn" type="button">展开全部</button>
+          </div>
+        </div>
+
+        <div id="fixesList" class="fixes-list"></div>
+        <div id="emptyState" class="empty-state">
+          <p style="margin:0 0 10px;font-size:15px;color:var(--text);">未匹配到对应报错方案</p>
+          <p style="margin:0 0 14px;font-size:13.5px;">建议尝试缩短英文报错片段（例如只搜 <code>sm_120</code>、<code>EOF</code>、<code>OOM</code>、<code>11434</code>），或点击下方重置筛选。</p>
+          <button id="resetFilterBtn" class="btn btn-secondary" type="button">重置搜索与分类</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="container">
+      <div class="support-card">
+        <div class="support-grid">
+          <div>
+            <h2>不想逐条折腾？可选省事资料包或 1v1 远程排错</h2>
+            <p>
+              本站全部脚本与排错命令均永久免费开源，按上方步骤即可独立解决绝大多数问题。如果你的机器存在多版本 Python/CUDA 冲突，或希望省下折腾时间直接跑通环境，可按需选择：
+            </p>
+            <div class="boundary-note">
+              <strong>明确交付边界：</strong>1v1 远程环境排错<strong>仅限本地 AI 环境安装、报错修复与跑通首条对话 / 首张出图，不接定制开发与模型训练</strong>。咨询前建议先运行上方 <code>check-ai-env.bat</code> 截图，定位更快。
+            </div>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-secondary" data-config-link="netdiskUrl" href="YOUR_NETDISK_TOOLBOX_URL" target="_blank" rel="noopener noreferrer">获取省事资料包（离线依赖与工具合集）</a>
+            <a class="btn btn-primary" data-config-link="serviceUrl" href="YOUR_XHS_OR_XIANYU_URL" target="_blank" rel="noopener noreferrer">预约 1v1 远程环境排错（合规店铺）</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>Windows Local AI Fix · 面向 Windows 用户的开源本地 AI 环境排错工具箱 · 无外部 CDN 跟踪脚本</div>
+      <div style="margin-top:6px;">
+        开源代码托管于 <a data-config-link="githubRepo" href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>，欢迎提交新报错案例与改进建议。
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 集中配置区：上线前只需修改以下 4 项占位符，页面所有入口链接将自动同步
+    // =========================================================================
+    const SITE_CONFIG = {
+      siteUrl: "https://windows-local-ai-fix.pages.dev",
+      githubRepo: "https://github.com/huhu997/windows-local-ai-fix",
+      netdiskUrl: "YOUR_NETDISK_TOOLBOX_URL",
+      serviceUrl: "YOUR_XHS_OR_XIANYU_URL"
+    };
+
+    const CATEGORIES = [
+      { id: "all", label: "全部" },
+      { id: "Ollama", label: "Ollama" },
+      { id: "ComfyUI", label: "ComfyUI" },
+      { id: "CUDA & PyTorch", label: "CUDA & PyTorch" },
+      { id: "Cherry Studio", label: "Cherry Studio" },
+      { id: "Python & Git", label: "Python & Git" }
+    ];
+
+    const FIXES_DATA = [
+      {
+        id: "01",
+        category: "Ollama",
+        title: "[Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）",
+        errorSnippet: "write C:\\Users\\...\\.ollama\\models: There is not enough space on the disk / no space left on device",
+        brief: "先彻底退出托盘 Ollama，写入 OLLAMA_MODELS 用户变量并用 robocopy 安全复制，重启后再删旧目录。",
+        symptoms: [
+          "拉取 1~2 个大模型后 C 盘爆红，报错 There is not enough space on the disk 或 no space left on device。",
+          "手动设置了 OLLAMA_MODELS 环境变量但模型仍写入 C 盘，或重启后 ollama list 变空。"
+        ],
+        causes: [
+          "Ollama 默认将模型存放在 %USERPROFILE%\\.ollama\\models（C 盘）。",
+          "修改环境变量时任务栏右下角 Ollama 后台进程未彻底 Quit，或旧命令行窗口未重新打开。",
+          "修改路径不会自动搬运原有模型，需手动安全复制过去。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 托盘右键 Quit Ollama 后确认进程结束，建目录并写入变量",
+            code: "Get-Process -Name \"ollama\",\"ollama app\" -ErrorAction SilentlyContinue | Stop-Process -Force\nNew-Item -ItemType Directory -Path \"D:\\OllamaModels\" -Force\nsetx OLLAMA_MODELS \"D:\\OllamaModels\""
+          },
+          {
+            label: "CMD / PowerShell — 2. 用 robocopy 安全复制已有模型（不删除原文件）",
+            code: "robocopy \"%USERPROFILE%\\.ollama\\models\" \"D:\\OllamaModels\" /E /COPY:DAT /R:2 /W:3 /MT:4"
+          },
+          {
+            label: "PowerShell — 3. 重启 Ollama 并在新窗口验证环境变量与模型列表",
+            code: "[Environment]::GetEnvironmentVariable(\"OLLAMA_MODELS\", \"User\")\nollama list"
+          }
+        ],
+        verify: "新窗口输出 D:\\OllamaModels，且 ollama list 能看到原有模型并正常对话后，再手动删除旧目录 %USERPROFILE%\\.ollama\\models（也可直接下载上方 move-ollama-models.bat 执行）。"
+      },
+      {
+        id: "02",
+        category: "Ollama",
+        title: "[Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法",
+        errorSnippet: "Error: pull model manifest: Get \"https://registry.ollama.ai/v2/...\": EOF / wsarecv: connection reset",
+        brief: "利用 Ollama 断点续传写循环自动重试，排查残留代理变量，或直接用 ModelScope 魔搭合规源拉取 GGUF。",
+        symptoms: [
+          "ollama pull 进度卡在 99% 或速度骤降，频繁中断报错 EOF、unexpected EOF、connection reset 或 context deadline exceeded。"
+        ],
+        causes: [
+          "大模型单文件 4GB~20GB，长连接抖动触发断流，默认命令不会自动循环续传。",
+          "系统残留已关闭软件的 HTTP_PROXY / HTTPS_PROXY 环境变量导致握手立即重置。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 方案 A：断点续传自动重试循环（可替换模型名）",
+            code: "$model = \"qwen2.5:7b\"\nfor ($i = 1; $i -le 10; $i++) {\n    Write-Host \"第 $i 次尝试拉取 $model ...\" -ForegroundColor Cyan\n    ollama pull $model\n    if ($LASTEXITCODE -eq 0) { Write-Host \"拉取成功！\" -ForegroundColor Green; break }\n    Start-Sleep -Seconds 3\n}"
+          },
+          {
+            label: "PowerShell — 方案 B：检查并临时清理失效代理环境变量",
+            code: "Get-ChildItem Env: | Where-Object { $_.Name -match \"PROXY\" }\nRemove-Item Env:HTTP_PROXY, Env:HTTPS_PROXY, Env:ALL_PROXY -ErrorAction SilentlyContinue"
+          },
+          {
+            label: "PowerShell — 方案 C：通过国内合规平台 ModelScope 直接运行开源 GGUF",
+            code: "ollama run modelscope.cn/Qwen/Qwen2.5-7B-Instruct-GGUF:Q4_K_M"
+          }
+        ],
+        verify: "终端完整打印 verifying sha256 digest、writing manifest、success，且 ollama list 显示正常体积并可对话。"
+      },
+      {
+        id: "03",
+        category: "CUDA & PyTorch",
+        title: "[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device",
+        errorSnippet: "RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)",
+        brief: "RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。",
+        symptoms: [
+          "RTX 5090 / 5080 / 5070 Ti / 5070 运行 ComfyUI、Whisper 或推理代码时崩溃，报 no kernel image is available for execution on the device 或 CUDA capability sm_120 is not compatible。"
+        ],
+        causes: [
+          "RTX 50 系采用 Blackwell 架构（sm_120），需要 CUDA 12.8+ 编译的 PyTorch 算子。",
+          "多数项目默认 requirements.txt 仍停留在 cu118/cu121/cu124，仅支持到 sm_90。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 核对显卡驱动右上角 CUDA Version >= 12.8",
+            code: "nvidia-smi"
+          },
+          {
+            label: "PowerShell — 2. 在项目虚拟环境中卸载旧版并安装官方 cu128 PyTorch",
+            code: "pip uninstall -y torch torchvision torchaudio\npip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128"
+          },
+          {
+            label: "PowerShell — ComfyUI 便携包用户请在根目录用内置 Python 执行",
+            code: ".\\python_embeded\\python.exe -m pip uninstall -y torch torchvision torchaudio\n.\\python_embeded\\python.exe -m pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128"
+          },
+          {
+            label: "PowerShell — 3. 真实 GPU 矩阵乘法验证 sm_120",
+            code: "python -c \"import torch; print('PyTorch:', torch.__version__, 'CUDA:', torch.version.cuda, 'Arch:', torch.cuda.get_arch_list()); x = torch.randn(64, 64, device='cuda'); print('GPU OK:', (x @ x).shape)\""
+          }
+        ],
+        verify: "torch.version.cuda 显示 12.8+，Arch 列表包含 sm_120，且顺利打印 GPU OK: torch.Size([64, 64])。"
+      },
+      {
+        id: "04",
+        category: "CUDA & PyTorch",
+        title: "[PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单",
+        errorSnippet: "torch.cuda.is_available() -> False / torch.__version__ = 2.x.x+cpu",
+        brief: "80% 是直接 pip install torch 装成了 CPU 版，先 1 行命令定性，再按显卡代数重装 cu124 或 cu128。",
+        symptoms: [
+          "有 NVIDIA 独显但模型纯吃 CPU，torch.cuda.is_available() 返回 False，或报 Torch not compiled with CUDA enabled。"
+        ],
+        causes: [
+          "未加 --index-url 直接 pip install torch，Windows 默认安装 CPU-only 版本（torch.version.cuda 为 None）。",
+          "全局 Python 与虚拟环境错位，或 NVIDIA 驱动版本低于 PyTorch 所需的 CUDA 版本。",
+          "安装了过新的 Python 版本（如 3.13+ 早期）未命中 CUDA wheel（AI 生态推荐 Python 3.10 / 3.11）。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 一行命令定位 Python 路径与当前 Torch 编译类型",
+            code: "python -c \"import sys, torch; print('Python:', sys.executable); print('Torch:', torch.__version__); print('Torch CUDA:', torch.version.cuda); print('Available:', torch.cuda.is_available())\""
+          },
+          {
+            label: "PowerShell — 2. 彻底清除 CPU 版并重装官方 CUDA 版（20/30/40系用 cu124，50系换 cu128）",
+            code: "pip uninstall -y torch torchvision torchaudio\npip cache purge\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124"
+          },
+          {
+            label: "PowerShell — 3. 复检 GPU 可用性与显卡型号",
+            code: "python -c \"import torch; print('Available:', torch.cuda.is_available()); print('Device:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NONE')\""
+          }
+        ],
+        verify: "输出 Available: True 并准确打印出你的 NVIDIA 独立显卡型号。"
+      },
+      {
+        id: "05",
+        category: "Python & Git",
+        title: "[Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复",
+        errorSnippet: "ReadTimeoutError: files.pythonhosted.org / 'git' is not recognized as an internal or external command",
+        brief: "切换清华/阿里云 PyPI 镜像，用 winget 补装 Git 与 Python 3.11，关闭微软商店应用执行别名并刷新 PATH。",
+        symptoms: [
+          "pip 安装依赖报 ReadTimeoutError 超时。",
+          "终端提示 'git' 或 'python' is not recognized / 无法识别，或刚装完软件当前终端依旧找不到。"
+        ],
+        causes: [
+          "默认官方 PyPI 源国内直连丢包严重；安装 Python 时漏勾 Add python.exe to PATH。",
+          "装完软件后未新开终端刷新 PATH，或被 Windows 微软商店 python.exe 应用执行别名劫持。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 配置清华大学 PyPI 镜像源并延长超时（也可运行 set-pip-mirror.bat）",
+            code: "pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple\npip config set global.timeout 120"
+          },
+          {
+            label: "PowerShell — 2. 使用官方 winget 补装 Git 与推荐的 Python 3.11",
+            code: "winget install --id Git.Git -e --source winget\nwinget install --id Python.Python.3.11 -e --source winget"
+          },
+          {
+            label: "PowerShell — 3. 不重启刷新当前终端 PATH（同时在 Windows 设置中关闭 python.exe 应用执行别名）",
+            code: "$env:Path = [System.Environment]::GetEnvironmentVariable(\"Path\",\"Machine\") + \";\" + [System.Environment]::GetEnvironmentVariable(\"Path\",\"User\")\npython --version; git --version; pip config list"
+          }
+        ],
+        verify: "新打开 PowerShell 执行 python --version、git --version、pip config list 均正常返回版本号与国内镜像配置。"
+      },
+      {
+        id: "06",
+        category: "ComfyUI",
+        title: "[ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled",
+        errorSnippet: "AssertionError: Torch not compiled with CUDA enabled / Found no NVIDIA driver on your system",
+        brief: "用 PowerShell 手动拉起主程序留住报错日志，重装便携包内置 python_embeded 的 CUDA 版 PyTorch 并避免中文路径。",
+        symptoms: [
+          "双击 run_nvidia_gpu.bat 后黑框一闪而过，网页无法打开。",
+          "手动运行看到 Torch not compiled with CUDA enabled 或缺少模块。"
+        ],
+        causes: [
+          "安装第三方自定义节点时，某节点的 requirements.txt 把内置 CUDA 版 torch 覆盖成了 CPU 版。",
+          "目录包含中文/空格，或解压不完整导致 DLL 加载失败。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 在 ComfyUI_windows_portable 根目录手动运行，锁定真实报错",
+            code: ".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build"
+          },
+          {
+            label: "PowerShell — 2. 修复内置 Python 的 CUDA 版 PyTorch（RTX 50系请将 cu124 改为 cu128）",
+            code: ".\\python_embeded\\python.exe -m pip uninstall -y torch torchvision torchaudio\n.\\python_embeded\\python.exe -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124"
+          },
+          {
+            label: "PowerShell — 3. 检查内置 Python 的 CUDA 状态（并确保目录在纯英文短路径如 D:\\AI\\ComfyUI）",
+            code: ".\\python_embeded\\python.exe -c \"import torch; print(torch.__version__, torch.cuda.is_available())\""
+          }
+        ],
+        verify: "检测输出 True，运行后终端打印 To see the GUI go to: http://127.0.0.1:8188 且浏览器正常打开界面。"
+      },
+      {
+        id: "07",
+        category: "ComfyUI",
+        title: "[ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）",
+        errorSnippet: "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.25 GiB",
+        brief: "在 run_nvidia_gpu.bat 中配置 --lowvram / --fp8 分层卸载参数，替换 VAE Decode (Tiled) 并清理后台显存占用。",
+        symptoms: [
+          "跑 SDXL / Flux / 高清放大时，走到 KSampler 或 VAE Decode 阶段直接崩溃报 CUDA out of memory。"
+        ],
+        causes: [
+          "大模型 FP16 权重加高分辨率整图 VAE 解码瞬间突破 8G/12G 显存天花板。",
+          "后台运行的 Ollama、Chrome 硬件加速或录屏软件额外占用了 1~2GB 显存。"
+        ],
+        steps: [
+          {
+            label: "BAT — 8G 显存推荐启动命令（替换 run_nvidia_gpu.bat 内启动行）",
+            code: ".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --lowvram --fp8_e4m3fn-unet --fp8_e4m3fn-text-enc --disable-smart-memory\npause"
+          },
+          {
+            label: "BAT — 12G 显存平衡模式启动命令（若跑超大工作流仍 OOM 则改用 --lowvram）",
+            code: ".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --normalvram --fp8_e4m3fn-unet\npause"
+          },
+          {
+            label: "PowerShell — 检查并排查后台显存占用进程",
+            code: "nvidia-smi"
+          }
+        ],
+        verify: "启动终端显示 Set vram state to: LOW_VRAM（8G 模式），工作流替换为 VAE Decode (Tiled) 并使用 FP8/GGUF 权重后顺利出图无 OOM。"
+      },
+      {
+        id: "08",
+        category: "ComfyUI",
+        title: "[ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com",
+        errorSnippet: "fatal: unable to access 'https://github.com/...': Failed to connect to github.com port 443",
+        brief: "清理 Git 残留失效代理、调大缓冲防止断流，并为 ComfyUI 内置 python_embeded 单独配置清华 PyPI 镜像源。",
+        symptoms: [
+          "ComfyUI-Manager 安装缺失节点或 git clone 时报错 Failed to connect to github.com、Fetch failed 或 pip 依赖超时。"
+        ],
+        causes: [
+          "Git 全局配置残留失效的 http.proxy / https.proxy 导致所有请求失败。",
+          "便携包内置 python_embeded 未配置国内 PyPI 源，节点克隆成功但 requirements.txt 全部装不上。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 排查并清除 Git 全局残留代理，优化大仓库防断流参数",
+            code: "git config --global --list\ngit config --global --unset http.proxy\ngit config --global --unset https.proxy\ngit config --global http.postBuffer 524288000\ngit config --global http.lowSpeedLimit 0\ngit config --global http.lowSpeedTime 999999"
+          },
+          {
+            label: "PowerShell — 2. 为 ComfyUI 内置 Python 单独设置清华 PyPI 镜像",
+            code: ".\\python_embeded\\python.exe -m pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple\n.\\python_embeded\\python.exe -m pip config set global.timeout 120"
+          },
+          {
+            label: "PowerShell — 3. 官方离线兜底：解压官方 Release 到 custom_nodes 后手动装依赖",
+            code: ".\\python_embeded\\python.exe -m pip install -r .\\ComfyUI\\custom_nodes\\ComfyUI-Manager\\requirements.txt"
+          }
+        ],
+        verify: "重启 ComfyUI 无 IMPORT FAILED 红色报错，右上角正常出现 Manager 按钮，且可顺利装完带依赖的节点。"
+      },
+      {
+        id: "09",
+        category: "Cherry Studio",
+        title: "[Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）",
+        errorSnippet: "Error: connect ECONNREFUSED 127.0.0.1:11434 / fetch failed",
+        brief: "先确认 Ollama 端口存活，设置 OLLAMA_HOST=0.0.0.0:11434 与 OLLAMA_ORIGINS=*，并对局域网放行防火墙 TCP 11434。",
+        symptoms: [
+          "Cherry Studio 点击「检查」报错 ECONNREFUSED 127.0.0.1:11434 或 fetch failed。",
+          "本机能连但同局域网另一台电脑/手机填 http://192.168.x.x:11434 完全无法访问。"
+        ],
+        causes: [
+          "Ollama 服务未运行，或默认仅绑定 127.0.0.1:11434 拒绝局域网 IP 访问。",
+          "Windows 防火墙拦截了外部设备对 TCP 11434 端口的入站请求。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 测试本机 11434 端口是否存活",
+            code: "Invoke-RestMethod -Uri \"http://127.0.0.1:11434/api/tags\""
+          },
+          {
+            label: "PowerShell — 2. 托盘退出 Ollama 后配置监听全部内网接口与跨域允许",
+            code: "setx OLLAMA_HOST \"0.0.0.0:11434\"\nsetx OLLAMA_ORIGINS \"*\""
+          },
+          {
+            label: "管理员 PowerShell — 3. 仅对专用内网放行 TCP 11434 防火墙入站（切勿暴露公网）",
+            code: "New-NetFirewallRule -DisplayName \"Ollama Local LAN 11434\" -Direction Inbound -Protocol TCP -LocalPort 11434 -Action Allow -Profile Private"
+          },
+          {
+            label: "PowerShell — 4. 重启 Ollama 后核对 0.0.0.0:11434 监听状态",
+            code: "Get-NetTCPConnection -LocalPort 11434 -State Listen | Select-Object LocalAddress, LocalPort, State"
+          }
+        ],
+        verify: "监听地址显示 0.0.0.0:11434，浏览器打开 http://127.0.0.1:11434 显示 Ollama is running，Cherry Studio 点击「检查」通过。"
+      },
+      {
+        id: "10",
+        category: "Cherry Studio",
+        title: "[本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查",
+        errorSnippet: "does not support embeddings / InvalidDimensionException: dimension 768 does not match 1024",
+        brief: "拉取专用嵌入模型 bge-m3 或 nomic-embed-text，切勿混用对话模型或中途换模型，并将分段大小控制在 500~800。",
+        symptoms: [
+          "知识库上传 PDF / Markdown / Word 向量化时出现红色叹号，报 does not support embeddings、dimension mismatch 或 input length exceeds the context length。"
+        ],
+        causes: [
+          "误把对话模型（如 qwen2.5、deepseek-r1）选成了知识库嵌入模型。",
+          "同一知识库中途更换了不同维度的 Embedding 模型（如 768 维换 1024 维）。",
+          "Chunk Size 设过大超出单段上下文上限，或上传了纯图片扫描版 PDF。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 拉取专用中英文 Embedding 模型（首选 bge-m3；8G 轻薄本可选 nomic-embed-text）",
+            code: "ollama pull bge-m3"
+          },
+          {
+            label: "PowerShell — 2. 直接测试 Ollama /api/embed 接口并核对向量维度",
+            code: "$body = @{ model = \"bge-m3\"; input = \"Windows 本地知识库测试文本\" } | ConvertTo-Json\n$res = Invoke-RestMethod -Uri \"http://127.0.0.1:11434/api/embed\" -Method Post -Body $body -ContentType \"application/json; charset=utf-8\"\nWrite-Host \"Embedding 成功！返回向量维度:\" $res.embeddings[0].Count"
+          }
+        ],
+        verify: "接口返回向量维度 1024（nomic-embed-text 为 768）；发生维度冲突时在 Cherry Studio 新建干净知识库固定选用 bge-m3，分段大小设为 500~800、重叠 80~120，导入文档变绿且「搜索测试」能准确召回原文。"
+      }
+    ];
+
+    // 状态管理
+    let activeCategory = "all";
+    let searchQuery = "";
+    const openIds = new Set();
+
+    function applySiteConfig() {
+      document.querySelectorAll("[data-config-link]").forEach(function (el) {
+        const key = el.getAttribute("data-config-link");
+        const val = SITE_CONFIG[key];
+        if (!val) return;
+        if (val.indexOf("YOUR_") === 0) {
+          el.setAttribute("href", "#support");
+          el.removeAttribute("target");
+          el.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("该入口正在上架配置中，你可先免费下载上方全部排错脚本，或点击右上角 GitHub 源码提交 Issue 留言。");
+          });
+        } else {
+          el.setAttribute("href", val);
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const q = query.trim();
+      if (!q) return safe;
+      const tokens = q.split(/\s+/).filter(Boolean).map(escapeRegex);
+      if (!tokens.length) return safe;
+      const re = new RegExp("(" + tokens.join("|") + ")", "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function matchesFix(item, query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      const haystack = [
+        item.id,
+        item.category,
+        item.title,
+        item.errorSnippet,
+        item.brief,
+        item.symptoms.join(" "),
+        item.causes.join(" "),
+        item.steps.map(function (s) { return s.label + " " + s.code; }).join(" "),
+        item.verify
+      ].join(" ").toLowerCase();
+      const tokens = q.split(/\s+/).filter(Boolean);
+      return tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+    }
+
+    function getFilteredFixes() {
+      return FIXES_DATA.filter(function (item) {
+        const catOk = activeCategory === "all" || item.category === activeCategory;
+        return catOk && matchesFix(item, searchQuery);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = CATEGORIES.map(function (cat) {
+        const count = FIXES_DATA.filter(function (item) {
+          const catOk = cat.id === "all" || item.category === cat.id;
+          return catOk && matchesFix(item, searchQuery);
+        }).length;
+        const isActive = activeCategory === cat.id;
+        return (
+          '<button type="button" role="tab" aria-selected="' + (isActive ? "true" : "false") + '" ' +
+          'class="tab-btn' + (isActive ? " active" : "") + '" data-cat="' + escapeHtml(cat.id) + '">' +
+          escapeHtml(cat.label) + '<span class="tab-count">(' + count + ')</span></button>'
+        );
+      }).join("");
+    }
+
+    function renderFixes() {
+      const listEl = document.getElementById("fixesList");
+      const emptyEl = document.getElementById("emptyState");
+      const countEl = document.getElementById("resultCount");
+      const toggleAllBtn = document.getElementById("toggleAllBtn");
+      const filtered = getFilteredFixes();
+
+      countEl.textContent = "显示 " + filtered.length + " / " + FIXES_DATA.length + " 条方案";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.classList.add("visible");
+        toggleAllBtn.style.display = "none";
+        return;
+      }
+
+      emptyEl.classList.remove("visible");
+      toggleAllBtn.style.display = "inline-block";
+
+      const allOpen = filtered.every(function (item) { return openIds.has(item.id); });
+      toggleAllBtn.textContent = allOpen ? "收起全部" : "展开全部";
+
+      listEl.innerHTML = filtered.map(function (item) {
+        const isOpen = openIds.has(item.id) || (searchQuery.trim().length > 0 && filtered.length <= 3);
+        const stepsHtml = item.steps.map(function (step, idx) {
+          return (
+            '<div class="code-box">' +
+              '<div class="code-bar">' +
+                '<span>' + highlightText(step.label, searchQuery) + '</span>' +
+                '<button type="button" class="copy-btn" data-fix-id="' + item.id + '" data-step-idx="' + idx + '">复制命令</button>' +
+              '</div>' +
+              '<pre><code>' + escapeHtml(step.code) + '</code></pre>' +
+            '</div>'
+          );
+        }).join("");
+
+        return (
+          '<article class="fix-card' + (isOpen ? " open" : "") + '" id="fix-' + item.id + '" data-id="' + item.id + '">' +
+            '<button type="button" class="fix-summary" aria-expanded="' + (isOpen ? "true" : "false") + '" data-toggle-id="' + item.id + '">' +
+              '<div class="fix-summary-main">' +
+                '<div class="fix-meta-row">' +
+                  '<span class="fix-num">#' + item.id + '</span>' +
+                  '<span class="cat-tag">' + escapeHtml(item.category) + '</span>' +
+                '</div>' +
+                '<h3 class="fix-title">' + highlightText(item.title, searchQuery) + '</h3>' +
+                '<div class="fix-error-snippet">' + highlightText(item.errorSnippet, searchQuery) + '</div>' +
+                '<p class="fix-brief">' + highlightText(item.brief, searchQuery) + '</p>' +
+              '</div>' +
+              '<span class="toggle-indicator">' + (isOpen ? "收起步骤" : "展开步骤") + '</span>' +
+            '</button>' +
+            '<div class="fix-body">' +
+              '<div class="detail-block">' +
+                '<div class="detail-label">触发症状（含原始英文报错）</div>' +
+                '<ul class="detail-list">' +
+                  item.symptoms.map(function (s) { return "<li>" + highlightText(s, searchQuery) + "</li>"; }).join("") +
+                '</ul>' +
+              '</div>' +
+              '<div class="detail-block">' +
+                '<div class="detail-label">核心原因</div>' +
+                '<ul class="detail-list">' +
+                  item.causes.map(function (c) { return "<li>" + highlightText(c, searchQuery) + "</li>"; }).join("") +
+                '</ul>' +
+              '</div>' +
+              '<div class="detail-block">' +
+                '<div class="detail-label">分步解决命令（点击右上角一键复制）</div>' +
+                stepsHtml +
+              '</div>' +
+              '<div class="detail-block">' +
+                '<div class="detail-label">验证成功标准</div>' +
+                '<div class="verify-box">' + highlightText(item.verify, searchQuery) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function copyText(text, btn) {
+      function showSuccess() {
+        const oldText = btn.textContent;
+        btn.textContent = "已复制";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = oldText;
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showSuccess).catch(function () {
+          fallbackCopy(text, showSuccess);
+        });
+      } else {
+        fallbackCopy(text, showSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (e) {
+        // ignore
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function updateClearButton() {
+      const clearBtn = document.getElementById("clearSearchBtn");
+      clearBtn.classList.toggle("visible", searchQuery.trim().length > 0);
+    }
+
+    function refreshAll() {
+      updateClearButton();
+      renderTabs();
+      renderFixes();
+    }
+
+    // 事件绑定
+    document.getElementById("searchInput").addEventListener("input", function (e) {
+      searchQuery = e.target.value;
+      refreshAll();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", function () {
+      searchQuery = "";
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      input.focus();
+      refreshAll();
+    });
+
+    document.querySelectorAll(".quick-tag").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        searchQuery = btn.getAttribute("data-query") || "";
+        activeCategory = "all";
+        document.getElementById("searchInput").value = searchQuery;
+        refreshAll();
+        document.getElementById("fixes").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("categoryTabs").addEventListener("click", function (e) {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      activeCategory = btn.getAttribute("data-cat") || "all";
+      refreshAll();
+    });
+
+    document.getElementById("toggleAllBtn").addEventListener("click", function () {
+      const filtered = getFilteredFixes();
+      const allOpen = filtered.every(function (item) { return openIds.has(item.id); });
+      if (allOpen) {
+        filtered.forEach(function (item) { openIds.delete(item.id); });
+      } else {
+        filtered.forEach(function (item) { openIds.add(item.id); });
+      }
+      renderFixes();
+    });
+
+    document.getElementById("resetFilterBtn").addEventListener("click", function () {
+      searchQuery = "";
+      activeCategory = "all";
+      document.getElementById("searchInput").value = "";
+      refreshAll();
+    });
+
+    document.getElementById("fixesList").addEventListener("click", function (e) {
+      const copyBtn = e.target.closest(".copy-btn");
+      if (copyBtn) {
+        const fixId = copyBtn.getAttribute("data-fix-id");
+        const stepIdx = parseInt(copyBtn.getAttribute("data-step-idx"), 10);
+        const targetFix = FIXES_DATA.find(function (f) { return f.id === fixId; });
+        if (targetFix && targetFix.steps[stepIdx]) {
+          copyText(targetFix.steps[stepIdx].code, copyBtn);
+        }
+        return;
+      }
+
+      const toggleBtn = e.target.closest("[data-toggle-id]");
+      if (toggleBtn) {
+        const id = toggleBtn.getAttribute("data-toggle-id");
+        if (openIds.has(id)) {
+          openIds.delete(id);
+        } else {
+          openIds.add(id);
+        }
+        renderFixes();
+      }
+    });
+
+    // 初始化
+    applySiteConfig();
+    refreshAll();
+  </script>
+</body>
+</html>
