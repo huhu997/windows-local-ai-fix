@@ -13,7 +13,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **20 个坑**（覆盖大模型、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **22 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 20 大高频报错排查直达表（`docs/`，全篇配高清图解）
+## 22 大高频报错排查直达表（`docs/`，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -53,6 +53,8 @@
 | 18 | `数字人` | 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满 | [digital-human-fixes.md](./docs/digital-human-fixes.md#digital-human-wsl-docker) |
 | 19 | `AI编程/MCP` | Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 `spawn npx ENOENT` / 连接超时 | [ai-coding-mcp-fixes.md](./docs/ai-coding-mcp-fixes.md#ai-coding-mcp-npx) |
 | 20 | `AI编程/MCP` | Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码 | [ai-coding-mcp-fixes.md](./docs/ai-coding-mcp-fixes.md#ai-coding-ps-gitbash) |
+| 21 | `Ollama` | 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查（`ollama ps` + KV 量化） | [ollama-fixes.md](./docs/ollama-fixes.md#ollama-cpu-gpu-slow) |
+| 22 | `Ollama` | Open WebUI / LM Studio / Dify 本地部署报错端口占用 `10048` 或 Docker 连不上本机 Ollama | [ollama-fixes.md](./docs/ollama-fixes.md#webui-port-docker-ollama) |
 
 ---
 
@@ -63,9 +65,9 @@ windows-local-ai-fix/
 ├── .gitattributes          # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
 ├── README.md               # 项目总览与排错直达索引
 ├── scripts/                # 3 个 Windows 排错脚本 + Issue 批量发布脚本
-├── docs/                   # 8 份深度排错文档（覆盖 20 大高频报错，全篇配图解）
-├── issues/                 # 20 条结构化 SEO GitHub Issue 模板数据
-└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 20 张高清 SVG 图解）
+├── docs/                   # 8 份深度排错文档（覆盖 22 大高频报错，全篇配图解）
+├── issues/                 # 22 条结构化 SEO GitHub Issue 模板数据
+└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 22 张高清 SVG 图解）
 ```
 
 ---

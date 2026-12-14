@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Open WebUI LM Studio Dify 端口占用10048与Docker连接本机Ollama图解">
+  <defs>
+    <marker id="arr-22" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="878" height="338" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0369a1">FIX #22</text>
+  <text x="120" y="37" class="sans" font-size="17" font-weight="700" fill="#0f172a">Open WebUI / LM Studio / Dify 端口占用 10048 与 Docker 连 Ollama 修复</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">容器内写 127.0.0.1 永远连不到宿主机 Ollama！必须改用 host.docker.internal + OLLAMA_HOST=0.0.0.0。</text>
+
+  <!-- Left: Port 10048 -->
+  <rect x="24" y="84" width="388" height="190" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="24" y="84" width="388" height="34" rx="10" fill="#fef3c7"/>
+  <rect x="24" y="106" width="388" height="12" fill="#fef3c7"/>
+  <text x="218" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b45309">难题 A：端口被占 / 权限保留 (Errno 10048 / 10013)</text>
+  <text x="40" y="140" class="sans" font-size="12" fill="#334155">1. 查看谁占了 8080/3000/1234，或是否被 Hyper-V 保留：</text>
+  <rect x="40" y="150" width="356" height="50" rx="6" fill="#0f172a"/>
+  <text x="50" y="170" class="mono" font-size="10.5" fill="#fde047">netstat -ano | findstr :8080</text>
+  <text x="50" y="187" class="mono" font-size="10.2" fill="#38bdf8">netsh interface ipv4 show excludedportrange tcp</text>
+  <text x="40" y="220" class="sans" font-size="12" font-weight="700" fill="#0f172a">2. 最快解法：直接换冷门可用端口启动 WebUI</text>
+  <rect x="40" y="230" width="356" height="30" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="218" y="249" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#065f46">open-webui serve --port 8088 ✓</text>
+
+  <!-- Right: Docker -> Host Ollama -->
+  <rect x="434" y="84" width="422" height="190" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="434" y="84" width="422" height="34" rx="10" fill="#d1fae5"/>
+  <rect x="434" y="106" width="422" height="12" fill="#d1fae5"/>
+  <text x="645" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">难题 B：Docker 版 Open WebUI / Dify 连不上宿主机 Ollama</text>
+  <text x="450" y="140" class="sans" font-size="12" fill="#b91c1c">✗ 容器里写 http://127.0.0.1:11434（指的是容器自身！）</text>
+  <text x="450" y="160" class="sans" font-size="12" font-weight="700" fill="#047857">✓ 正解：宿主机放行 + 容器改用 host.docker.internal</text>
+  <rect x="450" y="170" width="390" height="88" rx="6" fill="#0f172a"/>
+  <text x="460" y="188" class="mono" font-size="10.2" fill="#94a3b8"># 1. 宿主机先设 OLLAMA_HOST=0.0.0.0:11434 并重启 Ollama</text>
+  <text x="460" y="205" class="mono" font-size="10.5" fill="#4ade80">docker run -d -p 3000:8080 --name open-webui</text>
+  <text x="460" y="221" class="mono" font-size="10.5" fill="#38bdf8">  --add-host=host.docker.internal:host-gateway</text>
+  <text x="460" y="237" class="mono" font-size="10.5" fill="#fde047">  -e OLLAMA_BASE_URL=http://host.docker.internal:11434</text>
+  <text x="460" y="251" class="mono" font-size="10.2" fill="#e2e8f0">  ghcr.io/open-webui/open-webui:main</text>
+
+  <rect x="24" y="290" width="832" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="440" y="310" text-anchor="middle" class="sans" font-size="12.5" fill="#334155">LM Studio 补充提示：Model load failed 多为内存/显存不足或勾选了过长 Context，先降 Context 至 4096 并选 Q4_K_M</text>
+</svg>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windows 本地 AI 环境排错与工具箱 | Ollama · ComfyUI · 漫剧视频 · 数字人口播 · AI编程 MCP</title>
-  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：国内免代理直下安全脚本，内置 20 篇带高清矢量图解的高频报错指南，全面覆盖 Ollama、ComfyUI、Wan2.2 漫剧视频、GPT-SoVITS/CosyVoice 声音克隆、数字人口播 Docker/WSL2、Cursor/Claude Code/OpenClaw MCP 与 RTX 50 系 sm_120。">
-  <meta name="keywords" content="Windows本地AI排错,AI漫剧本地部署,Wan2.2 Triton SageAttention,数字人口播MuseTalk dlib,HeyGem Docker WSL2显卡直通,Cursor Claude Code MCP spawn npx ENOENT,OpenClaw PowerShell禁止运行脚本,Git Bash路径,GPT-SoVITS CosyVoice pynini,RTX 5090 sm_120,Ollama C盘迁移">
+  <meta name="description" content="面向 Windows 用户的免费开源本地 AI 环境排错工具箱：国内免代理直下安全脚本，内置 22 篇带高清矢量图解的高频报错指南，全面覆盖 Ollama、Open WebUI/Dify、ComfyUI、Wan2.2 漫剧视频、GPT-SoVITS/CosyVoice 声音克隆、数字人口播 Docker/WSL2、Cursor/Claude Code/OpenClaw MCP 与 RTX 50 系 sm_120。">
+  <meta name="keywords" content="Windows本地AI排错,Ollama只吃CPU不吃GPU,ollama ps,Open WebUI端口10048,Docker连接宿主机Ollama,AI漫剧本地部署,Wan2.2 Triton SageAttention,数字人口播MuseTalk dlib,HeyGem Docker WSL2显卡直通,Cursor Claude Code MCP spawn npx ENOENT,OpenClaw PowerShell禁止运行脚本,RTX 5090 sm_120">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="google-site-verification" content="OrdUaPB6T-uqJr5uvxI5ePbQFaFbLt0mJo_rCd450zM" />
   <meta name="theme-color" content="#0369a1">
@@ -16,15 +16,15 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Windows Local AI Fix">
-  <meta property="og:title" content="Windows 本地 AI 环境排错与工具箱（20 篇图文 + 免代理脚本）">
-  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 20 篇带高清图解的高频报错指南：覆盖 Ollama、ComfyUI、漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch。">
+  <meta property="og:title" content="Windows 本地 AI 环境排错与工具箱（22 篇图文 + 免代理脚本）">
+  <meta property="og:description" content="开源免费 Windows 本地 AI 排错脚本与 22 篇带高清图解的高频报错指南：覆盖 Ollama、Open WebUI/Dify、ComfyUI、漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch。">
   <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/">
   <meta property="og:image" content="https://windows-local-ai-fix.pages.dev/images/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Windows 本地 AI 环境排错与工具箱">
-  <meta name="twitter:description" content="20 篇全赛道图文排错 + 3 个免梯子开源脚本，国内极速秒开。">
+  <meta name="twitter:description" content="22 篇全赛道图文排错 + 3 个免梯子开源脚本，国内极速秒开。">
   <meta name="twitter:image" content="https://windows-local-ai-fix.pages.dev/images/og-cover.png">
 
   <!-- Structured Data: WebSite + SoftwareApplication + FAQPage -->
@@ -224,6 +224,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "执行 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser 安全放行当前用户脚本；用 setx CLAUDE_CODE_GIT_BASH_PATH 指向本机 Git\\bin\\bash.exe；并将终端切至 UTF-8（chcp 65001）或安装 PowerShell 7（pwsh）彻底根治中文乱码。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "[Ollama/显卡] 明明有独显，为什么 Ollama 跑模型只吃 CPU 不吃 GPU、输出龟速？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先在对话时执行 ollama ps 查看 PROCESSOR 列是否为 100% GPU；退出托盘后设置 CUDA_VISIBLE_DEVICES=0、OLLAMA_FLASH_ATTENTION=1 与 OLLAMA_KV_CACHE_TYPE=q8_0 减半显存占用；8G 显存优选 7B/8B Q4_K_M 并将客户端上下文控制在 4096~8192。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "[WebUI/本地部署] Open WebUI / LM Studio / Dify 报错端口占用 10048 或 Docker 连不上本机 Ollama 怎么解决？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用 netstat -ano | findstr :8080 查占用或直接加 --port 8088 换端口启动；Docker 容器内不能写 127.0.0.1:11434，必须先在宿主机设置 OLLAMA_HOST=0.0.0.0:11434，并在 docker run 中添加 --add-host=host.docker.internal:host-gateway 与 OLLAMA_BASE_URL=http://host.docker.internal:11434。"
           }
         }
       ]
@@ -1196,7 +1212,7 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#scripts">脚本直下</a>
-        <a href="#fixes">20大报错</a>
+        <a href="#fixes">22大报错</a>
         <a class="nav-cta" href="./remote.html">1v1 远程排错</a>
         <a class="nav-pill" data-config-link="githubRepo" href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
       </nav>
@@ -1210,7 +1226,7 @@
           <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>纯官方合规思路 · 零外部 CDN 秒开 · 脚本开源可审查</div>
           <h1>Windows 本地 AI 环境排错与工具箱</h1>
           <p class="hero-desc">
-            专为 Windows 独显/本地部署与 AI 编程用户打造：国内免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、ComfyUI、AI 漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch 20 大高频疑难，全篇配高清矢量图解。
+            专为 Windows 独显/本地部署与 AI 编程用户打造：国内免代理直下安全排错脚本，按中文症状或原始英文报错一键检索 Ollama、Open WebUI/Dify、ComfyUI、AI 漫剧视频、声音克隆、数字人口播、AI 编程 MCP 与 RTX 50 系 PyTorch 22 大高频疑难，全篇配高清矢量图解。
           </p>
 
           <div class="search-wrap">
@@ -1231,13 +1247,13 @@
 
           <div class="quick-tags" aria-label="高频报错快捷词">
             <span>高频速查：</span>
+            <button class="quick-tag" type="button" data-query="ollama ps">Ollama不吃GPU</button>
+            <button class="quick-tag" type="button" data-query="10048">WebUI/Docker</button>
             <button class="quick-tag" type="button" data-query="triton">漫剧 Triton/Sage</button>
             <button class="quick-tag" type="button" data-query="dlib">数字人 dlib/25fps</button>
-            <button class="quick-tag" type="button" data-query="WSL">Docker GPU/WSL2</button>
             <button class="quick-tag" type="button" data-query="spawn npx">MCP npx ENOENT</button>
             <button class="quick-tag" type="button" data-query="禁止运行脚本">Claude/OpenClaw</button>
             <button class="quick-tag" type="button" data-query="sm_120">RTX 50系 sm_120</button>
-            <button class="quick-tag" type="button" data-query="pynini">配音 pynini/cuDNN</button>
           </div>
         </div>
 
@@ -1248,11 +1264,11 @@
           </div>
           <div class="bento-grid">
             <div class="bento-stat">
-              <div class="bento-val">20 篇</div>
+              <div class="bento-val">22 篇</div>
               <div class="bento-lbl">全赛道高频报错实操</div>
             </div>
             <div class="bento-stat">
-              <div class="bento-val">20 张</div>
+              <div class="bento-val">22 张</div>
               <div class="bento-lbl">高清矢量流程图解</div>
             </div>
             <div class="bento-stat">
@@ -1334,7 +1350,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">20 大高频报错实操排查库（全篇配高清矢量图解）</h2>
+            <h2 class="section-title">22 大高频报错实操排查库（全篇配高清矢量图解）</h2>
             <p class="section-sub">覆盖大模型、生图、漫剧视频、声音克隆、数字人口播与 AI 编程 MCP；点击卡片展开图解与命令，点图解可全屏放大。</p>
           </div>
         </div>
@@ -1342,7 +1358,7 @@
         <div class="toolbar">
           <div id="categoryTabs" class="tabs" role="tablist" aria-label="报错分类筛选"></div>
           <div class="toolbar-actions">
-            <span id="resultCount">共 20 条方案</span>
+            <span id="resultCount">共 22 条方案</span>
             <button id="toggleAllBtn" class="text-btn" type="button">展开全部</button>
           </div>
         </div>
@@ -1431,6 +1447,15 @@ $bashPath = Join-Path (Split-Path (Split-Path $gitExe -Parent) -Parent) &quot;bi
 if (Test-Path $bashPath) { setx CLAUDE_CODE_GIT_BASH_PATH &quot;$bashPath&quot;; Write-Host &quot;已绑定:&quot; $bashPath }</code></pre></div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 3. 统一当前终端为 UTF-8（推荐顺手用 winget 升级 PowerShell 7）</span></span><button type="button" class="copy-btn" data-fix-id="20" data-step-idx="2">复制命令</button></div><pre><code>chcp 65001 &gt; $null
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 winget install --id Microsoft.PowerShell -e --source winget</code></pre></div></div><div class="detail-block"><div class="detail-label">验证成功标准</div><div class="verify-box">Get-ExecutionPolicy -Scope CurrentUser 返回 RemoteSigned，重开终端后 Claude Code / OpenClaw 正常启动，命令输出与中文日志全部清晰无乱码。</div><div class="card-helper-bar"><span>不想手动逐行配置？免费资料包已内置对应开箱 .bat 模板与 20 篇离线 PDF 手册</span><span class="card-helper-links"><a href="https://pan.quark.cn/s/e7aa2368122e" data-config-action="netdiskUrl">免费领省事资料包 &rarr;</a><a href="./remote.html" data-config-action="serviceUrl">1v1 远程跑通</a></span></div></div></div></article>
+        <article class="fix-card" id="fix-21" data-id="21"><button type="button" class="fix-summary" aria-expanded="false" data-toggle-id="21"><div class="fix-summary-main"><div class="fix-meta-row"><span class="fix-num">#21</span><span class="cat-tag">Ollama</span><span class="diagram-badge">含流程图解</span></div><h3 class="fix-title">[Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查</h3><div class="fix-error-snippet">offloaded 0/33 layers to GPU / ollama ps -&gt; PROCESSOR: 100% CPU</div><p class="fix-brief">先运行 ollama ps 看是否显示 100% GPU，再设置 CUDA_VISIBLE_DEVICES、OLLAMA_FLASH_ATTENTION 与 q8_0 KV 缓存省出一半显存。</p></div><span class="toggle-indicator">展开图解与步骤</span></button><div class="fix-body"><div class="fix-body-actions"><button type="button" class="link-copy-btn" data-share-id="21">复制本条直达链接 (#fix-21)</button></div><figure class="fix-figure"><button type="button" class="fix-figure-img-btn" data-zoom-src="./images/fix-21-ollama-cpu-gpu.svg" data-zoom-caption="图解：用 ollama ps 定位硬件占比 + Flash Attention 与 KV 量化让 100% 算力回到独显"><img src="./images/fix-21-ollama-cpu-gpu.svg" alt="图解：用 ollama ps 定位硬件占比 + Flash Attention 与 KV 量化让 100% 算力回到独显" width="880" height="340" loading="lazy"></button><figcaption><span>图解：用 ollama ps 定位硬件占比 + Flash Attention 与 KV 量化让 100% 算力回到独显</span><span class="zoom-hint">点击放大查看</span></figcaption></figure><div class="detail-block"><div class="detail-label">触发症状（含原始英文报错）</div><ul class="detail-list"><li>配备 RTX 独显但用 Ollama 对话时 CPU 占满、GPU 利用率接近 0%，每秒仅吐 1~2 个字。</li><li>日志出现 offloaded 0/33 layers to GPU 或 model requires more system memory。</li></ul></div><div class="detail-block"><div class="detail-label">核心原因</div><ul class="detail-list"><li>客户端把上下文 num_ctx 开到 32K/128K，KV Cache 撑爆显存导致整层退回 CPU。</li><li>模型体积超出可用显存（如 8G 显卡硬塞 14B 模型）导致 CPU/GPU 半卸载。</li><li>双显卡笔记本选错卡，或旧版 Ollama 未适配最新显卡架构。</li></ul></div><div class="detail-block"><div class="detail-label">分步解决命令（点击右上角一键复制）</div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 1. 对话运行期间查看真实 GPU/CPU 分层占用</span></span><button type="button" class="copy-btn" data-fix-id="21" data-step-idx="0">复制命令</button></div><pre><code>ollama ps</code></pre></div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 2. 退出托盘 Ollama 后锁定独显并开启 Flash Attention + KV 量化</span></span><button type="button" class="copy-btn" data-fix-id="21" data-step-idx="1">复制命令</button></div><pre><code>Get-Process -Name &quot;ollama&quot;,&quot;ollama app&quot; -ErrorAction SilentlyContinue | Stop-Process -Force
+setx CUDA_VISIBLE_DEVICES &quot;0&quot;
+setx OLLAMA_FLASH_ATTENTION &quot;1&quot;
+setx OLLAMA_KV_CACHE_TYPE &quot;q8_0&quot;
+setx OLLAMA_NUM_PARALLEL &quot;1&quot;</code></pre></div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 3. 核对主力独显编号（多显卡用户参考）</span></span><button type="button" class="copy-btn" data-fix-id="21" data-step-idx="2">复制命令</button></div><pre><code>nvidia-smi -L</code></pre></div></div><div class="detail-block"><div class="detail-label">验证成功标准</div><div class="verify-box">重启 Ollama 并对话后执行 ollama ps，PROCESSOR 列稳定显示 100% GPU（8G 显存优选 7B/8B Q4_K_M 并将客户端上下文控制在 4096~8192）。</div><div class="card-helper-bar"><span>不想手动逐行配置？免费资料包已内置对应开箱 .bat 模板与 20 篇离线 PDF 手册</span><span class="card-helper-links"><a href="https://pan.quark.cn/s/e7aa2368122e" data-config-action="netdiskUrl">免费领省事资料包 &rarr;</a><a href="./remote.html" data-config-action="serviceUrl">1v1 远程跑通</a></span></div></div></div></article>
+        <article class="fix-card" id="fix-22" data-id="22"><button type="button" class="fix-summary" aria-expanded="false" data-toggle-id="22"><div class="fix-summary-main"><div class="fix-meta-row"><span class="fix-num">#22</span><span class="cat-tag">Ollama</span><span class="diagram-badge">含流程图解</span></div><h3 class="fix-title">[WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama</h3><div class="fix-error-snippet">OSError: [Errno 10048] only one usage of each socket address / Docker 127.0.0.1:11434 refused</div><p class="fix-brief">先查端口占用或换 --port 8088 启动；Docker 版 Open WebUI / Dify 不能写 127.0.0.1，必须改用 host.docker.internal:11434。</p></div><span class="toggle-indicator">展开图解与步骤</span></button><div class="fix-body"><div class="fix-body-actions"><button type="button" class="link-copy-btn" data-share-id="22">复制本条直达链接 (#fix-22)</button></div><figure class="fix-figure"><button type="button" class="fix-figure-img-btn" data-zoom-src="./images/fix-22-webui-port-docker.svg" data-zoom-caption="图解：解决端口占用 Errno 10048 与 Docker 容器通过 host.docker.internal 连接宿主机 Ollama"><img src="./images/fix-22-webui-port-docker.svg" alt="图解：解决端口占用 Errno 10048 与 Docker 容器通过 host.docker.internal 连接宿主机 Ollama" width="880" height="340" loading="lazy"></button><figcaption><span>图解：解决端口占用 Errno 10048 与 Docker 容器通过 host.docker.internal 连接宿主机 Ollama</span><span class="zoom-hint">点击放大查看</span></figcaption></figure><div class="detail-block"><div class="detail-label">触发症状（含原始英文报错）</div><ul class="detail-list"><li>启动 Open WebUI / Dify / LM Studio 报 Errno 10048 端口被占用或 WinError 10013 权限拒绝。</li><li>Docker 容器里填 http://127.0.0.1:11434 始终连不上宿主机正在运行的 Ollama。</li></ul></div><div class="detail-block"><div class="detail-label">核心原因</div><ul class="detail-list"><li>8080/3000/1234 常用端口被其它软件或 Windows Hyper-V 保留端口段占用。</li><li>Docker 容器内的 127.0.0.1 指向容器自己而非 Windows 宿主机；宿主机 Ollama 默认未监听 0.0.0.0。</li></ul></div><div class="detail-block"><div class="detail-label">分步解决命令（点击右上角一键复制）</div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 1. 排查 8080 端口占用与系统保留段，或直接换端口启动 Open WebUI</span></span><button type="button" class="copy-btn" data-fix-id="22" data-step-idx="0">复制命令</button></div><pre><code>netstat -ano | findstr :8080
+netsh interface ipv4 show excludedportrange protocol=tcp
+open-webui serve --port 8088</code></pre></div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 2. 托盘退出 Ollama 并配置监听全部内网接口（重启 Ollama 生效）</span></span><button type="button" class="copy-btn" data-fix-id="22" data-step-idx="1">复制命令</button></div><pre><code>setx OLLAMA_HOST &quot;0.0.0.0:11434&quot;
+setx OLLAMA_ORIGINS &quot;*&quot;</code></pre></div><div class="code-box"><div class="code-bar"><span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 3. Docker 启动 Open WebUI 绑定 host.docker.internal（Dify 模型地址同理）</span></span><button type="button" class="copy-btn" data-fix-id="22" data-step-idx="2">复制命令</button></div><pre><code>docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -e OLLAMA_BASE_URL=http://host.docker.internal:11434 -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main</code></pre></div></div><div class="detail-block"><div class="detail-label">验证成功标准</div><div class="verify-box">Open WebUI / Dify 页面正常打开（无 10048 报错），且下拉列表成功拉取出宿主机 Ollama 全部本地模型并流畅对话。</div><div class="card-helper-bar"><span>不想手动逐行配置？免费资料包已内置对应开箱 .bat 模板与 20 篇离线 PDF 手册</span><span class="card-helper-links"><a href="https://pan.quark.cn/s/e7aa2368122e" data-config-action="netdiskUrl">免费领省事资料包 &rarr;</a><a href="./remote.html" data-config-action="serviceUrl">1v1 远程跑通</a></span></div></div></div></article>
         </div>
         <div id="emptyState" class="empty-state">
           <p style="margin:0 0 10px;font-size:15.5px;font-weight:700;color:var(--text);">未匹配到对应报错方案</p>
@@ -2141,6 +2166,71 @@ winget install --id Microsoft.PowerShell -e --source winget</code></pre></div></
           }
         ],
         verify: "Get-ExecutionPolicy -Scope CurrentUser 返回 RemoteSigned，重开终端后 Claude Code / OpenClaw 正常启动，命令输出与中文日志全部清晰无乱码。"
+      },
+      {
+        id: "21",
+        category: "Ollama",
+        title: "[Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查",
+        image: "./images/fix-21-ollama-cpu-gpu.svg",
+        imageCaption: "图解：用 ollama ps 定位硬件占比 + Flash Attention 与 KV 量化让 100% 算力回到独显",
+        errorSnippet: "offloaded 0/33 layers to GPU / ollama ps -> PROCESSOR: 100% CPU",
+        brief: "先运行 ollama ps 看是否显示 100% GPU，再设置 CUDA_VISIBLE_DEVICES、OLLAMA_FLASH_ATTENTION 与 q8_0 KV 缓存省出一半显存。",
+        symptoms: [
+          "配备 RTX 独显但用 Ollama 对话时 CPU 占满、GPU 利用率接近 0%，每秒仅吐 1~2 个字。",
+          "日志出现 offloaded 0/33 layers to GPU 或 model requires more system memory。"
+        ],
+        causes: [
+          "客户端把上下文 num_ctx 开到 32K/128K，KV Cache 撑爆显存导致整层退回 CPU。",
+          "模型体积超出可用显存（如 8G 显卡硬塞 14B 模型）导致 CPU/GPU 半卸载。",
+          "双显卡笔记本选错卡，或旧版 Ollama 未适配最新显卡架构。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 对话运行期间查看真实 GPU/CPU 分层占用",
+            code: "ollama ps"
+          },
+          {
+            label: "PowerShell — 2. 退出托盘 Ollama 后锁定独显并开启 Flash Attention + KV 量化",
+            code: "Get-Process -Name \"ollama\",\"ollama app\" -ErrorAction SilentlyContinue | Stop-Process -Force\nsetx CUDA_VISIBLE_DEVICES \"0\"\nsetx OLLAMA_FLASH_ATTENTION \"1\"\nsetx OLLAMA_KV_CACHE_TYPE \"q8_0\"\nsetx OLLAMA_NUM_PARALLEL \"1\""
+          },
+          {
+            label: "PowerShell — 3. 核对主力独显编号（多显卡用户参考）",
+            code: "nvidia-smi -L"
+          }
+        ],
+        verify: "重启 Ollama 并对话后执行 ollama ps，PROCESSOR 列稳定显示 100% GPU（8G 显存优选 7B/8B Q4_K_M 并将客户端上下文控制在 4096~8192）。"
+      },
+      {
+        id: "22",
+        category: "Ollama",
+        title: "[WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama",
+        image: "./images/fix-22-webui-port-docker.svg",
+        imageCaption: "图解：解决端口占用 Errno 10048 与 Docker 容器通过 host.docker.internal 连接宿主机 Ollama",
+        errorSnippet: "OSError: [Errno 10048] only one usage of each socket address / Docker 127.0.0.1:11434 refused",
+        brief: "先查端口占用或换 --port 8088 启动；Docker 版 Open WebUI / Dify 不能写 127.0.0.1，必须改用 host.docker.internal:11434。",
+        symptoms: [
+          "启动 Open WebUI / Dify / LM Studio 报 Errno 10048 端口被占用或 WinError 10013 权限拒绝。",
+          "Docker 容器里填 http://127.0.0.1:11434 始终连不上宿主机正在运行的 Ollama。"
+        ],
+        causes: [
+          "8080/3000/1234 常用端口被其它软件或 Windows Hyper-V 保留端口段占用。",
+          "Docker 容器内的 127.0.0.1 指向容器自己而非 Windows 宿主机；宿主机 Ollama 默认未监听 0.0.0.0。"
+        ],
+        steps: [
+          {
+            label: "PowerShell — 1. 排查 8080 端口占用与系统保留段，或直接换端口启动 Open WebUI",
+            code: "netstat -ano | findstr :8080\nnetsh interface ipv4 show excludedportrange protocol=tcp\nopen-webui serve --port 8088"
+          },
+          {
+            label: "PowerShell — 2. 托盘退出 Ollama 并配置监听全部内网接口（重启 Ollama 生效）",
+            code: "setx OLLAMA_HOST \"0.0.0.0:11434\"\nsetx OLLAMA_ORIGINS \"*\""
+          },
+          {
+            label: "PowerShell — 3. Docker 启动 Open WebUI 绑定 host.docker.internal（Dify 模型地址同理）",
+            code: "docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -e OLLAMA_BASE_URL=http://host.docker.internal:11434 -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main"
+          }
+        ],
+        verify: "Open WebUI / Dify 页面正常打开（无 10048 报错），且下拉列表成功拉取出宿主机 Ollama 全部本地模型并流畅对话。"
       }
     ];
 
