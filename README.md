@@ -18,7 +18,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **22 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **24 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 22 大高频报错排查直达表（`docs/`，全篇配高清图解）
+## 24 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -60,6 +60,8 @@
 | 20 | `AI编程/MCP` | Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码 | [ai-coding-mcp-fixes.md](./docs/ai-coding-mcp-fixes.md#ai-coding-ps-gitbash) |
 | 21 | `Ollama` | 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查（`ollama ps` + KV 量化） | [ollama-fixes.md](./docs/ollama-fixes.md#ollama-cpu-gpu-slow) |
 | 22 | `Ollama` | Open WebUI / LM Studio / Dify 本地部署报错端口占用 `10048` 或 Docker 连不上本机 Ollama | [ollama-fixes.md](./docs/ollama-fixes.md#webui-port-docker-ollama) |
+| 23 | `ComfyUI` | 显存够却提示 `Reconnecting` / `Error 500` 或算到一半进程崩溃消失（虚拟内存 + 显存锁死排查） | [fix-23.html](./site/fixes/fix-23.html) |
+| 24 | `CherryStudio` | Windows 配置内置 MCP 工具报 `Failed to install uv / bun` 或启动超时解决 | [fix-24.html](./site/fixes/fix-24.html) |
 
 ---
 
@@ -74,9 +76,9 @@ windows-local-ai-fix/
 ├── README.md                # 中文项目总览与排错直达索引
 ├── README.en.md             # 英文项目总览
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
-├── docs/                    # 8 份深度排错文档（覆盖 22 大高频报错，全篇配图解）
-├── issues/                  # 22 条结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 22 张高清 SVG 图解）
+├── docs/                    # 8 份深度排错文档（配高清图解）
+├── issues/                  # 结构化 SEO GitHub Issue 模板数据
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 24 张高清 SVG 图解与 24 个独立详情页）
 ```
 
 ---

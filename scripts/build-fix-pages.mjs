@@ -22,8 +22,8 @@ const sandbox = {};
 vm.runInNewContext(`SITE_CONFIG = ${cfgMatch[1]}; FIXES_DATA = ${dataMatch[1]};`, sandbox);
 const { SITE_CONFIG, FIXES_DATA } = sandbox;
 
-if (!Array.isArray(FIXES_DATA) || FIXES_DATA.length !== 22) {
-  throw new Error(`Expected 22 fixes, got ${FIXES_DATA?.length}`);
+if (!Array.isArray(FIXES_DATA) || FIXES_DATA.length < 22) {
+  throw new Error(`Expected >= 22 fixes, got ${FIXES_DATA?.length}`);
 }
 
 fs.mkdirSync(fixesDir, { recursive: true });
@@ -230,7 +230,7 @@ ${ldJson}
         <span>Windows Local AI Fix</span>
       </a>
       <nav class="nav-links" aria-label="导航">
-        <a href="../index.html">← 全部 22 篇排错</a>
+        <a href="../index.html">← 全部 ${FIXES_DATA.length} 篇排错</a>
         <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
         <a class="nav-cta" href="../remote.html?from=fix-${item.id}#booking">1v1 远程解决</a>
       </nav>
@@ -290,7 +290,7 @@ ${ldJson}
         <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
         <a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.netdiskUrl)}" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
         <a class="btn btn-primary" href="../remote.html?from=fix-${item.id}#booking">1v1 远程跑通（自动带入 #fix-${item.id}）</a>
-        ${SITE_CONFIG.cloudGpuUrl && ["04", "07", "11", "12", "17", "18", "21"].includes(item.id) ? `<a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.cloudGpuUrl)}" target="_blank" rel="noopener noreferrer">显存不够？租云端 4090 算力（优云智算）</a>` : ""}
+        ${SITE_CONFIG.cloudGpuUrl && ["04", "07", "11", "12", "17", "18", "21", "23"].includes(item.id) ? `<a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.cloudGpuUrl)}" target="_blank" rel="noopener noreferrer">显存不够？租云端 4090 算力（优云智算）</a>` : ""}
         <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
       </div>
     </section>
@@ -298,7 +298,7 @@ ${ldJson}
     ${relatedHtml}
 
     <nav class="pager" aria-label="上下篇导航">
-      <div>${prev ? `<a href="./fix-${prev.id}.html"><small>← 上一篇 (#${prev.id})</small>${escHtml(prev.title)}</a>` : `<a href="../index.html"><small>← 返回目录</small>查看全部 22 篇报错排查库</a>`}</div>
+      <div>${prev ? `<a href="./fix-${prev.id}.html"><small>← 上一篇 (#${prev.id})</small>${escHtml(prev.title)}</a>` : `<a href="../index.html"><small>← 返回目录</small>查看全部 ${FIXES_DATA.length} 篇报错排查库</a>`}</div>
       <div>${next ? `<a href="./fix-${next.id}.html"><small>下一篇 (#${next.id}) →</small>${escHtml(next.title)}</a>` : `<a href="../remote.html?from=fix-${item.id}#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a>`}</div>
     </nav>
   </main>
@@ -315,7 +315,7 @@ ${ldJson}
 
   <footer class="footer">
     <div class="container">
-      <a href="../index.html">返回首页（22 篇排查库）</a> ·
+      <a href="../index.html">返回首页（${FIXES_DATA.length} 篇排查库）</a> ·
       <a href="../remote.html?from=fix-${item.id}#booking">1v1 远程排错</a> ·
       <a href="${escHtml(SITE_CONFIG.githubRepo)}/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
       <a href="../llms.txt">llms.txt</a>
@@ -437,7 +437,7 @@ const llmsTxt = `# Windows Local AI Fix (Windows 本地 AI 环境排错与工具
 - [move-ollama-models.bat](${baseUrl}/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via \`robocopy\` and set \`OLLAMA_MODELS\` without deleting source files.
 - [set-pip-mirror.bat](${baseUrl}/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 22 Troubleshooting Guides (Standalone SEO Pages)
+## ${FIXES_DATA.length} Troubleshooting Guides (Standalone SEO Pages)
 
 ${FIXES_DATA.map((item) => `- [fix-${item.id}.html](${baseUrl}/fixes/fix-${item.id}.html): [${item.category}] ${item.title}`).join("\n")}
 
