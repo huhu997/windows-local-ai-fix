@@ -290,6 +290,7 @@ ${ldJson}
         <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
         <a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.netdiskUrl)}" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
         <a class="btn btn-primary" href="../remote.html?from=fix-${item.id}#booking">1v1 远程跑通（自动带入 #fix-${item.id}）</a>
+        ${SITE_CONFIG.cloudGpuUrl && ["04", "07", "11", "12", "17", "18", "21"].includes(item.id) ? `<a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.cloudGpuUrl)}" target="_blank" rel="noopener noreferrer">显存不够？租云端 4090 算力（优云智算）</a>` : ""}
         <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
       </div>
     </section>

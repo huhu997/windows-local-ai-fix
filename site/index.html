@@ -1688,7 +1688,7 @@ setx OLLAMA_ORIGINS &quot;*&quot;</code></pre></div><div class="code-box"><div c
       githubRepo: "https://github.com/huhu997/windows-local-ai-fix",
       netdiskUrl: "https://pan.quark.cn/s/e7aa2368122e",
       serviceUrl: "./remote.html",
-      cloudGpuUrl: "", // 可选：核实后填入你的云 GPU（如 AutoDL / 阿里云 / 算力云）合规推广链接
+      cloudGpuUrl: "https://passport.compshare.cn/register?referral_code=8zGqF6PCzrwG0Zi6AEDS2B", // 优云智算 Compshare 合规算力推广链接
       analytics: {
         // 留空保持零外部网络请求；填入 Cloudflare Web Analytics Token 或 Clarity 项目 ID 自动生效
         cfBeaconToken: "",
@@ -2982,7 +2982,7 @@ setx OLLAMA_ORIGINS &quot;*&quot;</code></pre></div><div class="code-box"><div c
           '<div class="cloud-gpu-box">' +
             '<strong>☁️ 云端按小时算力备选：</strong>' +
             (hasCloud
-              ? '本地显存偏紧时按小时租用 RTX 4090（每小时约 ¥1.5~¥2.5）比强行升级硬件更划算。<br><a href="' + escapeHtml(SITE_CONFIG.cloudGpuUrl) + '" target="_blank" rel="noopener noreferrer" style="font-weight:700;">前往合规云算力平台启动镜像 &rarr;</a>'
+              ? '本地显存偏紧时按小时租用云端 4090 / ComfyUI 镜像跑完即释放，比强行升级显卡更省钱。<br><a href="' + escapeHtml(SITE_CONFIG.cloudGpuUrl) + '" target="_blank" rel="noopener noreferrer" style="font-weight:700;">前往优云智算 Compshare 领新人算力并按小时租 GPU &rarr;</a>'
               : '本地显存/内存跑不动大图长视频时，建议按小时租用云端 RTX 4090 跑完就关机，或先 <a href="./remote.html?from=vram-calc#booking">预约 1v1 评估最优方案 &rarr;</a>') +
           '</div>';
       }
@@ -3097,6 +3097,9 @@ setx OLLAMA_ORIGINS &quot;*&quot;</code></pre></div><div class="code-box"><div c
       const bookUrl = "./remote.html?from=" + encodeURIComponent(recFrom) +
         "&gpu=" + encodeURIComponent(gpuSummary) +
         "&err=" + encodeURIComponent(raw.slice(0, 140)) + "#booking";
+      const lowVramCloudBtn = (SITE_CONFIG.cloudGpuUrl && (kv.GPU === "NONE" || (vramMb > 0 && vramMb < 8500)))
+        ? '<a class="btn btn-secondary" style="padding:7px 13px;font-size:12.5px;" href="' + escapeHtml(SITE_CONFIG.cloudGpuUrl) + '" target="_blank" rel="noopener noreferrer">显存偏低？按小时租云端 GPU</a>'
+        : "";
 
       out.className = "tool-result " + (kv.GPU === "NONE" ? "bad" : "warn");
       out.innerHTML =
@@ -3109,6 +3112,7 @@ setx OLLAMA_ORIGINS &quot;*&quot;</code></pre></div><div class="code-box"><div c
         '<div class="tool-actions">' +
           '<a class="btn btn-primary" style="padding:7px 13px;font-size:12.5px;" href="' + escapeHtml(bookUrl) + '">带体检结果去生成 1v1 预约单 &rarr;</a>' +
           '<a class="btn btn-secondary" style="padding:7px 13px;font-size:12.5px;" href="./fixes/fix-' + issues[0].id + '.html">先按 #fix-' + issues[0].id + ' 自救</a>' +
+          lowVramCloudBtn +
         '</div>';
     }
 
