@@ -1,0 +1,96 @@
+name: Repository Validation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required OSS files and gitattributes
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          required = ["LICENSE", "README.md", "README.en.md", "CONTRIBUTING.md", ".gitattributes"]
+          missing = [f for f in required if not Path(f).is_file()]
+          if missing:
+              print(f"Missing required files: {missing}")
+              sys.exit(1)
+
+          attrs = Path(".gitattributes").read_text(encoding="utf-8")
+          assert "*.bat text eol=crlf" in attrs, ".gitattributes must enforce CRLF for *.bat"
+          print("Required OSS files and .gitattributes checks passed.")
+          EOF
+
+      - name: Audit Windows batch scripts for safety rules
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          import sys
+
+          forbidden_patterns = [
+              (r"(?i)\bwmic\b", "Deprecated Windows 11 command 'wmic' is forbidden"),
+              (r"(?im)^\s*(del|erase|rmdir|rd)\s+", "Destructive file deletion command is forbidden"),
+              (r"(?i)\bremove-item\b", "PowerShell Remove-Item is forbidden"),
+              (r"(?i)\breg\s+delete\b", "Registry deletion is forbidden"),
+          ]
+
+          scripts = sorted(Path("scripts").glob("*.bat"))
+          if not scripts:
+              print("No .bat scripts found in scripts/")
+              sys.exit(1)
+
+          errors = []
+          for script in scripts:
+              text = script.read_text(encoding="utf-8")
+              if "chcp 65001" not in text:
+                  errors.append(f"{script}: missing 'chcp 65001' UTF-8 header")
+              for pattern, msg in forbidden_patterns:
+                  if re.search(pattern, text):
+                      errors.append(f"{script}: {msg}")
+
+          if errors:
+              for err in errors:
+                  print("ERROR:", err)
+              sys.exit(1)
+
+          print(f"Audited {len(scripts)} Windows batch scripts: all safety checks passed.")
+          EOF
+
+      - name: Validate local Markdown links in READMEs
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          import sys
+
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          errors = []
+
+          for md_name in ["README.md", "README.en.md", "CONTRIBUTING.md"]:
+              md_path = Path(md_name)
+              content = md_path.read_text(encoding="utf-8")
+              for match in link_re.finditer(content):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  rel_file = target.split("#", 1)[0]
+                  if rel_file and not (md_path.parent / rel_file).exists():
+                      errors.append(f"{md_name}: broken local link -> {target}")
+
+          if errors:
+              for err in errors:
+                  print("ERROR:", err)
+              sys.exit(1)
+
+          print("All local Markdown links validated successfully.")
+          EOF

@@ -1,5 +1,10 @@
 # Windows Local AI Fix — Windows 本地 AI 环境排错与工具箱
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![CI](https://github.com/huhu997/windows-local-ai-fix/actions/workflows/ci.yml/badge.svg)](https://github.com/huhu997/windows-local-ai-fix/actions/workflows/ci.yml)
+
+**简体中文** | [English](./README.en.md)
+
 面向 Windows 用户的本地 AI（Ollama / ComfyUI / 漫剧视频 / 配音克隆 / 数字人口播 / AI 编程 MCP / CUDA & PyTorch / Cherry Studio）开源排错工具箱与图文报错知识库。
 
 - **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://windows-local-ai-fix.pages.dev`
@@ -62,12 +67,16 @@
 
 ```text
 windows-local-ai-fix/
-├── .gitattributes          # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
-├── README.md               # 项目总览与排错直达索引
-├── scripts/                # 3 个 Windows 排错脚本 + Issue 批量发布脚本
-├── docs/                   # 8 份深度排错文档（覆盖 22 大高频报错，全篇配图解）
-├── issues/                 # 22 条结构化 SEO GitHub Issue 模板数据
-└── site/                   # Cloudflare Pages 零外部依赖静态镜像站（含 22 张高清 SVG 图解）
+├── .github/workflows/ci.yml # CI 自动校验脚本安全规则与文档链接
+├── .gitattributes           # 强制 .bat/.cmd 使用 CRLF，其余文本统一 LF
+├── LICENSE                  # MIT 开源协议
+├── CONTRIBUTING.md          # 贡献与脚本安全规范
+├── README.md                # 中文项目总览与排错直达索引
+├── README.en.md             # 英文项目总览
+├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
+├── docs/                    # 8 份深度排错文档（覆盖 22 大高频报错，全篇配图解）
+├── issues/                  # 22 条结构化 SEO GitHub Issue 模板数据
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 22 张高清 SVG 图解）
 ```
 
 ---
