@@ -1,0 +1,9 @@
+# Private operational workbench, crawl logs, and credentials (never push to public repo)
+workbench/
+*.secret.json
+google_service_account.json
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
