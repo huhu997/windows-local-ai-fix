@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device | Windows 本地 AI 排错 #03</title>
+  <meta name="description" content="RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。 常见报错：RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)">
+  <meta name="keywords" content="CUDA &amp; PyTorch,Windows本地AI排错,RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/fixes/fix-03.html">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device">
+  <meta property="og:description" content="RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。 常见报错：RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)">
+  <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/fixes/fix-03.html">
+  <meta property="og:image" content="https://windows-local-ai-fix.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows 本地 AI 环境排错与工具箱",
+          "item": "https://windows-local-ai-fix.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "#03 CUDA & PyTorch",
+          "item": "https://windows-local-ai-fix.pages.dev/fixes/fix-03.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device",
+      "description": "RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。 常见报错：RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)",
+      "inLanguage": "zh-CN",
+      "url": "https://windows-local-ai-fix.pages.dev/fixes/fix-03.html",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Organization",
+        "name": "Windows Local AI Fix"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。 验证标准：torch.version.cuda 显示 12.8+，Arch 列表包含 sm_120，且顺利打印 GPU OK: torch.Size([64, 64])。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .accent-strip { height: 3px; background: linear-gradient(90deg, #0c4a6e 0%, #0369a1 55%, #059669 100%); }
+    .topbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+    .brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--text); color: #fff; font-family: var(--font-mono); font-size: 12px; }
+    .nav-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 600; align-items: center; }
+    .nav-cta { background: var(--accent); color: #fff !important; padding: 5px 12px; border-radius: 999px; }
+    .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .breadcrumb { margin: 22px 0 12px; font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .meta-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .fix-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--surface-subtle); padding: 2px 8px; border-radius: 5px; }
+    .cat-tag { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+    h1 { margin: 0 0 12px; font-size: clamp(20px, 3vw, 26px); line-height: 1.35; }
+    .err-box { font-family: var(--font-mono); font-size: 12.5px; color: var(--danger); background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 7px; padding: 8px 12px; margin-bottom: 14px; word-break: break-word; }
+    .brief { margin: 0 0 16px; color: var(--text-secondary); font-size: 15px; }
+
+    .figure-box { margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .figure-btn { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+    .figure-btn img { display: block; width: 100%; height: auto; }
+    .figure-cap { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 12px; color: var(--text-muted); background: var(--surface-subtle); border-top: 1px solid var(--border); }
+
+    .sec-h2 { margin: 20px 0 8px; font-size: 15.5px; color: var(--text); border-left: 3px solid var(--accent); padding-left: 10px; }
+    .detail-list { margin: 0 0 14px; padding-left: 20px; color: var(--text-secondary); }
+    .detail-list li { margin-bottom: 5px; }
+
+    .code-box { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid #1e293b; background: var(--code-bg); margin: 10px 0; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--code-bar); border-bottom: 1px solid #334155; font-size: 12px; color: #cbd5e1; font-family: var(--font-mono); }
+    .code-bar-left { display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
+    .mac-dots { display: inline-flex; gap: 5px; }
+    .mac-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .mac-dots i:nth-child(1) { background: #ef4444; }
+    .mac-dots i:nth-child(2) { background: #f59e0b; }
+    .mac-dots i:nth-child(3) { background: #22c55e; }
+    .copy-btn { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-family: var(--font-sans); white-space: nowrap; }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #fff; }
+    pre { margin: 0; padding: 13px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--code-text); }
+
+    .verify-box { background: var(--success-soft); border: 1px solid #a7f3d0; color: #065f46; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-weight: 500; }
+
+    .cta-box { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%); border: 1px solid #bae6fd; border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .cta-box h2 { margin: 0 0 6px; font-size: 16.5px; }
+    .cta-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); }
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .pager a { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--text); display: block; }
+    .pager a:hover { border-color: var(--accent); text-decoration: none; }
+    .pager small { display: block; color: var(--text-muted); margin-bottom: 3px; }
+    .rel-list { margin: 0; padding-left: 18px; font-size: 14px; }
+    .rel-list li { margin-bottom: 6px; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1000px; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+    .lightbox-head { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+    .lightbox-inner img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+    .footer { border-top: 1px solid var(--border); background: #fff; padding: 20px 0 32px; text-align: center; font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 680px) { .pager { grid-template-columns: 1fr; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="accent-strip" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">AI</span>
+        <span>Windows Local AI Fix</span>
+      </a>
+      <nav class="nav-links" aria-label="导航">
+        <a href="../index.html">← 全部 22 篇排错</a>
+        <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
+        <a class="nav-cta" href="../remote.html?from=fix-03#booking">1v1 远程解决</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span>/</span>
+      <span>CUDA &amp; PyTorch</span>
+      <span>/</span>
+      <span>#fix-03</span>
+    </nav>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="fix-num">#fix-03</span>
+        <span class="cat-tag">CUDA &amp; PyTorch</span>
+      </div>
+      <h1>[PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device</h1>
+      <div class="err-box">RuntimeError: CUDA error: no kernel image is available for execution on the device (sm_120)</div>
+      <p class="brief">RTX 50 系 Blackwell 架构（sm_120）必须升级支持 CUDA 12.8+ 的驱动，并安装官方 cu128 版本 PyTorch。</p>
+
+      
+      <figure class="figure-box">
+        <button type="button" class="figure-btn" id="zoomBtn" data-src="../images/fix-03-rtx50-sm120.svg" data-cap="图解：RTX 50 系 Blackwell (sm_120) 架构断层原因与 CUDA 12.8 修复路径">
+          <img src="../images/fix-03-rtx50-sm120.svg" alt="图解：RTX 50 系 Blackwell (sm_120) 架构断层原因与 CUDA 12.8 修复路径" width="880" height="340" loading="eager">
+        </button>
+        <figcaption class="figure-cap">
+          <span>图解：RTX 50 系 Blackwell (sm_120) 架构断层原因与 CUDA 12.8 修复路径</span>
+          <span>点击图解放大查看</span>
+        </figcaption>
+      </figure>
+
+      <h2 class="sec-h2">一、触发症状（含原始英文报错）</h2>
+      <ul class="detail-list">
+        <li>RTX 5090 / 5080 / 5070 Ti / 5070 运行 ComfyUI、Whisper 或推理代码时崩溃，报 no kernel image is available for execution on the device 或 CUDA capability sm_120 is not compatible。</li>
+      </ul>
+
+      <h2 class="sec-h2">二、核心原因</h2>
+      <ul class="detail-list">
+        <li>RTX 50 系采用 Blackwell 架构（sm_120），需要 CUDA 12.8+ 编译的 PyTorch 算子。</li><li>多数项目默认 requirements.txt 仍停留在 cu118/cu121/cu124，仅支持到 sm_90。</li>
+      </ul>
+
+      <h2 class="sec-h2">三、分步解决命令（点击右上角一键复制）</h2>
+      
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 1. 核对显卡驱动右上角 CUDA Version &gt;= 12.8</span></span>
+          <button type="button" class="copy-btn" data-step-idx="0">复制命令</button>
+        </div>
+        <pre><code>nvidia-smi</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 2. 在项目虚拟环境中卸载旧版并安装官方 cu128 PyTorch</span></span>
+          <button type="button" class="copy-btn" data-step-idx="1">复制命令</button>
+        </div>
+        <pre><code>pip uninstall -y torch torchvision torchaudio
+pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — ComfyUI 便携包用户请在根目录用内置 Python 执行</span></span>
+          <button type="button" class="copy-btn" data-step-idx="2">复制命令</button>
+        </div>
+        <pre><code>.\python_embeded\python.exe -m pip uninstall -y torch torchvision torchaudio
+.\python_embeded\python.exe -m pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 3. 真实 GPU 矩阵乘法验证 sm_120</span></span>
+          <button type="button" class="copy-btn" data-step-idx="3">复制命令</button>
+        </div>
+        <pre><code>python -c &quot;import torch; print(&#39;PyTorch:&#39;, torch.__version__, &#39;CUDA:&#39;, torch.version.cuda, &#39;Arch:&#39;, torch.cuda.get_arch_list()); x = torch.randn(64, 64, device=&#39;cuda&#39;); print(&#39;GPU OK:&#39;, (x @ x).shape)&quot;</code></pre>
+      </div>
+
+      <h2 class="sec-h2">四、验证成功标准</h2>
+      <div class="verify-box">torch.version.cuda 显示 12.8+，Arch 列表包含 sm_120，且顺利打印 GPU OK: torch.Size([64, 64])。</div>
+    </article>
+
+    <section class="cta-box">
+      <h2>还卡在这一步？3 种省事工具直接用</h2>
+      <p>先下载只读体检脚本排查硬件与环境变量；需要省事离线包或 15~30 分钟一次性跑通，可按需选择：</p>
+      <div class="cta-btns">
+        <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
+        <a class="btn btn-secondary" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
+        <a class="btn btn-primary" href="../remote.html?from=fix-03#booking">1v1 远程跑通（自动带入 #fix-03）</a>
+        <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
+      </div>
+    </section>
+
+    
+    <section class="card related-card">
+      <h2 class="sec-h2">同分类相关排错（CUDA &amp; PyTorch）</h2>
+      <ul class="rel-list">
+        <li><a href="./fix-04.html">#04 [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单</a></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="上下篇导航">
+      <div><a href="./fix-02.html"><small>← 上一篇 (#02)</small>[Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法</a></div>
+      <div><a href="./fix-04.html"><small>下一篇 (#04) →</small>[PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单</a></div>
+    </nav>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lbCap">图解预览</span>
+        <button type="button" id="lbClose" class="btn btn-secondary" style="padding:3px 10px;font-size:12px;">关闭 (ESC)</button>
+      </div>
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="../index.html">返回首页（22 篇排查库）</a> ·
+      <a href="../remote.html?from=fix-03#booking">1v1 远程排错</a> ·
+      <a href="https://github.com/huhu997/windows-local-ai-fix/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS_CODE = ["nvidia-smi","pip uninstall -y torch torchvision torchaudio\npip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128",".\\python_embeded\\python.exe -m pip uninstall -y torch torchvision torchaudio\n.\\python_embeded\\python.exe -m pip install --upgrade torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128","python -c \"import torch; print('PyTorch:', torch.__version__, 'CUDA:', torch.version.cuda, 'Arch:', torch.cuda.get_arch_list()); x = torch.randn(64, 64, device='cuda'); print('GPU OK:', (x @ x).shape)\""];
+    const ANALYTICS_CFG = {"cfBeaconToken":"","clarityId":""};
+
+    function copyStr(text, btn, okLabel) {
+      function done() {
+        const old = btn.textContent;
+        btn.textContent = okLabel;
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+      } else { fallback(text, done); }
+    }
+    function fallback(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-step-idx"), 10);
+        if (STEPS_CODE[idx] !== undefined) copyStr(STEPS_CODE[idx], btn, "已复制 ✓");
+      });
+    });
+
+    const copyUrlBtn = document.getElementById("copyPageUrlBtn");
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", () => copyStr(window.location.href, copyUrlBtn, "已复制链接 ✓"));
+    }
+
+    const zoomBtn = document.getElementById("zoomBtn");
+    const lb = document.getElementById("lightbox");
+    if (zoomBtn && lb) {
+      zoomBtn.addEventListener("click", () => {
+        document.getElementById("lbImg").src = zoomBtn.getAttribute("data-src");
+        document.getElementById("lbCap").textContent = zoomBtn.getAttribute("data-cap");
+        lb.classList.add("open");
+      });
+      document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+    }
+
+    if (ANALYTICS_CFG.cfBeaconToken && ANALYTICS_CFG.cfBeaconToken.trim()) {
+      const s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: ANALYTICS_CFG.cfBeaconToken.trim() }));
+      document.head.appendChild(s);
+    }
+  </script>
+</body>
+</html>

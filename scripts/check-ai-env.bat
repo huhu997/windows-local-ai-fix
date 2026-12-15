@@ -62,12 +62,17 @@ if "%OLLAMA_DIR%"=="__UNSET__" (
 )
 echo.
 
-echo [6/6] C 盘剩余可用空间
-powershell -NoProfile -Command "$drive = Get-PSDrive -Name C; $freeGB = [math]::Round($drive.Free / 1GB, 2); $totalGB = [math]::Round(($drive.Used + $drive.Free) / 1GB, 2); Write-Output ('  C 盘剩余可用空间: ' + $freeGB + ' GB / 总容量约 ' + $totalGB + ' GB')"
+echo [6/6] C 盘剩余可用空间与系统内存
+powershell -NoProfile -Command "$drive = Get-PSDrive -Name C; $freeGB = [math]::Round($drive.Free / 1GB, 2); $totalGB = [math]::Round(($drive.Used + $drive.Free) / 1GB, 2); $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1); Write-Output ('  C 盘剩余可用空间: ' + $freeGB + ' GB / 总容量约 ' + $totalGB + ' GB  |  物理内存: ' + $ramGB + ' GB')"
+echo.
+
+echo [一键诊断码] 复制下方 [AI-FIX-ENV] 整行到官网「自动诊断分档框」即可生成建议方案：
+powershell -NoProfile -Command "$gpu='NONE'; $vram=0; if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) { $csv = nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits 2>$null | Select-Object -First 1; if ($csv) { $p = $csv -split ','; $gpu = $p[0].Trim(); if ($p.Count -gt 1) { $vram = $p[1].Trim() } } }; $py='NONE'; if (Get-Command python -ErrorAction SilentlyContinue) { $py = ((python --version 2>&1) -join ' ').Trim() }; $git='NONE'; if (Get-Command git -ErrorAction SilentlyContinue) { $git = ((git --version 2>&1) -join ' ').Trim() }; $ol='NONE'; if (Get-Command ollama -ErrorAction SilentlyContinue) { $ol = ((ollama --version 2>&1) -join ' ').Trim() }; $om = [Environment]::GetEnvironmentVariable('OLLAMA_MODELS','User'); if ([string]::IsNullOrWhiteSpace($om)) { $om = [Environment]::GetEnvironmentVariable('OLLAMA_MODELS','Machine') }; if ([string]::IsNullOrWhiteSpace($om)) { $om='DEFAULT_C' }; $free = [math]::Round((Get-PSDrive -Name C).Free / 1GB, 1); $ram = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1); Write-Output ('[AI-FIX-ENV] GPU=' + $gpu + ' | VRAM_MB=' + $vram + ' | RAM_GB=' + $ram + ' | PY=' + $py + ' | GIT=' + $git + ' | OLLAMA=' + $ol + ' | OLLAMA_MODELS=' + $om + ' | FREE_C_GB=' + $free)"
 echo.
 
 echo ============================================================
-echo   体检完成！你可以直接截图当前窗口，用于自查报错或寻求远程排查。
+echo   体检完成！你可以直接截图当前窗口，或右键选中上方 [AI-FIX-ENV]
+echo   诊断行按回车复制，粘贴到网页自动匹配报错方案与推荐档位。
 echo ============================================================
 echo.
 pause

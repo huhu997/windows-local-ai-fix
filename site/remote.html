@@ -754,9 +754,14 @@
               <label for="fGpu">4. 你的电脑配置（显卡型号 + 显存 + 内存）</label>
               <input id="fGpu" type="text" placeholder="例如：RTX 5070 Ti 16G + 32G 内存 + Win11">
             </div>
-            <div class="field" style="margin-bottom:0;">
+            <div class="field">
               <label for="fErr">5. 当前卡住的报错关键词或目标（选填）</label>
               <textarea id="fErr" rows="3" placeholder="例如：跑 ComfyUI 报 no kernel image，或者想在 D 盘从零跑通 Wan2.2 漫剧视频"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="fPromo">6. 优惠码 / 来源暗号（选填，如 XIAOWANG / 公众号粉丝立减）</label>
+              <input id="fPromo" type="text" placeholder="选填：如 XIAOWANG / BILI / GZH，方便统计渠道立减">
+              <div id="promoHint" style="font-size:12px;color:var(--text-muted);margin-top:4px;"></div>
             </div>
           </div>
 
@@ -851,6 +856,12 @@
       qrImage: "", // 可选：放进 site/images/ 后填 "./images/你的二维码.png"，即可直接在网页渲染扫码图
       gzhName: "薄肌小王ai翻盘实录",
       githubIssues: "https://github.com/huhu997/windows-local-ai-fix/issues",
+      promoRules: {
+        "XIAOWANG": "公众号/粉丝专属立减 ¥10（B/C 档可用）",
+        "AI2026": "开源工具箱直达减 ¥10",
+        "GZH": "公众号粉丝渠道归因",
+        "BILI": "B站专栏渠道归因"
+      },
       analytics: {
         cfBeaconToken: "",
         clarityId: ""
@@ -862,6 +873,8 @@
     const fTrack = document.getElementById("fTrack");
     const fGpu = document.getElementById("fGpu");
     const fErr = document.getElementById("fErr");
+    const fPromo = document.getElementById("fPromo");
+    const promoHint = document.getElementById("promoHint");
     const preview = document.getElementById("orderPreview");
     const copyBtn = document.getElementById("copyOrderBtn");
     const shopBtn = document.getElementById("shopBtn");
@@ -872,6 +885,9 @@
     const urlParams = new URLSearchParams(window.location.search);
     const fromParam = (urlParams.get("from") || "direct").trim();
     const refParam = (urlParams.get("ref") || "").trim();
+    const gpuParam = (urlParams.get("gpu") || "").trim();
+    const errParam = (urlParams.get("err") || "").trim();
+    const codeParam = (urlParams.get("code") || "").trim();
 
     const FROM_PRESETS = {
       "fix-01": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-01 Ollama 迁移 C 盘" },
@@ -905,13 +921,37 @@
         fTrack.value = preset.track;
         sourceBanner.textContent = "已自动识别来源（" + preset.label + "），并为你预选对应推荐档位与排错方向，核对配置即可复制发送。";
         sourceBanner.classList.add("visible");
+      } else if (fromParam === "vram-calc") {
+        sourceBanner.textContent = "已从「显存与配置适配计算器」跳转，请核对显存配置并复制诊断单先做免费评估。";
+        sourceBanner.classList.add("visible");
       }
+      if (gpuParam) fGpu.value = gpuParam;
+      if (errParam) fErr.value = errParam;
+      if (codeParam) fPromo.value = codeParam;
+    }
+
+    function getPromoDesc() {
+      const rawCode = fPromo.value.trim().toUpperCase();
+      if (!rawCode) {
+        promoHint.textContent = "";
+        return "未填写";
+      }
+      const rules = REMOTE_CONFIG.promoRules || {};
+      if (rules[rawCode]) {
+        promoHint.style.color = "var(--success)";
+        promoHint.textContent = "✓ 已核对暗号：" + rawCode + " — " + rules[rawCode];
+        return rawCode + "（" + rules[rawCode] + "）";
+      }
+      promoHint.style.color = "var(--text-muted)";
+      promoHint.textContent = "已记录渠道暗号：" + rawCode;
+      return rawCode;
     }
 
     function buildOrderText() {
       const gpu = fGpu.value.trim() || "（稍后附 check-ai-env.bat 体检截图）";
       const err = fErr.value.trim() || "（稍后附报错窗口截图）";
       const srcStr = refParam ? (fromParam + " | ref=" + refParam) : fromParam;
+      const promoStr = getPromoDesc();
       return [
         "【Windows 本地 AI 1v1 远程排错预约单】",
         "• 意向档位：" + fTier.value,
@@ -920,6 +960,7 @@
         "• 电脑配置：" + gpu,
         "• 报错/需求：" + err,
         "• 来源归因：" + srcStr,
+        "• 优惠/暗号：" + promoStr,
         "• 已了解服务边界：先发体检图初诊，仅限环境安装与跑通首条结果，ToDesk/向日葵全程可视远程。"
       ].join("\n");
     }
@@ -928,7 +969,7 @@
       preview.textContent = buildOrderText();
     }
 
-    [fTier, fAddon, fTrack, fGpu, fErr].forEach(function (el) {
+    [fTier, fAddon, fTrack, fGpu, fErr, fPromo].forEach(function (el) {
       el.addEventListener("input", updatePreview);
       el.addEventListener("change", updatePreview);
     });

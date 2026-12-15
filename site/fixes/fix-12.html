@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案 | Windows 本地 AI 排错 #12</title>
+  <meta name="description" content="优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。 常见报错：CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)">
+  <meta name="keywords" content="漫剧 &amp; 视频,Windows本地AI排错,CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/fixes/fix-12.html">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案">
+  <meta property="og:description" content="优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。 常见报错：CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)">
+  <meta property="og:url" content="https://windows-local-ai-fix.pages.dev/fixes/fix-12.html">
+  <meta property="og:image" content="https://windows-local-ai-fix.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows 本地 AI 环境排错与工具箱",
+          "item": "https://windows-local-ai-fix.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "#12 漫剧 & 视频",
+          "item": "https://windows-local-ai-fix.pages.dev/fixes/fix-12.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案",
+      "description": "优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。 常见报错：CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)",
+      "inLanguage": "zh-CN",
+      "url": "https://windows-local-ai-fix.pages.dev/fixes/fix-12.html",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Organization",
+        "name": "Windows Local AI Fix"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。 验证标准：选用 GGUF Q4_K_M + WanVideoBlockSwap（8G 设 25~35）+ TeaCache + VAE Decode (Tiled)，用 480×832、33~49 帧顺利跑通且画面色彩正常无黑屏。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .accent-strip { height: 3px; background: linear-gradient(90deg, #0c4a6e 0%, #0369a1 55%, #059669 100%); }
+    .topbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+    .brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--text); color: #fff; font-family: var(--font-mono); font-size: 12px; }
+    .nav-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 600; align-items: center; }
+    .nav-cta { background: var(--accent); color: #fff !important; padding: 5px 12px; border-radius: 999px; }
+    .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .breadcrumb { margin: 22px 0 12px; font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .meta-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .fix-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--surface-subtle); padding: 2px 8px; border-radius: 5px; }
+    .cat-tag { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+    h1 { margin: 0 0 12px; font-size: clamp(20px, 3vw, 26px); line-height: 1.35; }
+    .err-box { font-family: var(--font-mono); font-size: 12.5px; color: var(--danger); background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 7px; padding: 8px 12px; margin-bottom: 14px; word-break: break-word; }
+    .brief { margin: 0 0 16px; color: var(--text-secondary); font-size: 15px; }
+
+    .figure-box { margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .figure-btn { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+    .figure-btn img { display: block; width: 100%; height: auto; }
+    .figure-cap { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 12px; color: var(--text-muted); background: var(--surface-subtle); border-top: 1px solid var(--border); }
+
+    .sec-h2 { margin: 20px 0 8px; font-size: 15.5px; color: var(--text); border-left: 3px solid var(--accent); padding-left: 10px; }
+    .detail-list { margin: 0 0 14px; padding-left: 20px; color: var(--text-secondary); }
+    .detail-list li { margin-bottom: 5px; }
+
+    .code-box { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid #1e293b; background: var(--code-bg); margin: 10px 0; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--code-bar); border-bottom: 1px solid #334155; font-size: 12px; color: #cbd5e1; font-family: var(--font-mono); }
+    .code-bar-left { display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
+    .mac-dots { display: inline-flex; gap: 5px; }
+    .mac-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .mac-dots i:nth-child(1) { background: #ef4444; }
+    .mac-dots i:nth-child(2) { background: #f59e0b; }
+    .mac-dots i:nth-child(3) { background: #22c55e; }
+    .copy-btn { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-family: var(--font-sans); white-space: nowrap; }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #fff; }
+    pre { margin: 0; padding: 13px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--code-text); }
+
+    .verify-box { background: var(--success-soft); border: 1px solid #a7f3d0; color: #065f46; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-weight: 500; }
+
+    .cta-box { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%); border: 1px solid #bae6fd; border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .cta-box h2 { margin: 0 0 6px; font-size: 16.5px; }
+    .cta-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); }
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .pager a { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--text); display: block; }
+    .pager a:hover { border-color: var(--accent); text-decoration: none; }
+    .pager small { display: block; color: var(--text-muted); margin-bottom: 3px; }
+    .rel-list { margin: 0; padding-left: 18px; font-size: 14px; }
+    .rel-list li { margin-bottom: 6px; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1000px; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+    .lightbox-head { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+    .lightbox-inner img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+    .footer { border-top: 1px solid var(--border); background: #fff; padding: 20px 0 32px; text-align: center; font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 680px) { .pager { grid-template-columns: 1fr; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="accent-strip" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">AI</span>
+        <span>Windows Local AI Fix</span>
+      </a>
+      <nav class="nav-links" aria-label="导航">
+        <a href="../index.html">← 全部 22 篇排错</a>
+        <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
+        <a class="nav-cta" href="../remote.html?from=fix-12#booking">1v1 远程解决</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span>/</span>
+      <span>漫剧 &amp; 视频</span>
+      <span>/</span>
+      <span>#fix-12</span>
+    </nav>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="fix-num">#fix-12</span>
+        <span class="cat-tag">漫剧 &amp; 视频</span>
+      </div>
+      <h1>[漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案</h1>
+      <div class="err-box">CUDA out of memory / 导出 MP4 全黑全绿帧 (NaN overflow)</div>
+      <p class="brief">优先选用 GGUF Q4_K_M / FP8 量化权重 + BlockSwap 分层块卸载 + VAE Decode (Tiled)；黑屏绿屏用 --fp32-vae 彻底根治。</p>
+
+      
+      <figure class="figure-box">
+        <button type="button" class="figure-btn" id="zoomBtn" data-src="../images/fix-12-video-oom-black.svg" data-cap="图解：8G~16G 显存跑本地漫剧视频 OOM / 黑屏花屏四件套解法">
+          <img src="../images/fix-12-video-oom-black.svg" alt="图解：8G~16G 显存跑本地漫剧视频 OOM / 黑屏花屏四件套解法" width="880" height="340" loading="eager">
+        </button>
+        <figcaption class="figure-cap">
+          <span>图解：8G~16G 显存跑本地漫剧视频 OOM / 黑屏花屏四件套解法</span>
+          <span>点击图解放大查看</span>
+        </figcaption>
+      </figure>
+
+      <h2 class="sec-h2">一、触发症状（含原始英文报错）</h2>
+      <ul class="detail-list">
+        <li>8G/12G/16G 独显跑 Wan 14B 或长帧漫剧视频时报错 CUDA out of memory。</li><li>导出视频画面全黑、全绿或噪点花屏，或单段 5 秒视频耗时超过 20 分钟。</li>
+      </ul>
+
+      <h2 class="sec-h2">二、核心原因</h2>
+      <ul class="detail-list">
+        <li>14B 视频模型 FP16 权重超 28GB，未启用量化与 BlockSwap 会瞬间撑爆显存。</li><li>fp16 数值下溢（NaN）或 Wan2.1/Wan2.2 VAE 版本混用导致黑屏；普通 VAE 一次解 81 帧极易 OOM。</li>
+      </ul>
+
+      <h2 class="sec-h2">三、分步解决命令（点击右上角一键复制）</h2>
+      
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>BAT — 8G~12G 显存防崩启动参数（编辑 run_nvidia_gpu.bat）</span></span>
+          <button type="button" class="copy-btn" data-step-idx="0">复制命令</button>
+        </div>
+        <pre><code>.\python_embeded\python.exe -s ComfyUI\main.py --windows-standalone-build --lowvram --reserve-vram 1.5 --disable-smart-memory
+pause</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>BAT — 若出现全黑/全绿画面，追加 --fp32-vae 消除精度下溢</span></span>
+          <button type="button" class="copy-btn" data-step-idx="1">复制命令</button>
+        </div>
+        <pre><code>.\python_embeded\python.exe -s ComfyUI\main.py --windows-standalone-build --lowvram --fp32-vae
+pause</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 检查物理内存与虚拟内存（跑 BlockSwap 建议总可用 &gt;= 32GB）</span></span>
+          <button type="button" class="copy-btn" data-step-idx="2">复制命令</button>
+        </div>
+        <pre><code>Get-CimInstance Win32_OperatingSystem | Select-Object @{n=&#39;FreeRAM_GB&#39;;e={[math]::Round($_.FreePhysicalMemory/1MB,2)}}, @{n=&#39;FreeVirtual_GB&#39;;e={[math]::Round($_.FreeVirtualMemory/1MB,2)}}</code></pre>
+      </div>
+
+      <h2 class="sec-h2">四、验证成功标准</h2>
+      <div class="verify-box">选用 GGUF Q4_K_M + WanVideoBlockSwap（8G 设 25~35）+ TeaCache + VAE Decode (Tiled)，用 480×832、33~49 帧顺利跑通且画面色彩正常无黑屏。</div>
+    </article>
+
+    <section class="cta-box">
+      <h2>还卡在这一步？3 种省事工具直接用</h2>
+      <p>先下载只读体检脚本排查硬件与环境变量；需要省事离线包或 15~30 分钟一次性跑通，可按需选择：</p>
+      <div class="cta-btns">
+        <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
+        <a class="btn btn-secondary" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
+        <a class="btn btn-primary" href="../remote.html?from=fix-12#booking">1v1 远程跑通（自动带入 #fix-12）</a>
+        <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
+      </div>
+    </section>
+
+    
+    <section class="card related-card">
+      <h2 class="sec-h2">同分类相关排错（漫剧 &amp; 视频）</h2>
+      <ul class="rel-list">
+        <li><a href="./fix-11.html">#11 [漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named &#39;triton&#39; 或 SageAttention 编译失败</a></li><li><a href="./fix-13.html">#13 [漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查</a></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="上下篇导航">
+      <div><a href="./fix-11.html"><small>← 上一篇 (#11)</small>[漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named &#39;triton&#39; 或 SageAttention 编译失败</a></div>
+      <div><a href="./fix-13.html"><small>下一篇 (#13) →</small>[漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查</a></div>
+    </nav>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lbCap">图解预览</span>
+        <button type="button" id="lbClose" class="btn btn-secondary" style="padding:3px 10px;font-size:12px;">关闭 (ESC)</button>
+      </div>
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="../index.html">返回首页（22 篇排查库）</a> ·
+      <a href="../remote.html?from=fix-12#booking">1v1 远程排错</a> ·
+      <a href="https://github.com/huhu997/windows-local-ai-fix/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
+      <a href="../llms.txt">llms.txt</a>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS_CODE = [".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --lowvram --reserve-vram 1.5 --disable-smart-memory\npause",".\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --lowvram --fp32-vae\npause","Get-CimInstance Win32_OperatingSystem | Select-Object @{n='FreeRAM_GB';e={[math]::Round($_.FreePhysicalMemory/1MB,2)}}, @{n='FreeVirtual_GB';e={[math]::Round($_.FreeVirtualMemory/1MB,2)}}"];
+    const ANALYTICS_CFG = {"cfBeaconToken":"","clarityId":""};
+
+    function copyStr(text, btn, okLabel) {
+      function done() {
+        const old = btn.textContent;
+        btn.textContent = okLabel;
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+      } else { fallback(text, done); }
+    }
+    function fallback(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-step-idx"), 10);
+        if (STEPS_CODE[idx] !== undefined) copyStr(STEPS_CODE[idx], btn, "已复制 ✓");
+      });
+    });
+
+    const copyUrlBtn = document.getElementById("copyPageUrlBtn");
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", () => copyStr(window.location.href, copyUrlBtn, "已复制链接 ✓"));
+    }
+
+    const zoomBtn = document.getElementById("zoomBtn");
+    const lb = document.getElementById("lightbox");
+    if (zoomBtn && lb) {
+      zoomBtn.addEventListener("click", () => {
+        document.getElementById("lbImg").src = zoomBtn.getAttribute("data-src");
+        document.getElementById("lbCap").textContent = zoomBtn.getAttribute("data-cap");
+        lb.classList.add("open");
+      });
+      document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+    }
+
+    if (ANALYTICS_CFG.cfBeaconToken && ANALYTICS_CFG.cfBeaconToken.trim()) {
+      const s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: ANALYTICS_CFG.cfBeaconToken.trim() }));
+      document.head.appendChild(s);
+    }
+  </script>
+</body>
+</html>
