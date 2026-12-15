@@ -8,6 +8,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0369a1">
   <link rel="canonical" href="https://windows-local-ai-fix.pages.dev/remote.html">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
@@ -67,6 +68,18 @@
               "@type": "Offer",
               "name": "C 档 · 漫剧视频 / 配音克隆 / 数字人整套",
               "price": "149",
+              "priceCurrency": "CNY"
+            },
+            {
+              "@type": "Offer",
+              "name": "可选加购 · 30 天环境防炸护航",
+              "price": "39",
+              "priceCurrency": "CNY"
+            },
+            {
+              "@type": "Offer",
+              "name": "年度环境巡检与升级维护包",
+              "price": "199",
               "priceCurrency": "CNY"
             }
           ]
@@ -424,6 +437,98 @@
       margin-bottom: 34px;
     }
 
+    /* Addon & Trust Modules */
+    .addon-bar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .addon-info { font-size: 13.5px; color: var(--text-secondary); }
+    .addon-info strong { color: var(--text); }
+    .addon-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .case-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .case-card h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+    .case-kv { font-size: 13px; color: var(--text-secondary); margin: 4px 0; }
+    .case-kv strong { color: var(--text); }
+    .case-result {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--success-soft);
+      color: #065f46;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .refund-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .refund-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .refund-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+
+    .source-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #bae6fd;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .source-banner.visible { display: block; }
+    .qr-preview {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+    .qr-preview.visible { display: block; }
+    .qr-preview img { max-width: 170px; height: auto; border-radius: 6px; }
+
     .footer {
       border-top: 1px solid var(--border);
       padding: 20px 0 34px;
@@ -433,7 +538,7 @@
     }
 
     @media (max-width: 900px) {
-      .pricing-grid, .steps-grid, .builder-card, .boundary-grid {
+      .pricing-grid, .steps-grid, .builder-card, .boundary-grid, .cases-grid, .refund-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -448,10 +553,11 @@
         <span>Windows Local AI Fix</span>
       </a>
       <nav class="nav-links" aria-label="导航">
-        <a href="./index.html">← 返回免费 20 篇排错库</a>
+        <a href="./index.html">← 返回免费 22 篇排错库</a>
         <a href="#pricing">透明价目</a>
+        <a href="#cases">实测案例</a>
         <a href="#booking">生成诊断单</a>
-        <a href="#boundary">服务边界</a>
+        <a href="#boundary">退款与边界</a>
       </nav>
     </div>
   </header>
@@ -533,6 +639,48 @@
             </div>
           </article>
         </div>
+
+        <div class="addon-bar">
+          <div class="addon-info">
+            <strong>复购与长期护航（可选）：</strong>
+            ① <strong>30 天环境防炸护航（+¥39）</strong>：1 个月内误装节点/升级覆盖搞崩，免费二次远程急救 ·
+            ② <strong>年度 AI 环境巡检维护（¥199 / 年）</strong>：含全年 4 次版本兼容升级体检（适合个人工作室 / 高频接单机）。
+          </div>
+          <div class="addon-actions">
+            <button type="button" class="btn btn-secondary" data-pick-addon="加购：30天环境防炸护航 (+¥39)">勾选 30 天护航</button>
+            <button type="button" class="btn btn-secondary" data-pick-addon="升级：年度AI环境巡检维护 (¥199/年)">勾选年度巡检</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="container">
+        <h2 class="section-title">典型排错交付场景对照（实测闭环参考）</h2>
+        <p class="section-sub">以下为本站工具链高频真实卡点的标准交付路径与验收方式，接单前均先核对体检图可行性。</p>
+        <div class="cases-grid">
+          <article class="case-card">
+            <span class="case-badge">B 档 · 约 15 分钟 · 来源 #fix-03</span>
+            <h3>RTX 5070 Ti / 5080 跑 ComfyUI 报 no kernel image</h3>
+            <p class="case-kv"><strong>卡点症状：</strong>旧 PyTorch 不支持 Blackwell <code>sm_120</code> 算力，点击生图立即红框中断。</p>
+            <p class="case-kv"><strong>处理方案：</strong>内置 <code>python_embeded</code> 卸载旧版，锁定 PyTorch <code>cu128</code> + 校验驱动矩阵乘法。</p>
+            <div class="case-result">验收实测：nvidia-smi 与 torch.cuda 绿灯，现场顺利出首张 1024×1024 原图</div>
+          </article>
+          <article class="case-card">
+            <span class="case-badge">C 档 · 约 30 分钟 · 来源 #fix-11 / #12</span>
+            <h3>8G 显存跑 Wan2.2 漫剧视频缺 triton + 爆显存黑屏</h3>
+            <p class="case-kv"><strong>卡点症状：</strong>装不上 <code>sageattention</code>，调低分辨率仍 OOM 或导出全黑/无音轨。</p>
+            <p class="case-kv"><strong>处理方案：</strong>补装 <code>triton-windows</code>、切换 GGUF Q4 权重 + BlockSwap + <code>--fp32-vae</code> + FFmpeg 封装。</p>
+            <div class="case-result">验收实测：现场导出首段 49 帧有声标准 MP4，剪映/手机直接可播放</div>
+          </article>
+          <article class="case-card">
+            <span class="case-badge">B 档 · 约 20 分钟 · 来源 #fix-19 / #20</span>
+            <h3>Claude Code / Cursor 配 MCP 全红灯 + 中文乱码</h3>
+            <p class="case-kv"><strong>卡点症状：</strong><code>spawn npx ENOENT</code>、PowerShell 禁止执行 <code>.ps1</code> 脚本、缺 Git Bash。</p>
+            <p class="case-kv"><strong>处理方案：</strong>User 级安全放行策略 + <code>cmd /c npx</code> 标准 JSON + 国内 npmmirror 与 UTF-8 修复。</p>
+            <div class="case-result">验收实测：编辑器 MCP 工具列表全部绿灯 Connected，实测调用读写成功</div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -570,6 +718,8 @@
         <h2 class="section-title">自助生成「1v1 诊断预约单」（省去 80% 沟通时间）</h2>
         <p class="section-sub">填完下方 4 项点击复制，直接发到合规店铺或客服窗口即可快速排期。</p>
 
+        <div id="sourceBanner" class="source-banner"></div>
+
         <div class="builder-card">
           <div>
             <div class="field">
@@ -582,7 +732,15 @@
               </select>
             </div>
             <div class="field">
-              <label for="fTrack">2. 你要跑通的本地 AI 工具</label>
+              <label for="fAddon">2. 长期护航与复购选项（选填）</label>
+              <select id="fAddon">
+                <option value="无加购（仅单次跑通交付）" selected>无加购（仅单次跑通交付）</option>
+                <option value="加购：30天环境防炸护航 (+¥39)">加购：30 天环境防炸护航 (+¥39)</option>
+                <option value="升级：年度AI环境巡检维护 (¥199/年)">升级：年度 AI 环境巡检维护 (¥199 / 年)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTrack">3. 你要跑通的本地 AI 工具</label>
               <select id="fTrack">
                 <option value="ComfyUI 生图 / RTX 50系 CUDA 报错">ComfyUI 生图 / RTX 50系 CUDA 报错</option>
                 <option value="AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）">AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）</option>
@@ -593,25 +751,30 @@
               </select>
             </div>
             <div class="field">
-              <label for="fGpu">3. 你的电脑配置（显卡型号 + 显存 + 内存）</label>
+              <label for="fGpu">4. 你的电脑配置（显卡型号 + 显存 + 内存）</label>
               <input id="fGpu" type="text" placeholder="例如：RTX 5070 Ti 16G + 32G 内存 + Win11">
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="fErr">4. 当前卡住的报错关键词或目标（选填）</label>
+              <label for="fErr">5. 当前卡住的报错关键词或目标（选填）</label>
               <textarea id="fErr" rows="3" placeholder="例如：跑 ComfyUI 报 no kernel image，或者想在 D 盘从零跑通 Wan2.2 漫剧视频"></textarea>
             </div>
           </div>
 
           <div>
-            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">预览诊断预约单（自动实时生成）</label>
+            <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">预览诊断预约单（自动含来源归因，实时生成）</label>
             <div id="orderPreview" class="preview-box"></div>
             <button id="copyOrderBtn" type="button" class="btn btn-primary btn-block">一键复制诊断预约单</button>
 
             <div class="contact-channels">
               <div><strong>下单与联系渠道：</strong></div>
               <div id="contactNote" style="margin-top:4px;"></div>
-              <div class="contact-actions">
-                <a id="shopBtn" class="btn btn-secondary" href="#booking">前往合规店铺下单（闲鱼 / 小红书）</a>
+              <div id="qrBox" class="qr-preview">
+                <img id="qrImg" src="" alt="扫码联系或下单">
+                <div id="qrCaption" style="font-size:12px;color:var(--text-muted);margin-top:6px;"></div>
+              </div>
+              <div class="contact-actions" id="contactActions">
+                <a id="shopBtn" class="btn btn-secondary" href="#booking">前往合规店铺下单</a>
+                <button id="copyGzhBtn" type="button" class="btn btn-secondary" style="display:none;">复制公众号名称搜索联系</button>
                 <a class="btn btn-secondary" href="./downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
               </div>
             </div>
@@ -646,6 +809,21 @@
           </div>
         </div>
 
+        <div class="refund-grid">
+          <div class="refund-card">
+            <h4>🟡 情况一：初诊硬件不达标（0 收费劝退）</h4>
+            <p style="margin:0;">看到体检截图后若发现无 NVIDIA 独显硬跑视频、硬盘不足或物理硬件掉驱动，直接说明原因劝退（或建议转云端算力），绝不硬接。</p>
+          </div>
+          <div class="refund-card">
+            <h4>🟢 情况二：接单后未能跑通（100% 全额退）</h4>
+            <p style="margin:0;">评估确认硬件达标并开单后，若在约定交付内未能跑通约定的首条对话 / 首张图 / 首段视频 / MCP 绿灯，当场全额退款。</p>
+          </div>
+          <div class="refund-card">
+            <h4>🔵 情况三：现场验收完成（留存防崩脚本）</h4>
+            <p style="margin:0;">您亲眼确认屏幕跑通首条结果并留下启动脚本即完成交付；后续自行重装系统或装新节点搞崩，可按 30 天护航或基础档排查。</p>
+          </div>
+        </div>
+
         <div class="privacy-banner">
           <strong>🔒 远程安全与隐私声明：</strong>全程使用您本机主动打开的 <strong>ToDesk 或向日葵</strong> 一次性临时控制码，所有鼠标键盘操作均在您眼前实时可见；安装仅走官方/合规开源渠道，远程结束后您退出软件即彻底断开连接，绝不留存任何后台程序或个人数据。
         </div>
@@ -668,29 +846,81 @@
     const REMOTE_CONFIG = {
       shopUrl: "YOUR_XHS_OR_XIANYU_URL",
       shopLabel: "前往闲鱼 / 小红书合规店铺下单",
-      wechatId: "", // 可选：填你的微信号，如 "your_wechat_id"，留空则仅引导店铺/GitHub
-      githubIssues: "https://github.com/huhu997/windows-local-ai-fix/issues"
+      feishuFormUrl: "", // 可选：免登录飞书多维表格收集表链接，留空自动隐藏
+      wechatId: "", // 可选：填个人工作微信号，留空自动展示公众号搜索与 GitHub 初诊通道
+      qrImage: "", // 可选：放进 site/images/ 后填 "./images/你的二维码.png"，即可直接在网页渲染扫码图
+      gzhName: "薄肌小王ai翻盘实录",
+      githubIssues: "https://github.com/huhu997/windows-local-ai-fix/issues",
+      analytics: {
+        cfBeaconToken: "",
+        clarityId: ""
+      }
     };
 
     const fTier = document.getElementById("fTier");
+    const fAddon = document.getElementById("fAddon");
     const fTrack = document.getElementById("fTrack");
     const fGpu = document.getElementById("fGpu");
     const fErr = document.getElementById("fErr");
     const preview = document.getElementById("orderPreview");
     const copyBtn = document.getElementById("copyOrderBtn");
     const shopBtn = document.getElementById("shopBtn");
+    const copyGzhBtn = document.getElementById("copyGzhBtn");
     const contactNote = document.getElementById("contactNote");
+    const sourceBanner = document.getElementById("sourceBanner");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const fromParam = (urlParams.get("from") || "direct").trim();
+    const refParam = (urlParams.get("ref") || "").trim();
+
+    const FROM_PRESETS = {
+      "fix-01": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-01 Ollama 迁移 C 盘" },
+      "fix-02": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-02 Ollama 拉取断流" },
+      "fix-03": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-03 RTX 50系 sm_120" },
+      "fix-04": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-04 torch.cuda False" },
+      "fix-05": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-05 Python/Git/pip 镜像" },
+      "fix-06": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-06 ComfyUI 启动闪退" },
+      "fix-07": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-07 ComfyUI OOM 爆显存" },
+      "fix-08": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-08 ComfyUI Manager 超时" },
+      "fix-09": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-09 Cherry Studio 连 Ollama" },
+      "fix-10": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-10 本地知识库 Embedding" },
+      "fix-11": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）", label: "#fix-11 Wan2.2 Triton/SageAttention" },
+      "fix-12": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）", label: "#fix-12 漫剧视频 OOM/黑屏" },
+      "fix-13": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "AI 漫剧视频生成（Wan2.2 / Hunyuan / Triton / FFmpeg）", label: "#fix-13 FFmpeg/VHS 无声音" },
+      "fix-14": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "声音克隆配音 / 角色一致（GPT-SoVITS / CosyVoice / InsightFace）", label: "#fix-14 InsightFace/PuLID" },
+      "fix-15": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "声音克隆配音 / 角色一致（GPT-SoVITS / CosyVoice / InsightFace）", label: "#fix-15 GPT-SoVITS/CosyVoice cuDNN" },
+      "fix-16": { tier: "A 档 · 基础单报错快修 (¥49)", track: "ComfyUI 生图 / RTX 50系 CUDA 报错", label: "#fix-16 HF镜像与 NumPy 2.x" },
+      "fix-17": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "数字人口播 / Docker WSL2 GPU 直通", label: "#fix-17 数字人 dlib/对口型" },
+      "fix-18": { tier: "C 档 · 漫剧视频/配音克隆/数字人整套 (¥149)", track: "数字人口播 / Docker WSL2 GPU 直通", label: "#fix-18 Docker WSL2 显卡直通" },
+      "fix-19": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "AI 编程与 MCP（Cursor / Claude Code / OpenClaw）", label: "#fix-19 MCP spawn npx ENOENT" },
+      "fix-20": { tier: "B 档 · 显卡/ComfyUI/AI编程专项 (¥88)", track: "AI 编程与 MCP（Cursor / Claude Code / OpenClaw）", label: "#fix-20 Claude Code/OpenClaw 脚本" },
+      "fix-21": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-21 Ollama 只吃 CPU 不吃 GPU" },
+      "fix-22": { tier: "A 档 · 基础单报错快修 (¥49)", track: "Ollama 迁移 C 盘 / Cherry Studio 本地知识库", label: "#fix-22 Open WebUI/Dify 端口与 Docker" }
+    };
+
+    function applySourcePreset() {
+      const preset = FROM_PRESETS[fromParam];
+      if (preset) {
+        fTier.value = preset.tier;
+        fTrack.value = preset.track;
+        sourceBanner.textContent = "已自动识别来源（" + preset.label + "），并为你预选对应推荐档位与排错方向，核对配置即可复制发送。";
+        sourceBanner.classList.add("visible");
+      }
+    }
 
     function buildOrderText() {
       const gpu = fGpu.value.trim() || "（稍后附 check-ai-env.bat 体检截图）";
       const err = fErr.value.trim() || "（稍后附报错窗口截图）";
+      const srcStr = refParam ? (fromParam + " | ref=" + refParam) : fromParam;
       return [
         "【Windows 本地 AI 1v1 远程排错预约单】",
         "• 意向档位：" + fTier.value,
+        "• 护航加购：" + fAddon.value,
         "• 目标工具：" + fTrack.value,
         "• 电脑配置：" + gpu,
         "• 报错/需求：" + err,
-        "• 已了解服务边界：仅限环境安装、报错修复与跑通首条测试，ToDesk/向日葵全程可视远程。"
+        "• 来源归因：" + srcStr,
+        "• 已了解服务边界：先发体检图初诊，仅限环境安装与跑通首条结果，ToDesk/向日葵全程可视远程。"
       ].join("\n");
     }
 
@@ -698,7 +928,7 @@
       preview.textContent = buildOrderText();
     }
 
-    [fTier, fTrack, fGpu, fErr].forEach(function (el) {
+    [fTier, fAddon, fTrack, fGpu, fErr].forEach(function (el) {
       el.addEventListener("input", updatePreview);
       el.addEventListener("change", updatePreview);
     });
@@ -710,6 +940,32 @@
         document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
+
+    document.querySelectorAll("[data-pick-addon]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        fAddon.value = btn.getAttribute("data-pick-addon");
+        updatePreview();
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    function initAnalytics() {
+      const cfg = REMOTE_CONFIG.analytics || {};
+      if (cfg.cfBeaconToken && cfg.cfBeaconToken.trim()) {
+        const s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", JSON.stringify({ token: cfg.cfBeaconToken.trim() }));
+        document.head.appendChild(s);
+      }
+      if (cfg.clarityId && cfg.clarityId.trim()) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", cfg.clarityId.trim());
+      }
+    }
 
     copyBtn.addEventListener("click", function () {
       const txt = buildOrderText();
@@ -743,18 +999,54 @@
 
     function initContact() {
       const hasShop = REMOTE_CONFIG.shopUrl && REMOTE_CONFIG.shopUrl.indexOf("YOUR_") !== 0;
+      const hasFeishu = REMOTE_CONFIG.feishuFormUrl && REMOTE_CONFIG.feishuFormUrl.trim().length > 0;
       const hasWx = REMOTE_CONFIG.wechatId && REMOTE_CONFIG.wechatId.trim().length > 0;
+      const hasQr = REMOTE_CONFIG.qrImage && REMOTE_CONFIG.qrImage.trim().length > 0;
+      const actionsEl = document.getElementById("contactActions");
+      const qrBox = document.getElementById("qrBox");
+      const qrImg = document.getElementById("qrImg");
+      const qrCaption = document.getElementById("qrCaption");
+
+      if (hasQr) {
+        qrImg.src = REMOTE_CONFIG.qrImage.trim();
+        qrCaption.textContent = hasShop ? "手机扫码直达店铺或添加微信发送诊断单" : "微信扫码联系发送诊断单与体检截图";
+        qrBox.classList.add("visible");
+      }
 
       if (hasShop) {
         shopBtn.textContent = REMOTE_CONFIG.shopLabel;
         shopBtn.href = REMOTE_CONFIG.shopUrl;
         shopBtn.target = "_blank";
         shopBtn.rel = "noopener noreferrer";
+      } else if (hasFeishu) {
+        shopBtn.textContent = "提交免登录飞书预约工单（极速回加）→";
+        shopBtn.href = REMOTE_CONFIG.feishuFormUrl;
+        shopBtn.target = "_blank";
+        shopBtn.rel = "noopener noreferrer";
       } else {
-        shopBtn.textContent = "先在 GitHub Issue 留言免费初诊 →";
+        shopBtn.textContent = "在 GitHub Issue 留言免费初诊 →";
         shopBtn.href = REMOTE_CONFIG.githubIssues;
         shopBtn.target = "_blank";
         shopBtn.rel = "noopener noreferrer";
+      }
+
+      if (!hasShop && hasFeishu === false && REMOTE_CONFIG.gzhName) {
+        copyGzhBtn.style.display = "inline-flex";
+        copyGzhBtn.textContent = "复制公众号「" + REMOTE_CONFIG.gzhName + "」后台发送";
+        copyGzhBtn.addEventListener("click", function () {
+          const gzh = REMOTE_CONFIG.gzhName;
+          function ok() {
+            copyGzhBtn.textContent = "已复制公众号名 ✓ 去微信搜一搜发送";
+            setTimeout(function () {
+              copyGzhBtn.textContent = "复制公众号「" + gzh + "」后台发送";
+            }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(gzh).then(ok).catch(function () { fallbackCopy(gzh, ok); });
+          } else {
+            fallbackCopy(gzh, ok);
+          }
+        });
       }
 
       if (hasShop && hasWx) {
@@ -763,13 +1055,27 @@
         contactNote.textContent = "复制上方预约单后，点击下方按钮进入合规店铺发给客服即可免费初诊排期。";
       } else if (hasWx) {
         contactNote.textContent = "复制上方预约单后，添加微信（" + REMOTE_CONFIG.wechatId + "）并发送体检截图即可免费初诊排期。";
+      } else if (hasFeishu) {
+        contactNote.textContent = "复制上方预约单并点击下方免登录工单提交微信号，站长收到提醒后主动加你免费看图初诊。";
       } else {
-        contactNote.textContent = "店铺直达链接正在上架审核中，可先复制预约单到 GitHub Issues 留言免费初诊（或通过原博主主页私信发送）。";
+        contactNote.textContent = "店铺直达二维码配置中；现在可点击复制公众号名称，在微信搜一搜关注「" + REMOTE_CONFIG.gzhName + "」直接把预约单发到后台，或在 GitHub Issues 免费初诊。";
+      }
+
+      if (hasFeishu && hasShop) {
+        const fsLink = document.createElement("a");
+        fsLink.className = "btn btn-secondary";
+        fsLink.href = REMOTE_CONFIG.feishuFormUrl;
+        fsLink.target = "_blank";
+        fsLink.rel = "noopener noreferrer";
+        fsLink.textContent = "夜间接单免登录预约表";
+        actionsEl.appendChild(fsLink);
       }
     }
 
+    applySourcePreset();
     updatePreview();
     initContact();
+    initAnalytics();
   </script>
 </body>
 </html>

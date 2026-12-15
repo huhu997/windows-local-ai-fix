@@ -1,0 +1,44 @@
+# Windows Local AI Fix (Windows 本地 AI 环境排错与工具箱)
+
+> Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
+
+- Site URL: https://windows-local-ai-fix.pages.dev/
+- Remote 1v1 Setup & Diagnostics: https://windows-local-ai-fix.pages.dev/remote.html
+- GitHub Repository: https://github.com/huhu997/windows-local-ai-fix
+- GitHub Issues Archive: https://github.com/huhu997/windows-local-ai-fix/issues
+
+## Free Safe Diagnostic Scripts (UTF-8, CRLF, zero wmic, zero destructive ops)
+
+- [check-ai-env.bat](https://windows-local-ai-fix.pages.dev/downloads/check-ai-env.bat): Read-only environment check for NVIDIA GPU/driver/VRAM (`nvidia-smi`), CUDA (`nvcc`), Python, Git, Ollama, `OLLAMA_MODELS`, and C: drive free space.
+- [move-ollama-models.bat](https://windows-local-ai-fix.pages.dev/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
+- [set-pip-mirror.bat](https://windows-local-ai-fix.pages.dev/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
+
+## 22 Troubleshooting Guides (Anchor & GitHub Markdown)
+
+- [#fix-01](https://windows-local-ai-fix.pages.dev/#fix-01): Ollama move models from C: to D: (`OLLAMA_MODELS` not taking effect)
+- [#fix-02](https://windows-local-ai-fix.pages.dev/#fix-02): Ollama slow pull / EOF / connection reset fixes
+- [#fix-03](https://windows-local-ai-fix.pages.dev/#fix-03): RTX 50-series Blackwell (`sm_120`) `no kernel image is available for execution on the device` (PyTorch CUDA 12.8+)
+- [#fix-04](https://windows-local-ai-fix.pages.dev/#fix-04): Dedicated NVIDIA GPU present but `torch.cuda.is_available()` returns `False`
+- [#fix-05](https://windows-local-ai-fix.pages.dev/#fix-05): Windows pip timeout / `git` not recognized / PATH refresh & Store alias fix
+- [#fix-06](https://windows-local-ai-fix.pages.dev/#fix-06): ComfyUI crash on launch / `Torch not compiled with CUDA enabled`
+- [#fix-07](https://windows-local-ai-fix.pages.dev/#fix-07): ComfyUI 8G/12G VRAM `CUDA out of memory` (`--lowvram` / `--fp8` / Tiled VAE)
+- [#fix-08](https://windows-local-ai-fix.pages.dev/#fix-08): ComfyUI-Manager install failed / `Failed to connect to github.com`
+- [#fix-09](https://windows-local-ai-fix.pages.dev/#fix-09): Cherry Studio local/LAN Ollama `ECONNREFUSED 127.0.0.1:11434` (`OLLAMA_HOST=0.0.0.0:11434`)
+- [#fix-10](https://windows-local-ai-fix.pages.dev/#fix-10): Cherry Studio + Ollama knowledge base embedding model & dimension mismatch (`bge-m3` / `nomic-embed-text`)
+- [#fix-11](https://windows-local-ai-fix.pages.dev/#fix-11): Wan2.1 / Wan2.2 / HunyuanVideo `No module named 'triton'` or `SageAttention` build failure (`triton-windows`)
+- [#fix-12](https://windows-local-ai-fix.pages.dev/#fix-12): 8G–16G VRAM local video generation OOM / black or green NaN frames (`GGUF` + `BlockSwap` + `--fp32-vae`)
+- [#fix-13](https://windows-local-ai-fix.pages.dev/#fix-13): Missing FFmpeg / muted MP4 export / ComfyUI VideoHelperSuite (`VHS_VideoCombine`) fixes
+- [#fix-14](https://windows-local-ai-fix.pages.dev/#fix-14): Flux / PuLID / IP-Adapter InsightFace VC++ 14.0 build error & `onnxruntime-gpu` setup
+- [#fix-15](https://windows-local-ai-fix.pages.dev/#fix-15): GPT-SoVITS / CosyVoice / IndexTTS missing `cudnn_ops64_9.dll` / `cublas64_12.dll` & `pynini` via `conda-forge`
+- [#fix-16](https://windows-local-ai-fix.pages.dev/#fix-16): HuggingFace `MaxRetryError` (`HF_ENDPOINT=https://hf-mirror.com` / ModelScope) & `NumPy 2.x` downgrade
+- [#fix-17](https://windows-local-ai-fix.pages.dev/#fix-17): MuseTalk / LivePortrait / LatentSync `dlib` / `mediapipe` Python 3.10 setup & 25fps + 16kHz sync preprocessing
+- [#fix-18](https://windows-local-ai-fix.pages.dev/#fix-18): Digital Human Docker (HeyGem / Duix / Dify) `WSL 2 requires an update`, GPU passthrough & Docker disk move
+- [#fix-19](https://windows-local-ai-fix.pages.dev/#fix-19): Windows MCP Server (`Cursor` / `Claude Code` / `Antigravity`) `spawn npx ENOENT` (`cmd /c npx` & `npmmirror`)
+- [#fix-20](https://windows-local-ai-fix.pages.dev/#fix-20): Claude Code / OpenClaw Windows PowerShell `PSSecurityException`, `CLAUDE_CODE_GIT_BASH_PATH` & UTF-8 encoding
+- [#fix-21](https://windows-local-ai-fix.pages.dev/#fix-21): Ollama using 100% CPU instead of RTX GPU (`ollama ps`, `CUDA_VISIBLE_DEVICES`, Flash Attention, `q8_0` KV cache)
+- [#fix-22](https://windows-local-ai-fix.pages.dev/#fix-22): Open WebUI / LM Studio / Dify `Errno 10048` port conflict & Docker `host.docker.internal:11434`
+
+## Service Scope & Refund Guarantee
+
+- 1v1 safe visual remote troubleshooting via ToDesk / Sunlogin (A: ¥49, B: ¥88, C: ¥149; optional 30-day care +¥39, annual inspection ¥199/yr).
+- Pre-check screening before payment; 100% full refund if accepted hardware fails to complete the first test chat/image/video/MCP green status.
