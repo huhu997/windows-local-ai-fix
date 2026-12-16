@@ -2,46 +2,46 @@
 
 > Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
 
-- Site URL: https://windows-local-ai-fix.pages.dev/
-- VRAM Calculator & Auto-Diagnoser: https://windows-local-ai-fix.pages.dev/#smart-tools
-- Remote 1v1 Setup & Diagnostics: https://windows-local-ai-fix.pages.dev/remote.html
+- Site URL: https://aiassist.bot.cd/
+- VRAM Calculator & Auto-Diagnoser: https://aiassist.bot.cd/#smart-tools
+- Remote 1v1 Setup & Diagnostics: https://aiassist.bot.cd/remote.html
 - GitHub Repository: https://github.com/huhu997/windows-local-ai-fix
 - GitHub Issues Archive: https://github.com/huhu997/windows-local-ai-fix/issues
 
 ## Free Safe Diagnostic Scripts (UTF-8, CRLF, zero wmic, zero destructive ops)
 
-- [check-ai-env.bat](https://windows-local-ai-fix.pages.dev/downloads/check-ai-env.bat): Read-only environment check for NVIDIA GPU/driver/VRAM, CUDA, Python, Git, Ollama, `OLLAMA_MODELS`, C: drive free space, plus a 1-line `[AI-FIX-ENV]` summary for web auto-diagnosis.
-- [move-ollama-models.bat](https://windows-local-ai-fix.pages.dev/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
-- [set-pip-mirror.bat](https://windows-local-ai-fix.pages.dev/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
+- [check-ai-env.bat](https://aiassist.bot.cd/downloads/check-ai-env.bat): Read-only environment check for NVIDIA GPU/driver/VRAM, CUDA, Python, Git, Ollama, `OLLAMA_MODELS`, C: drive free space, plus a 1-line `[AI-FIX-ENV]` summary for web auto-diagnosis.
+- [move-ollama-models.bat](https://aiassist.bot.cd/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
+- [set-pip-mirror.bat](https://aiassist.bot.cd/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
 ## 26 Troubleshooting Guides (Standalone SEO Pages)
 
-- [fix-01.html](https://windows-local-ai-fix.pages.dev/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
-- [fix-02.html](https://windows-local-ai-fix.pages.dev/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
-- [fix-03.html](https://windows-local-ai-fix.pages.dev/fixes/fix-03.html): [CUDA & PyTorch] [PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device
-- [fix-04.html](https://windows-local-ai-fix.pages.dev/fixes/fix-04.html): [CUDA & PyTorch] [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单
-- [fix-05.html](https://windows-local-ai-fix.pages.dev/fixes/fix-05.html): [Python & Git] [Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复
-- [fix-06.html](https://windows-local-ai-fix.pages.dev/fixes/fix-06.html): [ComfyUI] [ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled
-- [fix-07.html](https://windows-local-ai-fix.pages.dev/fixes/fix-07.html): [ComfyUI] [ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）
-- [fix-08.html](https://windows-local-ai-fix.pages.dev/fixes/fix-08.html): [ComfyUI] [ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com
-- [fix-09.html](https://windows-local-ai-fix.pages.dev/fixes/fix-09.html): [Cherry Studio] [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）
-- [fix-10.html](https://windows-local-ai-fix.pages.dev/fixes/fix-10.html): [Cherry Studio] [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查
-- [fix-11.html](https://windows-local-ai-fix.pages.dev/fixes/fix-11.html): [漫剧 & 视频] [漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败
-- [fix-12.html](https://windows-local-ai-fix.pages.dev/fixes/fix-12.html): [漫剧 & 视频] [漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案
-- [fix-13.html](https://windows-local-ai-fix.pages.dev/fixes/fix-13.html): [漫剧 & 视频] [漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查
-- [fix-14.html](https://windows-local-ai-fix.pages.dev/fixes/fix-14.html): [配音 & 角色一致] [角色一致] 跑 Flux / PuLID / IP-Adapter 装 InsightFace 报错 Microsoft Visual C++ 14.0 is required 或 ONNX 退回 CPU
-- [fix-15.html](https://windows-local-ai-fix.pages.dev/fixes/fix-15.html): [配音 & 角色一致] [配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 启动报错缺 cudnn / cublas64_12.dll 或 pynini 编译失败
-- [fix-16.html](https://windows-local-ai-fix.pages.dev/fixes/fix-16.html): [Python & Git] [模型下载/环境] HuggingFace 下载权重超时 MaxRetryError 与 NumPy 2.x 依赖冲突一键修复
-- [fix-17.html](https://windows-local-ai-fix.pages.dev/fixes/fix-17.html): [数字人口播] [数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib / mediapipe 或对口型卡顿不同步
-- [fix-18.html](https://windows-local-ai-fix.pages.dev/fixes/fix-18.html): [数字人口播] [数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满
-- [fix-19.html](https://windows-local-ai-fix.pages.dev/fixes/fix-19.html): [AI编程 & MCP] [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时
-- [fix-20.html](https://windows-local-ai-fix.pages.dev/fixes/fix-20.html): [AI编程 & MCP] [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码
-- [fix-21.html](https://windows-local-ai-fix.pages.dev/fixes/fix-21.html): [Ollama] [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查
-- [fix-22.html](https://windows-local-ai-fix.pages.dev/fixes/fix-22.html): [Ollama] [WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama
-- [fix-23.html](https://windows-local-ai-fix.pages.dev/fixes/fix-23.html): [ComfyUI] [ComfyUI/报错500] 显存够却提示 Reconnecting / Error 500 或算到一半进程崩溃消失排查
-- [fix-24.html](https://windows-local-ai-fix.pages.dev/fixes/fix-24.html): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
-- [fix-25.html](https://windows-local-ai-fix.pages.dev/fixes/fix-25.html): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
-- [fix-26.html](https://windows-local-ai-fix.pages.dev/fixes/fix-26.html): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
+- [fix-01.html](https://aiassist.bot.cd/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
+- [fix-02.html](https://aiassist.bot.cd/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
+- [fix-03.html](https://aiassist.bot.cd/fixes/fix-03.html): [CUDA & PyTorch] [PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device
+- [fix-04.html](https://aiassist.bot.cd/fixes/fix-04.html): [CUDA & PyTorch] [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单
+- [fix-05.html](https://aiassist.bot.cd/fixes/fix-05.html): [Python & Git] [Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复
+- [fix-06.html](https://aiassist.bot.cd/fixes/fix-06.html): [ComfyUI] [ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled
+- [fix-07.html](https://aiassist.bot.cd/fixes/fix-07.html): [ComfyUI] [ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）
+- [fix-08.html](https://aiassist.bot.cd/fixes/fix-08.html): [ComfyUI] [ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com
+- [fix-09.html](https://aiassist.bot.cd/fixes/fix-09.html): [Cherry Studio] [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）
+- [fix-10.html](https://aiassist.bot.cd/fixes/fix-10.html): [Cherry Studio] [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查
+- [fix-11.html](https://aiassist.bot.cd/fixes/fix-11.html): [漫剧 & 视频] [漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败
+- [fix-12.html](https://aiassist.bot.cd/fixes/fix-12.html): [漫剧 & 视频] [漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案
+- [fix-13.html](https://aiassist.bot.cd/fixes/fix-13.html): [漫剧 & 视频] [漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查
+- [fix-14.html](https://aiassist.bot.cd/fixes/fix-14.html): [配音 & 角色一致] [角色一致] 跑 Flux / PuLID / IP-Adapter 装 InsightFace 报错 Microsoft Visual C++ 14.0 is required 或 ONNX 退回 CPU
+- [fix-15.html](https://aiassist.bot.cd/fixes/fix-15.html): [配音 & 角色一致] [配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 启动报错缺 cudnn / cublas64_12.dll 或 pynini 编译失败
+- [fix-16.html](https://aiassist.bot.cd/fixes/fix-16.html): [Python & Git] [模型下载/环境] HuggingFace 下载权重超时 MaxRetryError 与 NumPy 2.x 依赖冲突一键修复
+- [fix-17.html](https://aiassist.bot.cd/fixes/fix-17.html): [数字人口播] [数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib / mediapipe 或对口型卡顿不同步
+- [fix-18.html](https://aiassist.bot.cd/fixes/fix-18.html): [数字人口播] [数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满
+- [fix-19.html](https://aiassist.bot.cd/fixes/fix-19.html): [AI编程 & MCP] [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时
+- [fix-20.html](https://aiassist.bot.cd/fixes/fix-20.html): [AI编程 & MCP] [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码
+- [fix-21.html](https://aiassist.bot.cd/fixes/fix-21.html): [Ollama] [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查
+- [fix-22.html](https://aiassist.bot.cd/fixes/fix-22.html): [Ollama] [WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama
+- [fix-23.html](https://aiassist.bot.cd/fixes/fix-23.html): [ComfyUI] [ComfyUI/报错500] 显存够却提示 Reconnecting / Error 500 或算到一半进程崩溃消失排查
+- [fix-24.html](https://aiassist.bot.cd/fixes/fix-24.html): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
+- [fix-25.html](https://aiassist.bot.cd/fixes/fix-25.html): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
+- [fix-26.html](https://aiassist.bot.cd/fixes/fix-26.html): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
 
 ## Service Scope & Refund Guarantee
 

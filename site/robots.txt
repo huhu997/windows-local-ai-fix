@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://windows-local-ai-fix.pages.dev/sitemap.xml
+Sitemap: https://aiassist.bot.cd/sitemap.xml

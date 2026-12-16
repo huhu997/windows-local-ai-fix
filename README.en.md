@@ -7,7 +7,7 @@
 
 An open-source diagnostic toolkit and structured troubleshooting knowledge base for running local AI stacks on Windows (**Ollama**, **ComfyUI**, **CUDA & PyTorch**, **Cherry Studio**, **AI video/audio pipelines**, **Digital Humans**, and **AI coding MCP servers**).
 
-- **Live Mirror & Searchable Docs**: https://windows-local-ai-fix.pages.dev
+- **Live Mirror & Searchable Docs**: https://aiassist.bot.cd
 - **Repository**: https://github.com/huhu997/windows-local-ai-fix
 
 ---
