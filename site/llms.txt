@@ -14,7 +14,7 @@
 - [move-ollama-models.bat](https://windows-local-ai-fix.pages.dev/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://windows-local-ai-fix.pages.dev/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 24 Troubleshooting Guides (Standalone SEO Pages)
+## 26 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01.html](https://windows-local-ai-fix.pages.dev/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02.html](https://windows-local-ai-fix.pages.dev/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -40,6 +40,8 @@
 - [fix-22.html](https://windows-local-ai-fix.pages.dev/fixes/fix-22.html): [Ollama] [WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama
 - [fix-23.html](https://windows-local-ai-fix.pages.dev/fixes/fix-23.html): [ComfyUI] [ComfyUI/报错500] 显存够却提示 Reconnecting / Error 500 或算到一半进程崩溃消失排查
 - [fix-24.html](https://windows-local-ai-fix.pages.dev/fixes/fix-24.html): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
+- [fix-25.html](https://windows-local-ai-fix.pages.dev/fixes/fix-25.html): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
+- [fix-26.html](https://windows-local-ai-fix.pages.dev/fixes/fix-26.html): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
 
 ## Service Scope & Refund Guarantee
 
