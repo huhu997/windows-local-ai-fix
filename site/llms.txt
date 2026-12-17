@@ -14,7 +14,7 @@
 - [move-ollama-models.bat](https://aiassist.bot.cd/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aiassist.bot.cd/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 26 Troubleshooting Guides (Standalone SEO Pages)
+## 28 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01.html](https://aiassist.bot.cd/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02.html](https://aiassist.bot.cd/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -42,6 +42,8 @@
 - [fix-24.html](https://aiassist.bot.cd/fixes/fix-24.html): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
 - [fix-25.html](https://aiassist.bot.cd/fixes/fix-25.html): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
 - [fix-26.html](https://aiassist.bot.cd/fixes/fix-26.html): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
+- [fix-27.html](https://aiassist.bot.cd/fixes/fix-27.html): [ComfyUI] [ComfyUI/红框报错] 导入工作流提示 node types were not found / 节点变红或 IMPORT FAILED 排查修复
+- [fix-28.html](https://aiassist.bot.cd/fixes/fix-28.html): [AI编程 & MCP] [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查
 
 ## Service Scope & Refund Guarantee
 
