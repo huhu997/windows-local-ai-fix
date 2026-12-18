@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="ComfyUI 报错 VAE 无效与通道不匹配（4 vs 16）排查修复图">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0369a1">#fix-29</text>
+  <text x="120" y="37" class="sans" font-size="16.5" font-weight="700" fill="#0f172a">ComfyUI 报错 VAE 无效 / 通道数不匹配（4 vs 16）与出图全黑花屏排查</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">常见原因：混用 SDXL(4通道) 与 Flux/Wan(16通道) VAE、权重放错文件夹、下载损坏或半精度 NaN 溢出。</text>
+
+  <rect x="24" y="82" width="260" height="232" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="154" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b91c1c">1. 常见 VAE 报错与症状</text>
+  <rect x="38" y="122" width="232" height="58" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="142" class="mono" font-size="10.2" font-weight="700" fill="#991b1b">expected 4 channels, got 16</text>
+  <text x="48" y="160" class="sans" font-size="11.5" fill="#475569">SD1.5/SDXL 与 Flux/Wan VAE 混插</text>
+  <text x="48" y="174" class="sans" font-size="11" fill="#64748b">Latent 解码瞬间直接红框报错</text>
+  <rect x="38" y="190" width="232" height="56" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="210" class="mono" font-size="10.5" font-weight="700" fill="#991b1b">Invalid VAE / 出图纯黑噪点</text>
+  <text x="48" y="229" class="sans" font-size="11.5" fill="#475569">文件未放进 models\vae 或 FP16 溢出</text>
+  <rect x="38" y="256" width="232" height="42" rx="7" fill="#fee2e2"/>
+  <text x="154" y="281" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#991b1b">切忌把几百KB残缺文件当模型用</text>
+
+  <rect x="310" y="82" width="260" height="232" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="440" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b45309">2. 核对目录、大小与通道匹配</text>
+  <rect x="324" y="122" width="232" height="62" rx="7" fill="#0f172a"/>
+  <text x="334" y="142" class="mono" font-size="10.2" fill="#38bdf8"># 检查 models\vae 文件大小(MB)</text>
+  <text x="334" y="159" class="mono" font-size="10" fill="#e2e8f0">Get-ChildItem .\ComfyUI\models\vae</text>
+  <text x="334" y="174" class="mono" font-size="10" fill="#e2e8f0"> | Select-Object Name,Length</text>
+  <rect x="324" y="194" width="232" height="56" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="334" y="214" class="sans" font-size="12" font-weight="700" fill="#92400e">按模型架构严格配对 VAE</text>
+  <text x="334" y="233" class="sans" font-size="11.5" fill="#475569">Flux 用 ae.safetensors / Wan 用专属VAE</text>
+  <rect x="324" y="260" width="232" height="40" rx="7" fill="#fef3c7"/>
+  <text x="440" y="284" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#92400e">整合包自带 VAE 可不外接 Load VAE</text>
+
+  <rect x="596" y="82" width="260" height="232" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="726" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">3. 开启 FP32-VAE 与绿灯验收</text>
+  <rect x="610" y="122" width="232" height="62" rx="7" fill="#0f172a"/>
+  <text x="620" y="142" class="mono" font-size="10" fill="#38bdf8"># 老显卡防纯黑图 / NaN 溢出</text>
+  <text x="620" y="159" class="mono" font-size="10" fill="#e2e8f0">.\python_embeded\python.exe -s</text>
+  <text x="620" y="174" class="mono" font-size="10" fill="#e2e8f0"> ComfyUI\main.py --fp32-vae</text>
+  <rect x="610" y="194" width="232" height="52" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="620" y="214" class="sans" font-size="12" font-weight="700" fill="#065f46">检查日志确认无 HeaderTooSmall</text>
+  <text x="620" y="233" class="sans" font-size="11.5" fill="#475569">若文件不足几十 MB 需重新完整拉取</text>
+  <rect x="610" y="256" width="232" height="42" rx="7" fill="#d1fae5"/>
+  <text x="726" y="281" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#065f46">✓ VAE Decode 色彩正常无报错</text>
+</svg>
