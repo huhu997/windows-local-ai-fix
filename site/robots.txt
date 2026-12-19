@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aiassist.bot.cd/sitemap.xml
+Sitemap: https://aifix.us.ci/sitemap.xml

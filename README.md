@@ -7,7 +7,7 @@
 
 面向 Windows 用户的本地 AI（Ollama / ComfyUI / 漫剧视频 / 配音克隆 / 数字人口播 / AI 编程 MCP / CUDA & PyTorch / Cherry Studio）开源排错工具箱与图文报错知识库。
 
-- **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://aiassist.bot.cd`
+- **国内免代理极速镜像站（可直接检索报错 & 一键下载脚本）**：`https://aifix.us.ci`
 - **GitHub 开源仓库**：`https://github.com/huhu997/windows-local-ai-fix`
 
 ---
@@ -24,7 +24,7 @@
 
 ## 免费排错脚本速查表（`scripts/`）
 
-> 国内访问 GitHub 下载慢？请直接前往镜像站 `https://aiassist.bot.cd` 免代理秒下（与本仓 `scripts/` 内容完全一致）。
+> 国内访问 GitHub 下载慢？请直接前往镜像站 `https://aifix.us.ci` 免代理秒下（与本仓 `scripts/` 内容完全一致）。
 
 | 脚本文件 | 核心功能 | 安全机制 |
 | :--- | :--- | :--- |
@@ -88,6 +88,6 @@ windows-local-ai-fix/
 如果不想自己逐条排查，或环境冲突较复杂希望直接一次跑通：
 
 - **省事资料包 / 离线排错工具集（夸克网盘）**：https://pan.quark.cn/s/e7aa2368122e
-- **1v1 远程环境排错（透明价目与自助预约单）**：https://aiassist.bot.cd/remote.html
+- **1v1 远程环境排错（透明价目与自助预约单）**：https://aifix.us.ci/remote.html
 
 > **明确服务边界**：1v1 远程排错**仅限本地 AI 环境安装、报错修复与跑通首条对话 / 首张出图，不接定制开发与模型训练**。建议联系前先运行 `check-ai-env.bat` 截图留存，大幅缩短定位时间。
