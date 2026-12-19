@@ -14,7 +14,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 30 Troubleshooting Guides (Standalone SEO Pages)
+## 32 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01.html](https://aifix.us.ci/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02.html](https://aifix.us.ci/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -46,6 +46,8 @@
 - [fix-28.html](https://aifix.us.ci/fixes/fix-28.html): [AI编程 & MCP] [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查
 - [fix-29.html](https://aifix.us.ci/fixes/fix-29.html): [ComfyUI] [ComfyUI/VAE报错] 提示 VAE 无效 / 通道数不匹配 (4 vs 16) 或出图全黑花屏排查修复
 - [fix-30.html](https://aifix.us.ci/fixes/fix-30.html): [配音 & 角色一致] [GPT-SoVITS/WebUI] 启动后网页打不开 / 报 localhost is not accessible 或 0.0.0.0:9874 拒连解决
+- [fix-31.html](https://aifix.us.ci/fixes/fix-31.html): [ComfyUI] [ComfyUI/姿态预处理] DW 姿态预处理器（DWPose）报错下载超时、INVALID_PROTOBUF 或卡死不检测排查
+- [fix-32.html](https://aifix.us.ci/fixes/fix-32.html): [AI编程 & MCP] [AI编程/WSL2] Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置
 
 ## Service Scope & Refund Guarantee
 
