@@ -18,7 +18,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **24 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **34 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 24 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 34 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -62,6 +62,16 @@
 | 22 | `Ollama` | Open WebUI / LM Studio / Dify 本地部署报错端口占用 `10048` 或 Docker 连不上本机 Ollama | [ollama-fixes.md](./docs/ollama-fixes.md#webui-port-docker-ollama) |
 | 23 | `ComfyUI` | 显存够却提示 `Reconnecting` / `Error 500` 或算到一半进程崩溃消失（虚拟内存 + 显存锁死排查） | [fix-23.html](./site/fixes/fix-23.html) |
 | 24 | `CherryStudio` | Windows 配置内置 MCP 工具报 `Failed to install uv / bun` 或启动超时解决 | [fix-24.html](./site/fixes/fix-24.html) |
+| 25 | `ComfyUI` | 启动或导入 PyTorch 报错 `OSError: [WinError 1455]` 页面文件太小，无法完成操作排查 | [fix-25.html](./site/fixes/fix-25.html) |
+| 26 | `配音/角色` | GPT-SoVITS 报错 `RuntimeError: Failed to initialize Mecab` 或缺失 NLTK 词典解决 | [fix-26.html](./site/fixes/fix-26.html) |
+| 27 | `ComfyUI` | 导入工作流提示 `node types were not found` / 节点变红或 `IMPORT FAILED` 排查修复 | [fix-27.html](./site/fixes/fix-27.html) |
+| 28 | `AI编程/MCP` | Windows 下 Cursor / Claude Code 配好 MCP 却报 `fetch failed` / 没网络 / 证书校验失败排查 | [fix-28.html](./site/fixes/fix-28.html) |
+| 29 | `ComfyUI` | 提示 `VAE 无效` / 通道数不匹配（4 vs 16）或出图全黑花屏排查修复 | [fix-29.html](./site/fixes/fix-29.html) |
+| 30 | `配音/角色` | GPT-SoVITS 启动后 WebUI 网页打不开 / 报 `localhost is not accessible` 或 `0.0.0.0:9874` 拒连解决 | [fix-30.html](./site/fixes/fix-30.html) |
+| 31 | `ComfyUI` | DW 姿态预处理器（DWPose）报错下载超时、`INVALID_PROTOBUF` 或卡死不检测排查 | [fix-31.html](./site/fixes/fix-31.html) |
+| 32 | `AI编程/MCP` | Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置 | [fix-32.html](./site/fixes/fix-32.html) |
+| 33 | `ComfyUI` | KSampler（K采样器）报错 `mat1 and mat2 shapes cannot be multiplied` / 精度不匹配排查修复 | [fix-33.html](./site/fixes/fix-33.html) |
+| 34 | `Ollama` | 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复 | [fix-34.html](./site/fixes/fix-34.html) |
 
 ---
 
@@ -78,7 +88,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 24 张高清 SVG 图解与 24 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 34 张高清 SVG 图解与 34 个独立详情页）
 ```
 
 ---

@@ -20,7 +20,7 @@ This project enforces three strict engineering principles:
 
 1. **Official & Transparent Solutions**: All fixes rely on official NVIDIA, PyTorch, Ollama, Git, and Python/PyPI workflows.
 2. **Auditable, Non-Destructive Scripts**: Every `.bat` utility is plain UTF-8 text (`chcp 65001`, CRLF via `.gitattributes`), never deletes user files automatically, never writes destructive registry keys, and avoids the deprecated Windows 11 `wmic` utility.
-3. **Structured Real-World Coverage**: Covers **22 high-frequency Windows local AI failures** with exact error strings, root causes, copy-paste commands, verification criteria, and SVG diagnostic flowcharts.
+3. **Structured Real-World Coverage**: Covers **34 high-frequency Windows local AI failures** with exact error strings, root causes, copy-paste commands, verification criteria, and SVG diagnostic flowcharts.
 
 ---
 
@@ -60,7 +60,7 @@ windows-local-ai-fix/
 ├── README.md                 # Chinese documentation index
 ├── README.en.md              # English documentation index
 ├── scripts/                  # Auditable Windows diagnostic & utility scripts
-├── docs/                     # 8 deep-dive troubleshooting guides (22 scenarios)
+├── docs/                     # 8 deep-dive troubleshooting guides + 34 standalone fix pages in site/fixes/
 ├── issues/                   # Structured issue templates & diagnostic metadata
 └── site/                     # Zero-dependency static site (Cloudflare Pages)
 ```
