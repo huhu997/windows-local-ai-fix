@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Ollama 本地大模型输出死循环与复读刷屏 Modelfile 修复图">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="66" y="36" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0369a1">#fix-34</text>
+  <text x="120" y="37" class="sans" font-size="16.5" font-weight="700" fill="#0f172a">Ollama 本地大模型（DeepSeek / Qwen）输出死循环复读排查修复</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">根因是默认 num_ctx 过短挤出系统提示、重复惩罚缺失或 temperature=0 引发复读死锁。</text>
+
+  <rect x="24" y="82" width="260" height="232" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="154" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b91c1c">1. 常见死循环症状</text>
+  <rect x="38" y="122" width="232" height="58" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="142" class="sans" font-size="12" font-weight="700" fill="#991b1b">同一句话无限复读刷屏</text>
+  <text x="48" y="160" class="sans" font-size="11.5" fill="#475569">不停止输出直到占满 token 上限</text>
+  <text x="48" y="174" class="sans" font-size="11" fill="#64748b">或 &lt;think&gt; 思考过程永远绕圈</text>
+  <rect x="38" y="190" width="232" height="56" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="210" class="sans" font-size="12" font-weight="700" fill="#991b1b">喂入长文档后胡言乱语</text>
+  <text x="48" y="229" class="sans" font-size="11.5" fill="#475569">默认 num_ctx=2048 挤出前文指令</text>
+  <rect x="38" y="256" width="232" height="42" rx="7" fill="#fee2e2"/>
+  <text x="154" y="281" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#991b1b">非模型下坏，90% 是采样参数问题</text>
+
+  <rect x="310" y="82" width="260" height="232" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="440" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b45309">2. 核查原模型参数与模板</text>
+  <rect x="324" y="122" width="232" height="58" rx="7" fill="#0f172a"/>
+  <text x="334" y="142" class="mono" font-size="10.2" fill="#38bdf8"># 查看现有 Modelfile 配置</text>
+  <text x="334" y="160" class="mono" font-size="10.2" fill="#e2e8f0">ollama show qwen2.5:7b --modelfile</text>
+  <text x="334" y="175" class="mono" font-size="10.2" fill="#e2e8f0">ollama ps</text>
+  <rect x="324" y="190" width="232" height="58" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="334" y="210" class="sans" font-size="12" font-weight="700" fill="#92400e">锁死 3 个核心防复读参数</text>
+  <text x="334" y="229" class="mono" font-size="10.2" fill="#334155">num_ctx 8192 / repeat_penalty 1.15</text>
+  <rect x="324" y="258" width="232" height="42" rx="7" fill="#fef3c7"/>
+  <text x="440" y="283" text-anchor="middle" class="mono" font-size="10.8" font-weight="700" fill="#92400e">temperature 0.6（勿设为 0.0）</text>
+
+  <rect x="596" y="82" width="260" height="232" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="726" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">3. 派生稳态模型并验显存</text>
+  <rect x="610" y="122" width="232" height="62" rx="7" fill="#0f172a"/>
+  <text x="620" y="140" class="mono" font-size="10" fill="#38bdf8"># 不破坏原权重，派生稳态配置</text>
+  <text x="620" y="156" class="mono" font-size="10" fill="#e2e8f0">ollama create qwen-stable</text>
+  <text x="620" y="172" class="mono" font-size="10" fill="#e2e8f0"> -f .\Modelfile.stable</text>
+  <rect x="610" y="194" width="232" height="52" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="620" y="214" class="sans" font-size="12" font-weight="700" fill="#065f46">用 ollama ps 确认仍 100% GPU</text>
+  <text x="620" y="233" class="sans" font-size="11.5" fill="#475569">8G 显存勿盲目开 32K 上下文</text>
+  <rect x="610" y="256" width="232" height="42" rx="7" fill="#d1fae5"/>
+  <text x="726" y="281" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#065f46">✓ 多轮长文回答收尾干脆无复读</text>
+</svg>

@@ -14,7 +14,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 32 Troubleshooting Guides (Standalone SEO Pages)
+## 34 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01.html](https://aifix.us.ci/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02.html](https://aifix.us.ci/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -48,6 +48,8 @@
 - [fix-30.html](https://aifix.us.ci/fixes/fix-30.html): [配音 & 角色一致] [GPT-SoVITS/WebUI] 启动后网页打不开 / 报 localhost is not accessible 或 0.0.0.0:9874 拒连解决
 - [fix-31.html](https://aifix.us.ci/fixes/fix-31.html): [ComfyUI] [ComfyUI/姿态预处理] DW 姿态预处理器（DWPose）报错下载超时、INVALID_PROTOBUF 或卡死不检测排查
 - [fix-32.html](https://aifix.us.ci/fixes/fix-32.html): [AI编程 & MCP] [AI编程/WSL2] Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置
+- [fix-33.html](https://aifix.us.ci/fixes/fix-33.html): [ComfyUI] [ComfyUI/K采样器] KSampler 报错 mat1 and mat2 shapes cannot be multiplied / 精度不匹配排查修复
+- [fix-34.html](https://aifix.us.ci/fixes/fix-34.html): [Ollama] [Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复
 
 ## Service Scope & Refund Guarantee
 
