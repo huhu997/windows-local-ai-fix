@@ -18,7 +18,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **34 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **36 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 34 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 36 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -72,6 +72,8 @@
 | 32 | `AI编程/MCP` | Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置 | [fix-32.html](./site/fixes/fix-32.html) |
 | 33 | `ComfyUI` | KSampler（K采样器）报错 `mat1 and mat2 shapes cannot be multiplied` / 精度不匹配排查修复 | [fix-33.html](./site/fixes/fix-33.html) |
 | 34 | `Ollama` | 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复 | [fix-34.html](./site/fixes/fix-34.html) |
+| 35 | `ComfyUI` | 装在 D 盘为何 C 盘还是爆红？迁移 `HF_HOME` / `TORCH_HOME` 缓存与共享模型路径配置 | [fix-35.html](./site/fixes/fix-35.html) |
+| 36 | `AI编程/MCP` | Cursor / Claude Code 配本地数据库 MCP 报错 `ECONNREFUSED ::1` / `SQLITE_CANTOPEN` 排查 | [fix-36.html](./site/fixes/fix-36.html) |
 
 ---
 
@@ -88,7 +90,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 34 张高清 SVG 图解与 34 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 36 张高清 SVG 图解与 36 个独立详情页）
 ```
 
 ---

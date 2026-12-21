@@ -448,14 +448,20 @@ ${FIXES_DATA.map((item) => `- [fix-${item.id}.html](${baseUrl}/fixes/fix-${item.
 `;
 fs.writeFileSync(path.join(siteDir, "llms.txt"), llmsTxt, "utf-8");
 
-// Ensure static pre-rendered cards in site/index.html also carry the standalone page link for no-JS crawlers
-const updatedIndex = indexHtml.replace(
-  /<div class="fix-body-actions"><button type="button" class="link-copy-btn" data-share-id="(\d{2})">复制本条直达链接 \(#fix-\1\)<\/button><\/div>/g,
-  '<div class="fix-body-actions"><a class="link-copy-btn" href="./fixes/fix-$1.html">打开独立详情页 &rarr;</a><button type="button" class="link-copy-btn" data-share-id="$1">复制本条直达链接 (#fix-$1)</button></div>'
-);
+// Ensure static pre-rendered cards in site/index.html carry standalone page links and up-to-date total counts
+const totalCount = FIXES_DATA.length;
+const updatedIndex = indexHtml
+  .replace(
+    /<div class="fix-body-actions"><button type="button" class="link-copy-btn" data-share-id="(\d{2})">复制本条直达链接 \(#fix-\1\)<\/button><\/div>/g,
+    '<div class="fix-body-actions"><a class="link-copy-btn" href="./fixes/fix-$1.html">打开独立详情页 &rarr;</a><button type="button" class="link-copy-btn" data-share-id="$1">复制本条直达链接 (#fix-$1)</button></div>'
+  )
+  .replace(/<a href="#fixes">\d+大报错<\/a>/g, `<a href="#fixes">${totalCount}大报错</a>`)
+  .replace(/\d+ 大高频疑难/g, `${totalCount} 大高频疑难`)
+  .replace(/<h2 class="section-title">\d+ 大高频报错实操排查库/g, `<h2 class="section-title">${totalCount} 大高频报错实操排查库`)
+  .replace(/<span id="resultCount">共 \d+ 条方案<\/span>/g, `<span id="resultCount">共 ${totalCount} 条方案</span>`);
 if (updatedIndex !== indexHtml) {
   fs.writeFileSync(indexPath, updatedIndex, "utf-8");
-  console.log("Updated static card links in site/index.html");
+  console.log("Updated static card links & total counts in site/index.html");
 }
 
 console.log(`Generated ${FIXES_DATA.length} standalone fix pages in site/fixes/, updated sitemap.xml and llms.txt.`);
