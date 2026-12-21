@@ -198,6 +198,12 @@ ${ldJson}
     .cta-box h2 { margin: 0 0 6px; font-size: 16.5px; }
     .cta-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); }
     .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tool-promo { background: linear-gradient(135deg, #fffbeb 0%, #ffffff 75%); border: 1px solid #fde68a; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .tool-promo-main { flex: 1 1 360px; }
+    .tool-promo-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .tool-promo h3 { margin: 0 0 4px; font-size: 15.8px; color: var(--text); }
+    .tool-promo p { margin: 0; font-size: 13.2px; color: var(--text-secondary); }
+    .tool-promo-act { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
     .btn:hover { text-decoration: none; }
     .btn-primary { background: var(--accent); color: #fff; }
@@ -232,6 +238,7 @@ ${ldJson}
       <nav class="nav-links" aria-label="导航">
         <a href="../index.html">← 全部 ${FIXES_DATA.length} 篇排错</a>
         <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
+        <a href="../tools.html?from=fix-${item.id}" style="color:#92400e;">自媒体工具箱</a>
         <a class="nav-cta" href="../remote.html?from=fix-${item.id}#booking">1v1 远程解决</a>
       </nav>
     </div>
@@ -295,6 +302,34 @@ ${ldJson}
       </div>
     </section>
 
+    ${(() => {
+      const isMediaTrack = ["漫剧 & 视频", "配音 & 角色一致", "数字人口播", "ComfyUI"].includes(item.category);
+      if (isMediaTrack) {
+        return `<section class="tool-promo">
+      <div class="tool-promo-main">
+        <span class="tool-promo-badge">🎬 环境跑通后提效 · 免年费本地买断</span>
+        <h3>做漫剧 / 口播 / 短视频？试试 Media Toolkit 自媒体轻量工具箱（¥29.9）</h3>
+        <p>内置 FFmpeg 双击即用：12 平台热点雷达 + 微软免费高清配音出 SRT + 口播自动去静音跳切 + 9:16 横转竖 + Whisper 离线提字幕 + AI 抠图，省下每年 ¥268+ 剪辑会员费。</p>
+      </div>
+      <div class="tool-promo-act">
+        <a class="btn btn-primary" href="../tools.html?from=fix-${item.id}#media-toolkit">查看工具箱详情 &rarr;</a>
+        <a class="btn btn-secondary" href="../tools.html?from=fix-${item.id}">全部小工具</a>
+      </div>
+    </section>`;
+      }
+      return `<section class="tool-promo">
+      <div class="tool-promo-main">
+        <span class="tool-promo-badge">🔥 创作者破冰神器 · 零年费断网可用</span>
+        <h3>顺手发公众号 / 小红书？双平台一键排版制卡器永久买断（¥9.9）</h3>
+        <p>单文件离线 HTML 浏览器双击即开：公众号富文本一键粘贴 + 小红书 1080×1440 3:4 超清无水印卡片导出，附赠 5 套去 AI 味拆卡指令库，告别 ¥199/年排版会员。</p>
+      </div>
+      <div class="tool-promo-act">
+        <a class="btn btn-primary" href="../tools.html?from=fix-${item.id}#layout-card">查看 ¥9.9 永久版 &rarr;</a>
+        <a class="btn btn-secondary" href="../tools.html?from=fix-${item.id}">全部小工具</a>
+      </div>
+    </section>`;
+    })()}
+
     ${relatedHtml}
 
     <nav class="pager" aria-label="上下篇导航">
@@ -316,6 +351,7 @@ ${ldJson}
   <footer class="footer">
     <div class="container">
       <a href="../index.html">返回首页（${FIXES_DATA.length} 篇排查库）</a> ·
+      <a href="../tools.html?from=fix-${item.id}">自媒体小工具商店</a> ·
       <a href="../remote.html?from=fix-${item.id}#booking">1v1 远程排错</a> ·
       <a href="${escHtml(SITE_CONFIG.githubRepo)}/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
       <a href="../llms.txt">llms.txt</a>
@@ -399,6 +435,12 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>${baseUrl}/tools.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${baseUrl}/remote.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -426,6 +468,7 @@ const llmsTxt = `# Windows Local AI Fix (Windows 本地 AI 环境排错与工具
 > Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
 
 - Site URL: ${baseUrl}/
+- Creator Local Tools Store (Zero-Subscription): ${baseUrl}/tools.html
 - VRAM Calculator & Auto-Diagnoser: ${baseUrl}/#smart-tools
 - Remote 1v1 Setup & Diagnostics: ${baseUrl}/remote.html
 - GitHub Repository: ${SITE_CONFIG.githubRepo}
@@ -445,6 +488,12 @@ ${FIXES_DATA.map((item) => `- [fix-${item.id}.html](${baseUrl}/fixes/fix-${item.
 
 - 1v1 safe visual remote troubleshooting via ToDesk / Sunlogin (A: ¥49, B: ¥88, C: ¥149; optional 30-day care +¥39, annual inspection ¥199/yr).
 - Pre-check screening before payment; 100% full refund if accepted hardware fails to complete the first test chat/image/video/MCP green status.
+
+## Zero-Subscription Creator Local Tools (${baseUrl}/tools.html)
+
+- Dual-Platform Layout & Card Generator (¥9.9 one-time / ¥39.9 Pro): Offline single-file HTML editor for WeChat Official Account rich text + Xiaohongshu 1080x1440 3:4 cards, with anti-AI-slop prompt templates.
+- Media Toolkit 8-in-1 Local Suite (¥29.9): Bundled FFmpeg Windows toolkit for 12-platform trend radar, free Edge-TTS voiceover + SRT, automatic silence cut, 9:16 blur reframe, local Faster-Whisper transcription, and Rembg background removal.
+- Solopreneur All-in-One Creator Bundle (¥99): Full tools buyout + agent skills + ongoing Quark Drive update folder + ¥20 remote-fix coupon.
 `;
 fs.writeFileSync(path.join(siteDir, "llms.txt"), llmsTxt, "utf-8");
 

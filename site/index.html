@@ -1384,8 +1384,65 @@
       color: var(--text-secondary);
     }
 
+    .nav-tools {
+      color: #92400e !important;
+      background: #fef3c7;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      border: 1px solid #fde68a;
+    }
+    .nav-tools:hover { background: #fde68a; text-decoration: none; }
+
+    .creator-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .creator-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .creator-card:hover { border-color: #93c5fd; box-shadow: var(--shadow-md); }
+    .creator-card.highlight {
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 36%);
+    }
+    .creator-badge {
+      display: inline-flex;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .creator-badge.blue { background: var(--accent-soft); color: var(--accent); }
+    .creator-badge.green { background: var(--success-soft); color: var(--success); }
+    .creator-card h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.38; color: var(--text); }
+    .creator-card p { margin: 0; font-size: 13.4px; color: var(--text-secondary); line-height: 1.6; }
+    .creator-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .creator-price { font-family: var(--font-mono); font-size: 19px; font-weight: 800; color: var(--text); }
+    .creator-price small { font-size: 11.5px; font-weight: 600; color: var(--success); margin-left: 4px; font-family: var(--font-sans); }
+
     @media (max-width: 920px) {
-      .hero-grid, .scripts-grid, .support-grid, .tools-grid { grid-template-columns: 1fr; }
+      .hero-grid, .scripts-grid, .support-grid, .tools-grid, .creator-grid { grid-template-columns: 1fr; }
       .hero-bento { margin-top: 4px; }
     }
     @media (max-width: 520px) {
@@ -1417,6 +1474,7 @@
         <a href="#scripts">脚本直下</a>
         <a href="#smart-tools">显存 &amp; 自诊</a>
         <a href="#fixes">36大报错</a>
+        <a class="nav-tools" href="./tools.html">自媒体工具箱</a>
         <a class="nav-cta" href="./remote.html">1v1 远程排错</a>
         <a class="nav-pill" data-config-link="githubRepo" href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
       </nav>
@@ -1815,6 +1873,56 @@ npx -y @modelcontextprotocol/server-sqlite --help</code></pre></div></div><div c
       </div>
     </section>
 
+    <section id="creator-tools" class="section" style="padding-top: 8px; padding-bottom: 18px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">跑通环境后直接提效：免年费自媒体本地小工具（薄肌小王自研）</h2>
+            <p class="section-sub">把本地 AI 真正变成生产力——零软件年费、本地断网可用无水印，省下每年 ¥500+ 的排版/配音/剪辑会员费。</p>
+          </div>
+          <a class="btn btn-secondary" href="./tools.html?from=home-strip" style="padding:8px 14px;font-size:13px;">进入全部工具商店 &rarr;</a>
+        </div>
+
+        <div class="creator-grid">
+          <article class="creator-card highlight">
+            <div>
+              <span class="creator-badge">🔥 破冰热卖 · 已上架淘宝</span>
+              <h3>双平台一键排版制卡器（永久买断版）</h3>
+              <p>单文件离线 HTML 双击即用：公众号高级富文本一键复制 + 小红书 1080×1440 3:4 超清无水印卡片导出，附 5 套去 AI 味拆卡指令库。</p>
+            </div>
+            <div class="creator-foot">
+              <span class="creator-price">¥9.9<small>永久买断</small></span>
+              <a class="btn btn-primary" href="./tools.html?from=home-card#layout-card" style="padding:7px 13px;font-size:12.8px;">查看详情 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div>
+              <span class="creator-badge blue">🎬 短视频 / 口播 / 漫剧神器</span>
+              <h3>Media Toolkit 自媒体轻量本地工具箱</h3>
+              <p>内置 FFmpeg 双击菜单开箱用：全网 12 平台热点雷达、微软免费配音出 SRT、口播去静音跳切、9:16 横转竖、Whisper 离线提字幕 &amp; AI 抠图。</p>
+            </div>
+            <div class="creator-foot">
+              <span class="creator-price">¥29.9<small>8 合 1 买断</small></span>
+              <a class="btn btn-secondary" href="./tools.html?from=home-card#media-toolkit" style="padding:7px 13px;font-size:12.8px;">查看详情 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="creator-card">
+            <div>
+              <span class="creator-badge green">👑 一人公司全栈买断</span>
+              <h3>全店自媒体工具 + 智能体 Skill 全家桶</h3>
+              <p>打包上述全部工具与公众号/小红书/电商去 AI 味 Skill 规范，享专属持续更新夸克目录，下单再赠 1v1 远程排错 ¥20 立减券。</p>
+            </div>
+            <div class="creator-foot">
+              <span class="creator-price">¥99<small>含持续更新</small></span>
+              <a class="btn btn-secondary" href="./tools.html?from=home-card#creator-bundle" style="padding:7px 13px;font-size:12.8px;">查看详情 &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="support" class="container">
       <div class="support-card">
         <div class="support-grid">
@@ -1852,6 +1960,7 @@ npx -y @modelcontextprotocol/server-sqlite --help</code></pre></div></div><div c
     <div class="container">
       <div>Windows Local AI Fix · 面向 Windows 用户的开源本地 AI 环境排错工具箱 · 零外部 CDN 跟踪脚本</div>
       <div style="margin-top:6px;">
+        <a href="./tools.html?from=footer">自媒体小工具商店</a> ·
         <a href="./remote.html?from=footer#booking">1v1 远程排错预约</a> ·
         <a data-config-link="netdiskUrl" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">夸克省事资料包</a> ·
         <a data-config-link="githubRepo" href="https://github.com/huhu997/windows-local-ai-fix" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a> ·

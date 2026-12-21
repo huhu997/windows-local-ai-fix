@@ -3,6 +3,7 @@
 > Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
 
 - Site URL: https://aifix.us.ci/
+- Creator Local Tools Store (Zero-Subscription): https://aifix.us.ci/tools.html
 - VRAM Calculator & Auto-Diagnoser: https://aifix.us.ci/#smart-tools
 - Remote 1v1 Setup & Diagnostics: https://aifix.us.ci/remote.html
 - GitHub Repository: https://github.com/huhu997/windows-local-ai-fix
@@ -57,3 +58,9 @@
 
 - 1v1 safe visual remote troubleshooting via ToDesk / Sunlogin (A: ¥49, B: ¥88, C: ¥149; optional 30-day care +¥39, annual inspection ¥199/yr).
 - Pre-check screening before payment; 100% full refund if accepted hardware fails to complete the first test chat/image/video/MCP green status.
+
+## Zero-Subscription Creator Local Tools (https://aifix.us.ci/tools.html)
+
+- Dual-Platform Layout & Card Generator (¥9.9 one-time / ¥39.9 Pro): Offline single-file HTML editor for WeChat Official Account rich text + Xiaohongshu 1080x1440 3:4 cards, with anti-AI-slop prompt templates.
+- Media Toolkit 8-in-1 Local Suite (¥29.9): Bundled FFmpeg Windows toolkit for 12-platform trend radar, free Edge-TTS voiceover + SRT, automatic silence cut, 9:16 blur reframe, local Faster-Whisper transcription, and Rembg background removal.
+- Solopreneur All-in-One Creator Bundle (¥99): Full tools buyout + agent skills + ongoing Quark Drive update folder + ¥20 remote-fix coupon.
