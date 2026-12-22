@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复 | Windows 本地 AI 排错 #34</title>
-  <meta name="description" content="并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / &lt;think&gt; never stops / default num_ctx=2048 t">
+  <meta name="description" content="并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / &lt;think&gt; never stops">
   <meta name="keywords" content="Ollama,Windows本地AI排错,Infinite repetition loop / &lt;think&gt; never stops / default num_ctx=2048 truncation">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0369a1">
-  <link rel="canonical" href="https://aifix.us.ci/fixes/fix-34.html">
+  <link rel="canonical" href="https://aifix.us.ci/fixes/fix-34">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="[Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复">
-  <meta property="og:description" content="并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / &lt;think&gt; never stops / default num_ctx=2048 t">
-  <meta property="og:url" content="https://aifix.us.ci/fixes/fix-34.html">
+  <meta property="og:description" content="并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / &lt;think&gt; never stops">
+  <meta property="og:url" content="https://aifix.us.ci/fixes/fix-34">
   <meta property="og:image" content="https://aifix.us.ci/images/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -37,17 +37,17 @@
           "@type": "ListItem",
           "position": 2,
           "name": "#34 Ollama",
-          "item": "https://aifix.us.ci/fixes/fix-34.html"
+          "item": "https://aifix.us.ci/fixes/fix-34"
         }
       ]
     },
     {
       "@type": "TechArticle",
       "headline": "[Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复",
-      "description": "并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / <think> never stops / default num_ctx=2048 t",
+      "description": "并非权重下坏：用 Modelfile 派生稳态配置，调大 num_ctx 至 8192 并写入 repeat_penalty 1.15 与 temperature 0.6，配合 ollama ps 控显存。 常见报错：Infinite repetition loop / <think> never stops",
       "inLanguage": "zh-CN",
-      "url": "https://aifix.us.ci/fixes/fix-34.html",
-      "dateModified": "2026-12-15",
+      "url": "https://aifix.us.ci/fixes/fix-34",
+      "dateModified": "2026-12-22",
       "author": {
         "@type": "Organization",
         "name": "Windows Local AI Fix"
@@ -177,22 +177,22 @@
   <div class="accent-strip" aria-hidden="true"></div>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="/">
         <span class="brand-badge">AI</span>
         <span>Windows Local AI Fix</span>
       </a>
       <nav class="nav-links" aria-label="导航">
-        <a href="../index.html">← 全部 38 篇排错</a>
-        <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
-        <a href="../tools.html?from=fix-34" style="color:#92400e;">自媒体工具箱</a>
-        <a class="nav-cta" href="../remote.html?from=fix-34#booking">1v1 远程解决</a>
+        <a href="/">← 全部 38 篇排错</a>
+        <a href="/#smart-tools">显存 &amp; 自诊</a>
+        <a href="/tools?from=fix-34" style="color:#92400e;">自媒体工具箱</a>
+        <a class="nav-cta" href="/remote?from=fix-34#booking">1v1 远程解决</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="../index.html">首页</a>
+      <a href="/">首页</a>
       <span>/</span>
       <span>Ollama</span>
       <span>/</span>
@@ -271,7 +271,7 @@ ollama ps</code></pre>
       <div class="cta-btns">
         <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
         <a class="btn btn-secondary" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
-        <a class="btn btn-primary" href="../remote.html?from=fix-34#booking">1v1 远程跑通（自动带入 #fix-34）</a>
+        <a class="btn btn-primary" href="/remote?from=fix-34#booking">1v1 远程跑通（自动带入 #fix-34）</a>
         
         <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
       </div>
@@ -284,8 +284,8 @@ ollama ps</code></pre>
         <p>单文件离线 HTML 浏览器双击即开：公众号富文本一键粘贴 + 小红书 1080×1440 3:4 超清无水印卡片导出，附赠 5 套去 AI 味拆卡指令库，告别 ¥199/年排版会员。</p>
       </div>
       <div class="tool-promo-act">
-        <a class="btn btn-primary" href="../tools.html?from=fix-34#layout-card">查看 ¥9.9 永久版 &rarr;</a>
-        <a class="btn btn-secondary" href="../tools.html?from=fix-34">全部小工具</a>
+        <a class="btn btn-primary" href="/tools?from=fix-34#layout-card">查看 ¥9.9 永久版 &rarr;</a>
+        <a class="btn btn-secondary" href="/tools?from=fix-34">全部小工具</a>
       </div>
     </section>
 
@@ -293,13 +293,13 @@ ollama ps</code></pre>
     <section class="card related-card">
       <h2 class="sec-h2">同分类相关排错（Ollama）</h2>
       <ul class="rel-list">
-        <li><a href="./fix-01.html">#01 [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）</a></li><li><a href="./fix-02.html">#02 [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法</a></li><li><a href="./fix-21.html">#21 [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查</a></li>
+        <li><a href="/fixes/fix-01">#01 [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）</a></li><li><a href="/fixes/fix-02">#02 [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法</a></li><li><a href="/fixes/fix-21">#21 [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查</a></li>
       </ul>
     </section>
 
     <nav class="pager" aria-label="上下篇导航">
-      <div><a href="./fix-33.html"><small>← 上一篇 (#33)</small>[ComfyUI/K采样器] KSampler 报错 mat1 and mat2 shapes cannot be multiplied / 精度不匹配排查修复</a></div>
-      <div><a href="./fix-35.html"><small>下一篇 (#35) →</small>[ComfyUI/C盘清理] 装在 D 盘为何 C 盘还是爆红？迁移 HF_HOME / TORCH_HOME 缓存与共享模型路径配置</a></div>
+      <div><a href="/fixes/fix-33"><small>← 上一篇 (#33)</small>[ComfyUI/K采样器] KSampler 报错 mat1 and mat2 shapes cannot be multiplied / 精度不匹配排查修复</a></div>
+      <div><a href="/fixes/fix-35"><small>下一篇 (#35) →</small>[ComfyUI/C盘清理] 装在 D 盘为何 C 盘还是爆红？迁移 HF_HOME / TORCH_HOME 缓存与共享模型路径配置</a></div>
     </nav>
   </main>
 
@@ -315,11 +315,11 @@ ollama ps</code></pre>
 
   <footer class="footer">
     <div class="container">
-      <a href="../index.html">返回首页（38 篇排查库）</a> ·
-      <a href="../tools.html?from=fix-34">自媒体小工具商店</a> ·
-      <a href="../remote.html?from=fix-34#booking">1v1 远程排错</a> ·
+      <a href="/">返回首页（38 篇排查库）</a> ·
+      <a href="/tools?from=fix-34">自媒体小工具商店</a> ·
+      <a href="/remote?from=fix-34#booking">1v1 远程排错</a> ·
       <a href="https://github.com/huhu997/windows-local-ai-fix/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
-      <a href="../llms.txt">llms.txt</a>
+      <a href="/llms.txt">llms.txt</a>
     </div>
   </footer>
 

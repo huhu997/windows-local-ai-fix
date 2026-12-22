@@ -3,9 +3,9 @@
 > Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
 
 - Site URL: https://aifix.us.ci/
-- Creator Local Tools Store (Zero-Subscription): https://aifix.us.ci/tools.html
+- Creator Local Tools Store (Zero-Subscription): https://aifix.us.ci/tools
 - VRAM Calculator & Auto-Diagnoser: https://aifix.us.ci/#smart-tools
-- Remote 1v1 Setup & Diagnostics: https://aifix.us.ci/remote.html
+- Remote 1v1 Setup & Diagnostics: https://aifix.us.ci/remote
 - GitHub Repository: https://github.com/huhu997/windows-local-ai-fix
 - GitHub Issues Archive: https://github.com/huhu997/windows-local-ai-fix/issues
 
@@ -17,51 +17,51 @@
 
 ## 38 Troubleshooting Guides (Standalone SEO Pages)
 
-- [fix-01.html](https://aifix.us.ci/fixes/fix-01.html): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
-- [fix-02.html](https://aifix.us.ci/fixes/fix-02.html): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
-- [fix-03.html](https://aifix.us.ci/fixes/fix-03.html): [CUDA & PyTorch] [PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device
-- [fix-04.html](https://aifix.us.ci/fixes/fix-04.html): [CUDA & PyTorch] [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单
-- [fix-05.html](https://aifix.us.ci/fixes/fix-05.html): [Python & Git] [Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复
-- [fix-06.html](https://aifix.us.ci/fixes/fix-06.html): [ComfyUI] [ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled
-- [fix-07.html](https://aifix.us.ci/fixes/fix-07.html): [ComfyUI] [ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）
-- [fix-08.html](https://aifix.us.ci/fixes/fix-08.html): [ComfyUI] [ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com
-- [fix-09.html](https://aifix.us.ci/fixes/fix-09.html): [Cherry Studio] [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）
-- [fix-10.html](https://aifix.us.ci/fixes/fix-10.html): [Cherry Studio] [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查
-- [fix-11.html](https://aifix.us.ci/fixes/fix-11.html): [漫剧 & 视频] [漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败
-- [fix-12.html](https://aifix.us.ci/fixes/fix-12.html): [漫剧 & 视频] [漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案
-- [fix-13.html](https://aifix.us.ci/fixes/fix-13.html): [漫剧 & 视频] [漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查
-- [fix-14.html](https://aifix.us.ci/fixes/fix-14.html): [配音 & 角色一致] [角色一致] 跑 Flux / PuLID / IP-Adapter 装 InsightFace 报错 Microsoft Visual C++ 14.0 is required 或 ONNX 退回 CPU
-- [fix-15.html](https://aifix.us.ci/fixes/fix-15.html): [配音 & 角色一致] [配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 启动报错缺 cudnn / cublas64_12.dll 或 pynini 编译失败
-- [fix-16.html](https://aifix.us.ci/fixes/fix-16.html): [Python & Git] [模型下载/环境] HuggingFace 下载权重超时 MaxRetryError 与 NumPy 2.x 依赖冲突一键修复
-- [fix-17.html](https://aifix.us.ci/fixes/fix-17.html): [数字人口播] [数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib / mediapipe 或对口型卡顿不同步
-- [fix-18.html](https://aifix.us.ci/fixes/fix-18.html): [数字人口播] [数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满
-- [fix-19.html](https://aifix.us.ci/fixes/fix-19.html): [AI编程 & MCP] [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时
-- [fix-20.html](https://aifix.us.ci/fixes/fix-20.html): [AI编程 & MCP] [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码
-- [fix-21.html](https://aifix.us.ci/fixes/fix-21.html): [Ollama] [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查
-- [fix-22.html](https://aifix.us.ci/fixes/fix-22.html): [Ollama] [WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama
-- [fix-23.html](https://aifix.us.ci/fixes/fix-23.html): [ComfyUI] [ComfyUI/报错500] 显存够却提示 Reconnecting / Error 500 或算到一半进程崩溃消失排查
-- [fix-24.html](https://aifix.us.ci/fixes/fix-24.html): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
-- [fix-25.html](https://aifix.us.ci/fixes/fix-25.html): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
-- [fix-26.html](https://aifix.us.ci/fixes/fix-26.html): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
-- [fix-27.html](https://aifix.us.ci/fixes/fix-27.html): [ComfyUI] [ComfyUI/红框报错] 导入工作流提示 node types were not found / 节点变红或 IMPORT FAILED 排查修复
-- [fix-28.html](https://aifix.us.ci/fixes/fix-28.html): [AI编程 & MCP] [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查
-- [fix-29.html](https://aifix.us.ci/fixes/fix-29.html): [ComfyUI] [ComfyUI/VAE报错] 提示 VAE 无效 / 通道数不匹配 (4 vs 16) 或出图全黑花屏排查修复
-- [fix-30.html](https://aifix.us.ci/fixes/fix-30.html): [配音 & 角色一致] [GPT-SoVITS/WebUI] 启动后网页打不开 / 报 localhost is not accessible 或 0.0.0.0:9874 拒连解决
-- [fix-31.html](https://aifix.us.ci/fixes/fix-31.html): [ComfyUI] [ComfyUI/姿态预处理] DW 姿态预处理器（DWPose）报错下载超时、INVALID_PROTOBUF 或卡死不检测排查
-- [fix-32.html](https://aifix.us.ci/fixes/fix-32.html): [AI编程 & MCP] [AI编程/WSL2] Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置
-- [fix-33.html](https://aifix.us.ci/fixes/fix-33.html): [ComfyUI] [ComfyUI/K采样器] KSampler 报错 mat1 and mat2 shapes cannot be multiplied / 精度不匹配排查修复
-- [fix-34.html](https://aifix.us.ci/fixes/fix-34.html): [Ollama] [Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复
-- [fix-35.html](https://aifix.us.ci/fixes/fix-35.html): [ComfyUI] [ComfyUI/C盘清理] 装在 D 盘为何 C 盘还是爆红？迁移 HF_HOME / TORCH_HOME 缓存与共享模型路径配置
-- [fix-36.html](https://aifix.us.ci/fixes/fix-36.html): [AI编程 & MCP] [AI编程/MCP数据库] Cursor / Claude Code 配本地数据库 MCP 报错 ECONNREFUSED ::1 / SQLITE_CANTOPEN 排查
-- [fix-37.html](https://aifix.us.ci/fixes/fix-37.html): [漫剧 & 视频] [漫剧/Wan2.2] ComfyUI 跑 Wan2.2 图生视频报错找不到 T5/ClipVision 或 8G~16G 显存卡死排查
-- [fix-38.html](https://aifix.us.ci/fixes/fix-38.html): [AI编程 & MCP] [AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查
+- [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
+- [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
+- [fix-03](https://aifix.us.ci/fixes/fix-03): [CUDA & PyTorch] [PyTorch/CUDA] RTX 50系显卡报错 no kernel image is available for execution on the device
+- [fix-04](https://aifix.us.ci/fixes/fix-04): [CUDA & PyTorch] [PyTorch] 明明装了独显，为什么 torch.cuda.is_available() 返回 False？排查清单
+- [fix-05](https://aifix.us.ci/fixes/fix-05): [Python & Git] [Python/Git] Windows 跑开源 AI 项目报错 pip 超时 / 找不到 git / 环境变量不生效一键修复
+- [fix-06](https://aifix.us.ci/fixes/fix-06): [ComfyUI] [ComfyUI] 启动闪退 / 终端一闪而过 / 报错 Torch not compiled with CUDA enabled
+- [fix-07](https://aifix.us.ci/fixes/fix-07): [ComfyUI] [ComfyUI] 8G/12G 显存生图报错 CUDA out of memory（--lowvram / --medvram 防崩溃启动参数）
+- [fix-08](https://aifix.us.ci/fixes/fix-08): [ComfyUI] [ComfyUI] Manager 插件装不上 / GitHub 连接超时 Failed to connect to github.com
+- [fix-09](https://aifix.us.ci/fixes/fix-09): [Cherry Studio] [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）
+- [fix-10](https://aifix.us.ci/fixes/fix-10): [Cherry Studio] [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查
+- [fix-11](https://aifix.us.ci/fixes/fix-11): [漫剧 & 视频] [漫剧/视频] ComfyUI 跑 Wan2.1/Wan2.2/HunyuanVideo 报错 No module named 'triton' 或 SageAttention 编译失败
+- [fix-12](https://aifix.us.ci/fixes/fix-12): [漫剧 & 视频] [漫剧/视频] 8G~16G 显存生成漫剧视频显存爆炸 / 生成黑屏花屏 / 速度极慢防崩方案
+- [fix-13](https://aifix.us.ci/fixes/fix-13): [漫剧 & 视频] [漫剧/合成] FFmpeg 找不到 / 导出漫剧视频没声音 / VideoHelperSuite (VHS) 报错排查
+- [fix-14](https://aifix.us.ci/fixes/fix-14): [配音 & 角色一致] [角色一致] 跑 Flux / PuLID / IP-Adapter 装 InsightFace 报错 Microsoft Visual C++ 14.0 is required 或 ONNX 退回 CPU
+- [fix-15](https://aifix.us.ci/fixes/fix-15): [配音 & 角色一致] [配音克隆] GPT-SoVITS / CosyVoice / IndexTTS 启动报错缺 cudnn / cublas64_12.dll 或 pynini 编译失败
+- [fix-16](https://aifix.us.ci/fixes/fix-16): [Python & Git] [模型下载/环境] HuggingFace 下载权重超时 MaxRetryError 与 NumPy 2.x 依赖冲突一键修复
+- [fix-17](https://aifix.us.ci/fixes/fix-17): [数字人口播] [数字人口播] MuseTalk / LivePortrait / LatentSync 唇形同步报错缺 dlib / mediapipe 或对口型卡顿不同步
+- [fix-18](https://aifix.us.ci/fixes/fix-18): [数字人口播] [数字人口播] 本地数字人 Docker（HeyGem / Duix / Dify）报错 WSL 2 需更新 / GPU 显卡直通失败与 C 盘爆满
+- [fix-19](https://aifix.us.ci/fixes/fix-19): [AI编程 & MCP] [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时
+- [fix-20](https://aifix.us.ci/fixes/fix-20): [AI编程 & MCP] [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码
+- [fix-21](https://aifix.us.ci/fixes/fix-21): [Ollama] [Ollama/显卡] 明明有独显却只吃 CPU 不吃 GPU / 显存卸载不全 / 输出龟速排查
+- [fix-22](https://aifix.us.ci/fixes/fix-22): [Ollama] [WebUI/本地部署] Open WebUI / LM Studio / Dify 本地部署报错端口占用 10048 或 Docker 连不上本机 Ollama
+- [fix-23](https://aifix.us.ci/fixes/fix-23): [ComfyUI] [ComfyUI/报错500] 显存够却提示 Reconnecting / Error 500 或算到一半进程崩溃消失排查
+- [fix-24](https://aifix.us.ci/fixes/fix-24): [Cherry Studio] [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决
+- [fix-25](https://aifix.us.ci/fixes/fix-25): [ComfyUI] [ComfyUI/虚拟内存] 启动或导入 PyTorch 报错 OSError: [WinError 1455] 页面文件太小，无法完成操作排查
+- [fix-26](https://aifix.us.ci/fixes/fix-26): [配音 & 角色一致] [GPT-SoVITS/文本前端] 报错 RuntimeError: Failed to initialize Mecab 或缺失 NLTK 词典导致训练/推理中断解决
+- [fix-27](https://aifix.us.ci/fixes/fix-27): [ComfyUI] [ComfyUI/红框报错] 导入工作流提示 node types were not found / 节点变红或 IMPORT FAILED 排查修复
+- [fix-28](https://aifix.us.ci/fixes/fix-28): [AI编程 & MCP] [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查
+- [fix-29](https://aifix.us.ci/fixes/fix-29): [ComfyUI] [ComfyUI/VAE报错] 提示 VAE 无效 / 通道数不匹配 (4 vs 16) 或出图全黑花屏排查修复
+- [fix-30](https://aifix.us.ci/fixes/fix-30): [配音 & 角色一致] [GPT-SoVITS/WebUI] 启动后网页打不开 / 报 localhost is not accessible 或 0.0.0.0:9874 拒连解决
+- [fix-31](https://aifix.us.ci/fixes/fix-31): [ComfyUI] [ComfyUI/姿态预处理] DW 姿态预处理器（DWPose）报错下载超时、INVALID_PROTOBUF 或卡死不检测排查
+- [fix-32](https://aifix.us.ci/fixes/fix-32): [AI编程 & MCP] [AI编程/WSL2] Windows 装 Claude Code 报 WSL 启用失败 / Ubuntu 塞爆 C 盘迁移 D 盘与 Node 环境配置
+- [fix-33](https://aifix.us.ci/fixes/fix-33): [ComfyUI] [ComfyUI/K采样器] KSampler 报错 mat1 and mat2 shapes cannot be multiplied / 精度不匹配排查修复
+- [fix-34](https://aifix.us.ci/fixes/fix-34): [Ollama] [Ollama/防死循环] 本地大模型 DeepSeek / Qwen 输出无限复读、思考停不下来或长文胡言乱语修复
+- [fix-35](https://aifix.us.ci/fixes/fix-35): [ComfyUI] [ComfyUI/C盘清理] 装在 D 盘为何 C 盘还是爆红？迁移 HF_HOME / TORCH_HOME 缓存与共享模型路径配置
+- [fix-36](https://aifix.us.ci/fixes/fix-36): [AI编程 & MCP] [AI编程/MCP数据库] Cursor / Claude Code 配本地数据库 MCP 报错 ECONNREFUSED ::1 / SQLITE_CANTOPEN 排查
+- [fix-37](https://aifix.us.ci/fixes/fix-37): [漫剧 & 视频] [漫剧/Wan2.2] ComfyUI 跑 Wan2.2 图生视频报错找不到 T5/ClipVision 或 8G~16G 显存卡死排查
+- [fix-38](https://aifix.us.ci/fixes/fix-38): [AI编程 & MCP] [AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查
 
 ## Service Scope & Refund Guarantee
 
 - 1v1 safe visual remote troubleshooting via ToDesk / Sunlogin (A: ¥49, B: ¥88, C: ¥149; optional 30-day care +¥39, annual inspection ¥199/yr).
 - Pre-check screening before payment; 100% full refund if accepted hardware fails to complete the first test chat/image/video/MCP green status.
 
-## Zero-Subscription Creator Local Tools (https://aifix.us.ci/tools.html)
+## Zero-Subscription Creator Local Tools (https://aifix.us.ci/tools)
 
 - Dual-Platform Layout & Card Generator (¥9.9 one-time / ¥39.9 Pro): Offline single-file HTML editor for WeChat Official Account rich text + Xiaohongshu 1080x1440 3:4 cards, with anti-AI-slop prompt templates.
 - Media Toolkit 8-in-1 Local Suite (¥29.9): Bundled FFmpeg Windows toolkit for 12-platform trend radar, free Edge-TTS voiceover + SRT, automatic silence cut, 9:16 blur reframe, local Faster-Whisper transcription, and Rembg background removal.

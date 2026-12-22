@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查 | Windows 本地 AI 排错 #38</title>
-  <meta name="description" content="用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available / Unexpected token in JSON (EF BB B">
+  <meta name="description" content="用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available">
   <meta name="keywords" content="AI编程 &amp; MCP,Windows本地AI排错,Client closed / 0 tools available / Unexpected token in JSON (EF BB BF BOM)">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0369a1">
-  <link rel="canonical" href="https://aifix.us.ci/fixes/fix-38.html">
+  <link rel="canonical" href="https://aifix.us.ci/fixes/fix-38">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="[AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查">
-  <meta property="og:description" content="用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available / Unexpected token in JSON (EF BB B">
-  <meta property="og:url" content="https://aifix.us.ci/fixes/fix-38.html">
+  <meta property="og:description" content="用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available">
+  <meta property="og:url" content="https://aifix.us.ci/fixes/fix-38">
   <meta property="og:image" content="https://aifix.us.ci/images/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -37,17 +37,17 @@
           "@type": "ListItem",
           "position": 2,
           "name": "#38 AI编程 & MCP",
-          "item": "https://aifix.us.ci/fixes/fix-38.html"
+          "item": "https://aifix.us.ci/fixes/fix-38"
         }
       ]
     },
     {
       "@type": "TechArticle",
       "headline": "[AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查",
-      "description": "用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available / Unexpected token in JSON (EF BB B",
+      "description": "用无 BOM 的 UTF-8 重写 mcp.json、核对 VS Code (servers) 与 Cursor (mcpServers) 根节点差异，并用 initialize 握手帧排查 stdio 杂讯。 常见报错：Client closed / 0 tools available",
       "inLanguage": "zh-CN",
-      "url": "https://aifix.us.ci/fixes/fix-38.html",
-      "dateModified": "2026-12-15",
+      "url": "https://aifix.us.ci/fixes/fix-38",
+      "dateModified": "2026-12-22",
       "author": {
         "@type": "Organization",
         "name": "Windows Local AI Fix"
@@ -177,22 +177,22 @@
   <div class="accent-strip" aria-hidden="true"></div>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="/">
         <span class="brand-badge">AI</span>
         <span>Windows Local AI Fix</span>
       </a>
       <nav class="nav-links" aria-label="导航">
-        <a href="../index.html">← 全部 38 篇排错</a>
-        <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
-        <a href="../tools.html?from=fix-38" style="color:#92400e;">自媒体工具箱</a>
-        <a class="nav-cta" href="../remote.html?from=fix-38#booking">1v1 远程解决</a>
+        <a href="/">← 全部 38 篇排错</a>
+        <a href="/#smart-tools">显存 &amp; 自诊</a>
+        <a href="/tools?from=fix-38" style="color:#92400e;">自媒体工具箱</a>
+        <a class="nav-cta" href="/remote?from=fix-38#booking">1v1 远程解决</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="../index.html">首页</a>
+      <a href="/">首页</a>
       <span>/</span>
       <span>AI编程 &amp; MCP</span>
       <span>/</span>
@@ -266,7 +266,7 @@ Get-Content $p -Raw | ConvertFrom-Json | Out-Null; &quot;JSON OK&quot;</code></p
       <div class="cta-btns">
         <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
         <a class="btn btn-secondary" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
-        <a class="btn btn-primary" href="../remote.html?from=fix-38#booking">1v1 远程跑通（自动带入 #fix-38）</a>
+        <a class="btn btn-primary" href="/remote?from=fix-38#booking">1v1 远程跑通（自动带入 #fix-38）</a>
         
         <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
       </div>
@@ -279,8 +279,8 @@ Get-Content $p -Raw | ConvertFrom-Json | Out-Null; &quot;JSON OK&quot;</code></p
         <p>单文件离线 HTML 浏览器双击即开：公众号富文本一键粘贴 + 小红书 1080×1440 3:4 超清无水印卡片导出，附赠 5 套去 AI 味拆卡指令库，告别 ¥199/年排版会员。</p>
       </div>
       <div class="tool-promo-act">
-        <a class="btn btn-primary" href="../tools.html?from=fix-38#layout-card">查看 ¥9.9 永久版 &rarr;</a>
-        <a class="btn btn-secondary" href="../tools.html?from=fix-38">全部小工具</a>
+        <a class="btn btn-primary" href="/tools?from=fix-38#layout-card">查看 ¥9.9 永久版 &rarr;</a>
+        <a class="btn btn-secondary" href="/tools?from=fix-38">全部小工具</a>
       </div>
     </section>
 
@@ -288,13 +288,13 @@ Get-Content $p -Raw | ConvertFrom-Json | Out-Null; &quot;JSON OK&quot;</code></p
     <section class="card related-card">
       <h2 class="sec-h2">同分类相关排错（AI编程 &amp; MCP）</h2>
       <ul class="rel-list">
-        <li><a href="./fix-19.html">#19 [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时</a></li><li><a href="./fix-20.html">#20 [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码</a></li><li><a href="./fix-28.html">#28 [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查</a></li>
+        <li><a href="/fixes/fix-19">#19 [AI编程/MCP] Windows 配置 MCP Server（Cursor / Claude Code / Antigravity）报错 spawn npx ENOENT / 连接超时</a></li><li><a href="/fixes/fix-20">#20 [AI编程/Agent] Windows 跑 Claude Code / OpenClaw / 本地 Agent 报错 PowerShell 禁止运行脚本 / 缺 Git Bash / 中文乱码</a></li><li><a href="/fixes/fix-28">#28 [AI编程/MCP联网] Windows 下 Cursor / Claude Code 配好 MCP 却报 fetch failed / 没网络 / 证书校验失败排查</a></li>
       </ul>
     </section>
 
     <nav class="pager" aria-label="上下篇导航">
-      <div><a href="./fix-37.html"><small>← 上一篇 (#37)</small>[漫剧/Wan2.2] ComfyUI 跑 Wan2.2 图生视频报错找不到 T5/ClipVision 或 8G~16G 显存卡死排查</a></div>
-      <div><a href="../remote.html?from=fix-38#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a></div>
+      <div><a href="/fixes/fix-37"><small>← 上一篇 (#37)</small>[漫剧/Wan2.2] ComfyUI 跑 Wan2.2 图生视频报错找不到 T5/ClipVision 或 8G~16G 显存卡死排查</a></div>
+      <div><a href="/remote?from=fix-38#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a></div>
     </nav>
   </main>
 
@@ -310,11 +310,11 @@ Get-Content $p -Raw | ConvertFrom-Json | Out-Null; &quot;JSON OK&quot;</code></p
 
   <footer class="footer">
     <div class="container">
-      <a href="../index.html">返回首页（38 篇排查库）</a> ·
-      <a href="../tools.html?from=fix-38">自媒体小工具商店</a> ·
-      <a href="../remote.html?from=fix-38#booking">1v1 远程排错</a> ·
+      <a href="/">返回首页（38 篇排查库）</a> ·
+      <a href="/tools?from=fix-38">自媒体小工具商店</a> ·
+      <a href="/remote?from=fix-38#booking">1v1 远程排错</a> ·
       <a href="https://github.com/huhu997/windows-local-ai-fix/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
-      <a href="../llms.txt">llms.txt</a>
+      <a href="/llms.txt">llms.txt</a>
     </div>
   </footer>
 

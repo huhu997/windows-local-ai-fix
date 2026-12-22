@@ -37,14 +37,31 @@ function escHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+const todayIso = new Date().toISOString().slice(0, 10);
+
+function buildCleanDesc(brief, errSnippet) {
+  const base = String(brief || "").trim();
+  const errParts = String(errSnippet || "").split(/\s*\/\s*/).map((s) => s.trim()).filter(Boolean);
+  let out = base;
+  for (const part of errParts) {
+    const sep = out === base ? " 常见报错：" : " / ";
+    if ((out + sep + part).length <= 165) {
+      out += sep + part;
+    } else {
+      break;
+    }
+  }
+  return out;
+}
+
 function renderFixPage(item, idx, allItems) {
   const prev = idx > 0 ? allItems[idx - 1] : null;
   const next = idx < allItems.length - 1 ? allItems[idx + 1] : null;
   const related = allItems.filter((other) => other.category === item.category && other.id !== item.id).slice(0, 3);
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, "");
-  const pageUrl = `${baseUrl}/fixes/fix-${item.id}.html`;
+  const pageUrl = `${baseUrl}/fixes/fix-${item.id}`;
   const imgRel = item.image ? item.image.replace(/^\.\//, "../") : "";
-  const desc = `${item.brief} 常见报错：${item.errorSnippet}`.slice(0, 180);
+  const desc = buildCleanDesc(item.brief, item.errorSnippet);
 
   const ldJson = JSON.stringify({
     "@context": "https://schema.org",
@@ -62,7 +79,7 @@ function renderFixPage(item, idx, allItems) {
         description: desc,
         inLanguage: "zh-CN",
         url: pageUrl,
-        dateModified: "2026-12-15",
+        dateModified: todayIso,
         author: { "@type": "Organization", name: "Windows Local AI Fix" }
       },
       {
@@ -94,7 +111,7 @@ function renderFixPage(item, idx, allItems) {
     <section class="card related-card">
       <h2 class="sec-h2">同分类相关排错（${escHtml(item.category)}）</h2>
       <ul class="rel-list">
-        ${related.map((r) => `<li><a href="./fix-${r.id}.html">#${r.id} ${escHtml(r.title)}</a></li>`).join("")}
+        ${related.map((r) => `<li><a href="/fixes/fix-${r.id}">#${r.id} ${escHtml(r.title)}</a></li>`).join("")}
       </ul>
     </section>` : "";
 
@@ -231,22 +248,22 @@ ${ldJson}
   <div class="accent-strip" aria-hidden="true"></div>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="../index.html">
+      <a class="brand" href="/">
         <span class="brand-badge">AI</span>
         <span>Windows Local AI Fix</span>
       </a>
       <nav class="nav-links" aria-label="导航">
-        <a href="../index.html">← 全部 ${FIXES_DATA.length} 篇排错</a>
-        <a href="../index.html#smart-tools">显存 &amp; 自诊</a>
-        <a href="../tools.html?from=fix-${item.id}" style="color:#92400e;">自媒体工具箱</a>
-        <a class="nav-cta" href="../remote.html?from=fix-${item.id}#booking">1v1 远程解决</a>
+        <a href="/">← 全部 ${FIXES_DATA.length} 篇排错</a>
+        <a href="/#smart-tools">显存 &amp; 自诊</a>
+        <a href="/tools?from=fix-${item.id}" style="color:#92400e;">自媒体工具箱</a>
+        <a class="nav-cta" href="/remote?from=fix-${item.id}#booking">1v1 远程解决</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="../index.html">首页</a>
+      <a href="/">首页</a>
       <span>/</span>
       <span>${escHtml(item.category)}</span>
       <span>/</span>
@@ -296,7 +313,7 @@ ${ldJson}
       <div class="cta-btns">
         <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
         <a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.netdiskUrl)}" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
-        <a class="btn btn-primary" href="../remote.html?from=fix-${item.id}#booking">1v1 远程跑通（自动带入 #fix-${item.id}）</a>
+        <a class="btn btn-primary" href="/remote?from=fix-${item.id}#booking">1v1 远程跑通（自动带入 #fix-${item.id}）</a>
         ${SITE_CONFIG.cloudGpuUrl && ["04", "07", "11", "12", "17", "18", "21", "23"].includes(item.id) ? `<a class="btn btn-secondary" href="${escHtml(SITE_CONFIG.cloudGpuUrl)}" target="_blank" rel="noopener noreferrer">显存不够？租云端 4090 算力（优云智算）</a>` : ""}
         <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
       </div>
@@ -312,8 +329,8 @@ ${ldJson}
         <p>内置 FFmpeg 双击即用：12 平台热点雷达 + 微软免费高清配音出 SRT + 口播自动去静音跳切 + 9:16 横转竖 + Whisper 离线提字幕 + AI 抠图，省下每年 ¥268+ 剪辑会员费。</p>
       </div>
       <div class="tool-promo-act">
-        <a class="btn btn-primary" href="../tools.html?from=fix-${item.id}#media-toolkit">查看工具箱详情 &rarr;</a>
-        <a class="btn btn-secondary" href="../tools.html?from=fix-${item.id}">全部小工具</a>
+        <a class="btn btn-primary" href="/tools?from=fix-${item.id}#media-toolkit">查看工具箱详情 &rarr;</a>
+        <a class="btn btn-secondary" href="/tools?from=fix-${item.id}">全部小工具</a>
       </div>
     </section>`;
       }
@@ -324,8 +341,8 @@ ${ldJson}
         <p>单文件离线 HTML 浏览器双击即开：公众号富文本一键粘贴 + 小红书 1080×1440 3:4 超清无水印卡片导出，附赠 5 套去 AI 味拆卡指令库，告别 ¥199/年排版会员。</p>
       </div>
       <div class="tool-promo-act">
-        <a class="btn btn-primary" href="../tools.html?from=fix-${item.id}#layout-card">查看 ¥9.9 永久版 &rarr;</a>
-        <a class="btn btn-secondary" href="../tools.html?from=fix-${item.id}">全部小工具</a>
+        <a class="btn btn-primary" href="/tools?from=fix-${item.id}#layout-card">查看 ¥9.9 永久版 &rarr;</a>
+        <a class="btn btn-secondary" href="/tools?from=fix-${item.id}">全部小工具</a>
       </div>
     </section>`;
     })()}
@@ -333,8 +350,8 @@ ${ldJson}
     ${relatedHtml}
 
     <nav class="pager" aria-label="上下篇导航">
-      <div>${prev ? `<a href="./fix-${prev.id}.html"><small>← 上一篇 (#${prev.id})</small>${escHtml(prev.title)}</a>` : `<a href="../index.html"><small>← 返回目录</small>查看全部 ${FIXES_DATA.length} 篇报错排查库</a>`}</div>
-      <div>${next ? `<a href="./fix-${next.id}.html"><small>下一篇 (#${next.id}) →</small>${escHtml(next.title)}</a>` : `<a href="../remote.html?from=fix-${item.id}#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a>`}</div>
+      <div>${prev ? `<a href="/fixes/fix-${prev.id}"><small>← 上一篇 (#${prev.id})</small>${escHtml(prev.title)}</a>` : `<a href="/"><small>← 返回目录</small>查看全部 ${FIXES_DATA.length} 篇报错排查库</a>`}</div>
+      <div>${next ? `<a href="/fixes/fix-${next.id}"><small>下一篇 (#${next.id}) →</small>${escHtml(next.title)}</a>` : `<a href="/remote?from=fix-${item.id}#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a>`}</div>
     </nav>
   </main>
 
@@ -350,11 +367,11 @@ ${ldJson}
 
   <footer class="footer">
     <div class="container">
-      <a href="../index.html">返回首页（${FIXES_DATA.length} 篇排查库）</a> ·
-      <a href="../tools.html?from=fix-${item.id}">自媒体小工具商店</a> ·
-      <a href="../remote.html?from=fix-${item.id}#booking">1v1 远程排错</a> ·
+      <a href="/">返回首页（${FIXES_DATA.length} 篇排查库）</a> ·
+      <a href="/tools?from=fix-${item.id}">自媒体小工具商店</a> ·
+      <a href="/remote?from=fix-${item.id}#booking">1v1 远程排错</a> ·
       <a href="${escHtml(SITE_CONFIG.githubRepo)}/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
-      <a href="../llms.txt">llms.txt</a>
+      <a href="/llms.txt">llms.txt</a>
     </div>
   </footer>
 
@@ -424,37 +441,37 @@ for (let i = 0; i < FIXES_DATA.length; i++) {
   fs.writeFileSync(outPath, renderFixPage(item, i, FIXES_DATA), "utf-8");
 }
 
-// Update site/sitemap.xml
+// Update site/sitemap.xml (Cloudflare Pages clean URLs without .html to eliminate HTTP 308 redirects)
 const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, "");
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${baseUrl}/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>${baseUrl}/tools.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>${baseUrl}/tools</loc>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${baseUrl}/remote.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>${baseUrl}/remote</loc>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>${baseUrl}/llms.txt</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 ${FIXES_DATA.map((item) => `  <url>
-    <loc>${baseUrl}/fixes/fix-${item.id}.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>${baseUrl}/fixes/fix-${item.id}</loc>
+    <lastmod>${todayIso}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>`).join("\n")}
@@ -462,15 +479,15 @@ ${FIXES_DATA.map((item) => `  <url>
 `;
 fs.writeFileSync(path.join(siteDir, "sitemap.xml"), sitemapXml, "utf-8");
 
-// Update site/llms.txt with standalone URLs
+// Update site/llms.txt with clean standalone URLs
 const llmsTxt = `# Windows Local AI Fix (Windows 本地 AI 环境排错与工具箱)
 
 > Free, open-source troubleshooting hub & safe diagnostic scripts for Windows 10/11 users running local AI models, ComfyUI, Wan2.2 comic videos, voice cloning, digital humans, and AI coding MCP tools.
 
 - Site URL: ${baseUrl}/
-- Creator Local Tools Store (Zero-Subscription): ${baseUrl}/tools.html
+- Creator Local Tools Store (Zero-Subscription): ${baseUrl}/tools
 - VRAM Calculator & Auto-Diagnoser: ${baseUrl}/#smart-tools
-- Remote 1v1 Setup & Diagnostics: ${baseUrl}/remote.html
+- Remote 1v1 Setup & Diagnostics: ${baseUrl}/remote
 - GitHub Repository: ${SITE_CONFIG.githubRepo}
 - GitHub Issues Archive: ${SITE_CONFIG.githubRepo}/issues
 
@@ -482,14 +499,14 @@ const llmsTxt = `# Windows Local AI Fix (Windows 本地 AI 环境排错与工具
 
 ## ${FIXES_DATA.length} Troubleshooting Guides (Standalone SEO Pages)
 
-${FIXES_DATA.map((item) => `- [fix-${item.id}.html](${baseUrl}/fixes/fix-${item.id}.html): [${item.category}] ${item.title}`).join("\n")}
+${FIXES_DATA.map((item) => `- [fix-${item.id}](${baseUrl}/fixes/fix-${item.id}): [${item.category}] ${item.title}`).join("\n")}
 
 ## Service Scope & Refund Guarantee
 
 - 1v1 safe visual remote troubleshooting via ToDesk / Sunlogin (A: ¥49, B: ¥88, C: ¥149; optional 30-day care +¥39, annual inspection ¥199/yr).
 - Pre-check screening before payment; 100% full refund if accepted hardware fails to complete the first test chat/image/video/MCP green status.
 
-## Zero-Subscription Creator Local Tools (${baseUrl}/tools.html)
+## Zero-Subscription Creator Local Tools (${baseUrl}/tools)
 
 - Dual-Platform Layout & Card Generator (¥9.9 one-time / ¥39.9 Pro): Offline single-file HTML editor for WeChat Official Account rich text + Xiaohongshu 1080x1440 3:4 cards, with anti-AI-slop prompt templates.
 - Media Toolkit 8-in-1 Local Suite (¥29.9): Bundled FFmpeg Windows toolkit for 12-platform trend radar, free Edge-TTS voiceover + SRT, automatic silence cut, 9:16 blur reframe, local Faster-Whisper transcription, and Rembg background removal.
@@ -497,13 +514,18 @@ ${FIXES_DATA.map((item) => `- [fix-${item.id}.html](${baseUrl}/fixes/fix-${item.
 `;
 fs.writeFileSync(path.join(siteDir, "llms.txt"), llmsTxt, "utf-8");
 
-// Ensure static pre-rendered cards in site/index.html carry standalone page links and up-to-date total counts
+// Ensure static pre-rendered cards in site/index.html carry clean standalone page links (zero .html 308 redirects)
 const totalCount = FIXES_DATA.length;
 const updatedIndex = indexHtml
   .replace(
     /<div class="fix-body-actions"><button type="button" class="link-copy-btn" data-share-id="(\d{2})">复制本条直达链接 \(#fix-\1\)<\/button><\/div>/g,
-    '<div class="fix-body-actions"><a class="link-copy-btn" href="./fixes/fix-$1.html">打开独立详情页 &rarr;</a><button type="button" class="link-copy-btn" data-share-id="$1">复制本条直达链接 (#fix-$1)</button></div>'
+    '<div class="fix-body-actions"><a class="link-copy-btn" href="/fixes/fix-$1">打开独立详情页 &rarr;</a><button type="button" class="link-copy-btn" data-share-id="$1">复制本条直达链接 (#fix-$1)</button></div>'
   )
+  .replace(/href="\.\/fixes\/fix-(\d{2})\.html"/g, 'href="/fixes/fix-$1"')
+  .replace(/href="\.\/tools\.html([^"]*)"/g, 'href="/tools$1"')
+  .replace(/href="\.\/remote\.html([^"]*)"/g, 'href="/remote$1"')
+  .replace(/serviceUrl:\s*"\.\/remote\.html"/g, 'serviceUrl: "/remote"')
+  .replace(/href="\.\.?\/index\.html([^"]*)"/g, 'href="/$1"')
   .replace(/<a href="#fixes">\d+大报错<\/a>/g, `<a href="#fixes">${totalCount}大报错</a>`)
   .replace(/\d+ 大高频疑难/g, `${totalCount} 大高频疑难`)
   .replace(/<h2 class="section-title">\d+ 大高频报错实操排查库/g, `<h2 class="section-title">${totalCount} 大高频报错实操排查库`)
