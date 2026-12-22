@@ -507,7 +507,9 @@ const updatedIndex = indexHtml
   .replace(/<a href="#fixes">\d+大报错<\/a>/g, `<a href="#fixes">${totalCount}大报错</a>`)
   .replace(/\d+ 大高频疑难/g, `${totalCount} 大高频疑难`)
   .replace(/<h2 class="section-title">\d+ 大高频报错实操排查库/g, `<h2 class="section-title">${totalCount} 大高频报错实操排查库`)
-  .replace(/<span id="resultCount">共 \d+ 条方案<\/span>/g, `<span id="resultCount">共 ${totalCount} 条方案</span>`);
+  .replace(/<span id="resultCount">共 \d+ 条方案<\/span>/g, `<span id="resultCount">共 ${totalCount} 条方案</span>`)
+  .replace(/<div class="bento-val">\d+ ([篇张])<\/div>/g, `<div class="bento-val">${totalCount} $1</div>`)
+  .replace(/\d+ 篇(带高清矢量图解|带高清图解|图文|全赛道图文排错|高清离线 PDF|离线 PDF)/g, `${totalCount} 篇$1`);
 if (updatedIndex !== indexHtml) {
   fs.writeFileSync(indexPath, updatedIndex, "utf-8");
   console.log("Updated static card links & total counts in site/index.html");
