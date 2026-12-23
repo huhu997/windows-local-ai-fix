@@ -15,7 +15,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 38 Troubleshooting Guides (Standalone SEO Pages)
+## 40 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -55,6 +55,8 @@
 - [fix-36](https://aifix.us.ci/fixes/fix-36): [AI编程 & MCP] [AI编程/MCP数据库] Cursor / Claude Code 配本地数据库 MCP 报错 ECONNREFUSED ::1 / SQLITE_CANTOPEN 排查
 - [fix-37](https://aifix.us.ci/fixes/fix-37): [漫剧 & 视频] [漫剧/Wan2.2] ComfyUI 跑 Wan2.2 图生视频报错找不到 T5/ClipVision 或 8G~16G 显存卡死排查
 - [fix-38](https://aifix.us.ci/fixes/fix-38): [AI编程 & MCP] [AI编程/MCP配置] VS Code / Cursor 配完 MCP 亮红灯 0 tools / Client closed / UTF-8 BOM 报错排查
+- [fix-39](https://aifix.us.ci/fixes/fix-39): [Ollama] [Ollama/启动报错] Ollama 启动报 could not connect / 11434 端口被占(10013) 或 ollama rm 删模型不释放空间排查
+- [fix-40](https://aifix.us.ci/fixes/fix-40): [AI编程 & MCP] [AI编程/Claude Code] Windows 原生装 Claude Code 报找不到 claude 命令 / npm EPERM 锁死与镜像部署
 
 ## Service Scope & Refund Guarantee
 
