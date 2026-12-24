@@ -18,7 +18,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **40 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **42 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 40 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 42 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -78,6 +78,8 @@
 | 38 | `AI编程/MCP` | VS Code / Cursor 配完 MCP 亮红灯 `0 tools` / `Client closed` / UTF-8 BOM 编码排查 | [fix-38.html](./site/fixes/fix-38.html) |
 | 39 | `Ollama` | Ollama 启动报 `could not connect` / 11434 端口被占(10013) 或 `ollama rm` 删模型不释放空间排查 | [fix-39.html](./site/fixes/fix-39.html) |
 | 40 | `AI编程/MCP` | Windows 原生装 Claude Code 报找不到 `claude` 命令 / npm `EPERM` 锁死与镜像部署 | [fix-40.html](./site/fixes/fix-40.html) |
+| 41 | `ComfyUI` | 24G/48G 显存报碎片假 OOM (`Allocation on device`) 或装新插件覆写 PyTorch CPU 版排查 | [fix-41.html](./site/fixes/fix-41.html) |
+| 42 | `配音/角色` | GPT-SoVITS / CosyVoice 参考音频报错 `torchaudio backend` / `AssertionError` / 中文路径排查 | [fix-42.html](./site/fixes/fix-42.html) |
 
 ---
 
@@ -94,7 +96,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 40 张高清 SVG 图解与 40 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 42 张高清 SVG 图解与 42 个独立详情页）
 ```
 
 ---
