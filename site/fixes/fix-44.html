@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查 | Windows 本地 AI 排错 #44</title>
+  <meta name="description" content="排查扫描件图片 PDF 无文字层、把旧 GBK 文本批量转成无 BOM UTF-8，并直测 Ollama Embedding 返回非空向量数组。 常见报错：切片 0 字 / 检索引用为空 / 中文变成问号乱码 / embeddings empty">
+  <meta name="keywords" content="Cherry Studio,Windows本地AI排错,切片 0 字 / 检索引用为空 / 中文变成问号乱码 / embeddings empty">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0369a1">
+  <link rel="canonical" href="https://aifix.us.ci/fixes/fix-44">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='0' y='0' width='64' height='6' rx='3' fill='%230369a1'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='ui-monospace,Consolas,monospace' font-size='26' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="[本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查">
+  <meta property="og:description" content="排查扫描件图片 PDF 无文字层、把旧 GBK 文本批量转成无 BOM UTF-8，并直测 Ollama Embedding 返回非空向量数组。 常见报错：切片 0 字 / 检索引用为空 / 中文变成问号乱码 / embeddings empty">
+  <meta property="og:url" content="https://aifix.us.ci/fixes/fix-44">
+  <meta property="og:image" content="https://aifix.us.ci/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Windows 本地 AI 环境排错与工具箱",
+          "item": "https://aifix.us.ci/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "#44 Cherry Studio",
+          "item": "https://aifix.us.ci/fixes/fix-44"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "[本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查",
+      "description": "排查扫描件图片 PDF 无文字层、把旧 GBK 文本批量转成无 BOM UTF-8，并直测 Ollama Embedding 返回非空向量数组。 常见报错：切片 0 字 / 检索引用为空 / 中文变成问号乱码 / embeddings empty",
+      "inLanguage": "zh-CN",
+      "url": "https://aifix.us.ci/fixes/fix-44",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Organization",
+        "name": "Windows Local AI Fix"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "[本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "排查扫描件图片 PDF 无文字层、把旧 GBK 文本批量转成无 BOM UTF-8，并直测 Ollama Embedding 返回非空向量数组。 验证标准：Vector length 打印大于 0 的维度数字（如 1024），UTF-8 文档预览中文清晰无乱码（扫描 PDF 请先做 OCR、.doc 另存为 .docx/.md），提问时精准展示原文引用片段。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0369a1;
+      --accent-hover: #075985;
+      --accent-soft: #e0f2fe;
+      --success: #047857;
+      --success-soft: #d1fae5;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-bar: #1e293b;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .accent-strip { height: 3px; background: linear-gradient(90deg, #0c4a6e 0%, #0369a1 55%, #059669 100%); }
+    .topbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+    .brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--text); color: #fff; font-family: var(--font-mono); font-size: 12px; }
+    .nav-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 600; align-items: center; }
+    .nav-cta { background: var(--accent); color: #fff !important; padding: 5px 12px; border-radius: 999px; }
+    .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+
+    .breadcrumb { margin: 22px 0 12px; font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .meta-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .fix-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--surface-subtle); padding: 2px 8px; border-radius: 5px; }
+    .cat-tag { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+    h1 { margin: 0 0 12px; font-size: clamp(20px, 3vw, 26px); line-height: 1.35; }
+    .err-box { font-family: var(--font-mono); font-size: 12.5px; color: var(--danger); background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 7px; padding: 8px 12px; margin-bottom: 14px; word-break: break-word; }
+    .brief { margin: 0 0 16px; color: var(--text-secondary); font-size: 15px; }
+
+    .figure-box { margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .figure-btn { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+    .figure-btn img { display: block; width: 100%; height: auto; }
+    .figure-cap { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 12px; color: var(--text-muted); background: var(--surface-subtle); border-top: 1px solid var(--border); }
+
+    .sec-h2 { margin: 20px 0 8px; font-size: 15.5px; color: var(--text); border-left: 3px solid var(--accent); padding-left: 10px; }
+    .detail-list { margin: 0 0 14px; padding-left: 20px; color: var(--text-secondary); }
+    .detail-list li { margin-bottom: 5px; }
+
+    .code-box { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid #1e293b; background: var(--code-bg); margin: 10px 0; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--code-bar); border-bottom: 1px solid #334155; font-size: 12px; color: #cbd5e1; font-family: var(--font-mono); }
+    .code-bar-left { display: flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
+    .mac-dots { display: inline-flex; gap: 5px; }
+    .mac-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .mac-dots i:nth-child(1) { background: #ef4444; }
+    .mac-dots i:nth-child(2) { background: #f59e0b; }
+    .mac-dots i:nth-child(3) { background: #22c55e; }
+    .copy-btn { background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 3px 10px; font-size: 12px; cursor: pointer; font-family: var(--font-sans); white-space: nowrap; }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #fff; }
+    pre { margin: 0; padding: 13px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--code-text); }
+
+    .verify-box { background: var(--success-soft); border: 1px solid #a7f3d0; color: #065f46; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-weight: 500; }
+
+    .cta-box { background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%); border: 1px solid #bae6fd; border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .cta-box h2 { margin: 0 0 6px; font-size: 16.5px; }
+    .cta-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); }
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tool-promo { background: linear-gradient(135deg, #fffbeb 0%, #ffffff 75%); border: 1px solid #fde68a; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .tool-promo-main { flex: 1 1 360px; }
+    .tool-promo-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .tool-promo h3 { margin: 0 0 4px; font-size: 15.8px; color: var(--text); }
+    .tool-promo p { margin: 0; font-size: 13.2px; color: var(--text-secondary); }
+    .tool-promo-act { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .pager a { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--text); display: block; }
+    .pager a:hover { border-color: var(--accent); text-decoration: none; }
+    .pager small { display: block; color: var(--text-muted); margin-bottom: 3px; }
+    .rel-list { margin: 0; padding-left: 18px; font-size: 14px; }
+    .rel-list li { margin-bottom: 6px; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(15,23,42,0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1000px; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+    .lightbox-head { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+    .lightbox-inner img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+    .footer { border-top: 1px solid var(--border); background: #fff; padding: 20px 0 32px; text-align: center; font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 680px) { .pager { grid-template-columns: 1fr; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="accent-strip" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-badge">AI</span>
+        <span>Windows Local AI Fix</span>
+      </a>
+      <nav class="nav-links" aria-label="导航">
+        <a href="/">← 全部 44 篇排错</a>
+        <a href="/#smart-tools">显存 &amp; 自诊</a>
+        <a href="/tools?from=fix-44" style="color:#92400e;">自媒体工具箱</a>
+        <a class="nav-cta" href="/remote?from=fix-44#booking">1v1 远程解决</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span>Cherry Studio</span>
+      <span>/</span>
+      <span>#fix-44</span>
+    </nav>
+
+    <article class="card">
+      <div class="meta-row">
+        <span class="fix-num">#fix-44</span>
+        <span class="cat-tag">Cherry Studio</span>
+      </div>
+      <h1>[本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查</h1>
+      <div class="err-box">切片 0 字 / 检索引用为空 / 中文变成问号乱码 / embeddings empty</div>
+      <p class="brief">排查扫描件图片 PDF 无文字层、把旧 GBK 文本批量转成无 BOM UTF-8，并直测 Ollama Embedding 返回非空向量数组。</p>
+
+      
+      <figure class="figure-box">
+        <button type="button" class="figure-btn" id="zoomBtn" data-src="../images/fix-44-rag-pdf-gbk-empty.svg" data-cap="图解：Cherry Studio 与 Dify 本地知识库上传 PDF 或 txt 检索空白与乱码排查图">
+          <img src="../images/fix-44-rag-pdf-gbk-empty.svg" alt="图解：Cherry Studio 与 Dify 本地知识库上传 PDF 或 txt 检索空白与乱码排查图" width="880" height="340" loading="eager">
+        </button>
+        <figcaption class="figure-cap">
+          <span>图解：Cherry Studio 与 Dify 本地知识库上传 PDF 或 txt 检索空白与乱码排查图</span>
+          <span>点击图解放大查看</span>
+        </figcaption>
+      </figure>
+
+      <h2 class="sec-h2">一、触发症状（含原始英文报错）</h2>
+      <ul class="detail-list">
+        <li>上传 PDF 或 Word 后界面显示完成，但提问时完全检索不到原文、模型开始自由胡编。</li><li>导入 Windows 本地老旧 .txt / .csv 资料后，知识库预览片段中文全变成问号或方块乱码。</li>
+      </ul>
+
+      <h2 class="sec-h2">二、核心原因</h2>
+      <ul class="detail-list">
+        <li>PDF 属于纯图片扫描件或加密文件，未经过 OCR 提取不出任何可检索文字层；旧版 .doc 格式也常解析失败。</li><li>Windows 老文本文件多为 ANSI/GBK 编码，与知识库默认 UTF-8 解析冲突；或本地 Ollama 未正确拉起 Embedding 模型返回空向量。</li>
+      </ul>
+
+      <h2 class="sec-h2">三、分步解决命令（点击右上角一键复制）</h2>
+      
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 1. 批量把老旧 ANSI/GBK 的 .txt 文件无损另存为无 BOM UTF-8（不覆盖原文件）</span></span>
+          <button type="button" class="copy-btn" data-step-idx="0">复制命令</button>
+        </div>
+        <pre><code>New-Item -ItemType Directory -Path &quot;.\utf8_docs&quot; -Force | Out-Null
+Get-ChildItem &quot;.\*.txt&quot; | ForEach-Object { $c = [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::GetEncoding(936)); [IO.File]::WriteAllText(&quot;.\utf8_docs\$($_.Name)&quot;, $c, [Text.UTF8Encoding]::new($false)) }</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 2. 确认 Ollama 已装好专用嵌入模型（如 bge-m3）且处于可用状态</span></span>
+          <button type="button" class="copy-btn" data-step-idx="1">复制命令</button>
+        </div>
+        <pre><code>ollama list | Select-String -Pattern &quot;bge|embed|nomic&quot;</code></pre>
+      </div>
+      <div class="code-box">
+        <div class="code-bar">
+          <span class="code-bar-left"><span class="mac-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>PowerShell — 3. 直测本机 Embedding 接口是否返回非空向量数组及维度（如 1024）</span></span>
+          <button type="button" class="copy-btn" data-step-idx="2">复制命令</button>
+        </div>
+        <pre><code>$r = Invoke-RestMethod -Uri &quot;http://127.0.0.1:11434/api/embeddings&quot; -Method Post -ContentType &quot;application/json&quot; -Body &#39;{&quot;model&quot;:&quot;bge-m3&quot;,&quot;prompt&quot;:&quot;本地知识库测试&quot;}&#39;
+&quot;Vector length: $($r.embedding.Count)&quot;</code></pre>
+      </div>
+
+      <h2 class="sec-h2">四、验证成功标准</h2>
+      <div class="verify-box">Vector length 打印大于 0 的维度数字（如 1024），UTF-8 文档预览中文清晰无乱码（扫描 PDF 请先做 OCR、.doc 另存为 .docx/.md），提问时精准展示原文引用片段。</div>
+    </article>
+
+    <section class="cta-box">
+      <h2>还卡在这一步？3 种省事工具直接用</h2>
+      <p>先下载只读体检脚本排查硬件与环境变量；需要省事离线包或 15~30 分钟一次性跑通，可按需选择：</p>
+      <div class="cta-btns">
+        <a class="btn btn-secondary" href="../downloads/check-ai-env.bat" download="check-ai-env.bat">下载体检脚本 check-ai-env.bat</a>
+        <a class="btn btn-secondary" href="https://pan.quark.cn/s/e7aa2368122e" target="_blank" rel="noopener noreferrer">免费领 5GB+ 省事资料包（夸克）</a>
+        <a class="btn btn-primary" href="/remote?from=fix-44#booking">1v1 远程跑通（自动带入 #fix-44）</a>
+        
+        <button type="button" class="btn btn-secondary" id="copyPageUrlBtn">复制本页链接</button>
+      </div>
+    </section>
+
+    <section class="tool-promo">
+      <div class="tool-promo-main">
+        <span class="tool-promo-badge">🔥 创作者破冰神器 · 零年费断网可用</span>
+        <h3>顺手发公众号 / 小红书？双平台一键排版制卡器永久买断（¥9.9）</h3>
+        <p>单文件离线 HTML 浏览器双击即开：公众号富文本一键粘贴 + 小红书 1080×1440 3:4 超清无水印卡片导出，附赠 5 套去 AI 味拆卡指令库，告别 ¥199/年排版会员。</p>
+      </div>
+      <div class="tool-promo-act">
+        <a class="btn btn-primary" href="/tools?from=fix-44#layout-card">查看 ¥9.9 永久版 &rarr;</a>
+        <a class="btn btn-secondary" href="/tools?from=fix-44">全部小工具</a>
+      </div>
+    </section>
+
+    
+    <section class="card related-card">
+      <h2 class="sec-h2">同分类相关排错（Cherry Studio）</h2>
+      <ul class="rel-list">
+        <li><a href="/fixes/fix-09">#09 [Cherry Studio] 接入本地 Ollama 报错 Connection Refused / 局域网无法访问（OLLAMA_HOST=0.0.0.0 配置）</a></li><li><a href="/fixes/fix-10">#10 [本地知识库] 普通电脑用 Cherry Studio + Ollama 搭本地知识库，嵌入模型（Embedding）报错与维度不匹配排查</a></li><li><a href="/fixes/fix-24">#24 [Cherry Studio/MCP] Windows 配置内置 MCP 工具报 Failed to install uv / bun 或启动超时解决</a></li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="上下篇导航">
+      <div><a href="/fixes/fix-43"><small>← 上一篇 (#43)</small>[ComfyUI/日志排查] 黑框报错滚屏一闪而过怎么看？定位 comfyui.log 末尾栈与常见红字 3 步速查</a></div>
+      <div><a href="/remote?from=fix-44#booking"><small>直达服务 →</small>预约 1v1 安全远程排错</a></div>
+    </nav>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lbCap">图解预览</span>
+        <button type="button" id="lbClose" class="btn btn-secondary" style="padding:3px 10px;font-size:12px;">关闭 (ESC)</button>
+      </div>
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="/">返回首页（44 篇排查库）</a> ·
+      <a href="/tools?from=fix-44">自媒体小工具商店</a> ·
+      <a href="/remote?from=fix-44#booking">1v1 远程排错</a> ·
+      <a href="https://github.com/huhu997/windows-local-ai-fix/issues" target="_blank" rel="noopener noreferrer">GitHub 开源 Issue 档案</a> ·
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+  </footer>
+
+  <script>
+    const STEPS_CODE = ["New-Item -ItemType Directory -Path \".\\utf8_docs\" -Force | Out-Null\nGet-ChildItem \".\\*.txt\" | ForEach-Object { $c = [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::GetEncoding(936)); [IO.File]::WriteAllText(\".\\utf8_docs\\$($_.Name)\", $c, [Text.UTF8Encoding]::new($false)) }","ollama list | Select-String -Pattern \"bge|embed|nomic\"","$r = Invoke-RestMethod -Uri \"http://127.0.0.1:11434/api/embeddings\" -Method Post -ContentType \"application/json\" -Body '{\"model\":\"bge-m3\",\"prompt\":\"本地知识库测试\"}'\n\"Vector length: $($r.embedding.Count)\""];
+    const ANALYTICS_CFG = {"cfBeaconToken":"","clarityId":""};
+
+    function copyStr(text, btn, okLabel) {
+      function done() {
+        const old = btn.textContent;
+        btn.textContent = okLabel;
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+      } else { fallback(text, done); }
+    }
+    function fallback(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-step-idx"), 10);
+        if (STEPS_CODE[idx] !== undefined) copyStr(STEPS_CODE[idx], btn, "已复制 ✓");
+      });
+    });
+
+    const copyUrlBtn = document.getElementById("copyPageUrlBtn");
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener("click", () => copyStr(window.location.href, copyUrlBtn, "已复制链接 ✓"));
+    }
+
+    const zoomBtn = document.getElementById("zoomBtn");
+    const lb = document.getElementById("lightbox");
+    if (zoomBtn && lb) {
+      zoomBtn.addEventListener("click", () => {
+        document.getElementById("lbImg").src = zoomBtn.getAttribute("data-src");
+        document.getElementById("lbCap").textContent = zoomBtn.getAttribute("data-cap");
+        lb.classList.add("open");
+      });
+      document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+    }
+
+    if (ANALYTICS_CFG.cfBeaconToken && ANALYTICS_CFG.cfBeaconToken.trim()) {
+      const s = document.createElement("script");
+      s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: ANALYTICS_CFG.cfBeaconToken.trim() }));
+      document.head.appendChild(s);
+    }
+  </script>
+</body>
+</html>
