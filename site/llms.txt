@@ -15,7 +15,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 44 Troubleshooting Guides (Standalone SEO Pages)
+## 46 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -61,6 +61,8 @@
 - [fix-42](https://aifix.us.ci/fixes/fix-42): [配音 & 角色一致] [配音克隆/参考音频] GPT-SoVITS / CosyVoice 参考音频报错 torchaudio backend / AssertionError / 中文路径排查
 - [fix-43](https://aifix.us.ci/fixes/fix-43): [ComfyUI] [ComfyUI/日志排查] 黑框报错滚屏一闪而过怎么看？定位 comfyui.log 末尾栈与常见红字 3 步速查
 - [fix-44](https://aifix.us.ci/fixes/fix-44): [Cherry Studio] [本地知识库/PDF解析] Cherry Studio / Dify 上传 PDF 或 TXT 后检索空白、回答胡编或乱码排查
+- [fix-45](https://aifix.us.ci/fixes/fix-45): [ComfyUI] [ComfyUI/大图高清修复] 高清放大 / Tiled Diffusion 报 CUDA OOM 与接缝格子纹排查修复
+- [fix-46](https://aifix.us.ci/fixes/fix-46): [AI编程 & MCP] [AI编程/Claude Code] 接第三方兼容 API 或本地 Ollama 报 401/404 Invalid API Key 与不读 settings.json 排查
 
 ## Service Scope & Refund Guarantee
 

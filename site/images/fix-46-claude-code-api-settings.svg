@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Windows Claude Code 接入第三方 API 或本地 Ollama 报 401 404 与环境变量覆盖排查图">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="880" height="340" rx="14" fill="#f8fafc"/>
+  <rect x="24" y="20" width="84" height="24" rx="12" fill="#fef3c7"/>
+  <text x="66" y="36" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#b45309">#fix-46</text>
+  <text x="120" y="37" class="sans" font-size="16.5" font-weight="700" fill="#0f172a">Claude Code 接兼容 API / Ollama 报 401/404 与不读 settings.json 排查</text>
+  <text x="24" y="60" class="sans" font-size="12.5" fill="#64748b">常见隐患：Windows 残留环境变量抢跑覆盖了 settings.json、BASE_URL 多写了 /v1，或默认模型名未映射。</text>
+
+  <rect x="24" y="82" width="260" height="232" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="154" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b91c1c">1. 接 API 常见红字报错</text>
+  <rect x="38" y="122" width="232" height="58" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="142" class="mono" font-size="10.2" font-weight="700" fill="#991b1b">401 Invalid API key</text>
+  <text x="48" y="160" class="sans" font-size="11.5" fill="#475569">改了 settings.json 却还是旧 Key</text>
+  <text x="48" y="174" class="sans" font-size="11" fill="#64748b">系统变量里曾 setx 过旧的 ANTHROPIC*</text>
+  <rect x="38" y="190" width="232" height="56" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="48" y="210" class="mono" font-size="10.2" font-weight="700" fill="#991b1b">404 Not Found / model invalid</text>
+  <text x="48" y="229" class="sans" font-size="11.5" fill="#475569">BASE_URL 尾缀多写 /v1 或缺模型映射</text>
+  <rect x="38" y="256" width="232" height="42" rx="7" fill="#fee2e2"/>
+  <text x="154" y="281" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#991b1b">settings.json 含 BOM 也会静默失效</text>
+
+  <rect x="310" y="82" width="260" height="232" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+  <text x="440" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#b45309">2. 清冲突变量 + 验配置</text>
+  <rect x="324" y="122" width="232" height="60" rx="7" fill="#0f172a"/>
+  <text x="334" y="140" class="mono" font-size="10" fill="#38bdf8"># 查系统残留 ANTHROPIC* 变量</text>
+  <text x="334" y="156" class="mono" font-size="9.6" fill="#e2e8f0">Get-ChildItem Env:ANTHROPIC*</text>
+  <text x="334" y="172" class="mono" font-size="9.4" fill="#e2e8f0">ConvertFrom-Json 校验 settings.json</text>
+  <rect x="324" y="192" width="232" height="54" rx="7" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="334" y="212" class="sans" font-size="12" font-weight="700" fill="#92400e">对齐模型名与接口尾缀</text>
+  <text x="334" y="231" class="sans" font-size="11.5" fill="#475569">按接口文档写全 BASE_URL 与 MODEL</text>
+  <rect x="324" y="256" width="232" height="42" rx="7" fill="#fef3c7"/>
+  <text x="440" y="281" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#92400e">无 BOM UTF-8 写入 .claude\settings.json</text>
+
+  <rect x="596" y="82" width="260" height="232" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="726" y="106" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#047857">3. 终端探测连通再进 CLI</text>
+  <rect x="610" y="122" width="232" height="60" rx="7" fill="#0f172a"/>
+  <text x="620" y="140" class="mono" font-size="10" fill="#38bdf8"># 直测本地 Ollama / 兼容接口可达</text>
+  <text x="620" y="156" class="mono" font-size="9.4" fill="#e2e8f0">Invoke-RestMethod</text>
+  <text x="620" y="172" class="mono" font-size="9.4" fill="#e2e8f0">http://127.0.0.1:11434/api/tags</text>
+  <rect x="610" y="192" width="232" height="54" rx="7" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="620" y="212" class="sans" font-size="12" font-weight="700" fill="#065f46">仅使用合法合规官方/自建源</text>
+  <text x="620" y="231" class="sans" font-size="11.5" fill="#475569">本地推荐 Ollama 0.14+ 直连 Anthropic</text>
+  <rect x="610" y="256" width="232" height="42" rx="7" fill="#d1fae5"/>
+  <text x="726" y="281" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#065f46">✓ claude 正常对话并返回代码</text>
+</svg>
