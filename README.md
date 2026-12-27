@@ -20,7 +20,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **46 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **48 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 46 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 48 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -86,6 +86,8 @@
 | 44 | `CherryStudio` | 本地知识库上传 PDF / TXT 后检索空白、回答胡编或中文乱码排查 | [在线图解 fix-44](https://aifix.us.ci/fixes/fix-44) |
 | 45 | `ComfyUI` | 高清放大 / Tiled Diffusion 报 CUDA OOM 与接缝格子纹排查修复 | [在线图解 fix-45](https://aifix.us.ci/fixes/fix-45) |
 | 46 | `AI编程/MCP` | Claude Code 接第三方兼容 API 或本地 Ollama 报 `401/404` 与不读 `settings.json` 排查 | [在线图解 fix-46](https://aifix.us.ci/fixes/fix-46) |
+| 47 | `漫剧/视频` | ComfyUI 加载 Wan2.2 双专家 GGUF 报架构不支持或第二阶段采样器卡死显存排查 | [在线图解 fix-47](https://aifix.us.ci/fixes/fix-47) |
+| 48 | `配音/角色` | GPT-SoVITS FunASR 离线打标报错或训练报 `CUDA device-side assert` / `FP16 NaN` 排查修复 | [在线图解 fix-48](https://aifix.us.ci/fixes/fix-48) |
 
 ---
 
@@ -102,7 +104,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 46 张高清 SVG 图解与 46 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 48 张高清 SVG 图解与 48 个独立详情页）
 ```
 
 ---
