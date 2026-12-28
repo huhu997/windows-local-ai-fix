@@ -15,7 +15,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 48 Troubleshooting Guides (Standalone SEO Pages)
+## 50 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -65,6 +65,8 @@
 - [fix-46](https://aifix.us.ci/fixes/fix-46): [AI编程 & MCP] [AI编程/Claude Code] 接第三方兼容 API 或本地 Ollama 报 401/404 Invalid API Key 与不读 settings.json 排查
 - [fix-47](https://aifix.us.ci/fixes/fix-47): [漫剧 & 视频] [漫剧/Wan2.2 GGUF] ComfyUI 加载 Wan2.2 双专家 GGUF 报架构不支持或第二阶段采样器卡死显存排查
 - [fix-48](https://aifix.us.ci/fixes/fix-48): [配音 & 角色一致] [配音克隆/GPT-SoVITS] FunASR 离线打标报错 / 训练报 CUDA device-side assert 或 FP16 NaN 排查修复
+- [fix-49](https://aifix.us.ci/fixes/fix-49): [ComfyUI] [ComfyUI/联动Ollama] ComfyUI 接 Ollama 看图反推提示词后生图爆显存 OOM 或显存不释放排查
+- [fix-50](https://aifix.us.ci/fixes/fix-50): [AI编程 & MCP] [AI编程/Codex] Windows Codex 客户端升级卡死在「完成 Windows 设置」/ OAuth 授权转圈与 config.toml 异常排查
 
 ## Service Scope & Refund Guarantee
 
