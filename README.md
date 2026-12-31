@@ -20,7 +20,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **54 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **56 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 54 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 56 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -94,6 +94,8 @@
 | 52 | `AI编程/MCP` | Windows 配置 OpenCode 接本地 Ollama 报模型未识别、上下文溢出与连接失败排查 | [在线图解 fix-52](https://aifix.us.ci/fixes/fix-52) |
 | 53 | `Ollama` | Ollama 程序本体强制装在 C 盘 `AppData` 占满数 GB 与升级还原回 C 盘排查（`/DIR`） | [在线图解 fix-53](https://aifix.us.ci/fixes/fix-53) |
 | 54 | `AI编程/MCP` | Claude Code 报错先跑 `claude doctor`：企业证书 `NODE_EXTRA_CA_CERTS` 与引导卡死排查 | [在线图解 fix-54](https://aifix.us.ci/fixes/fix-54) |
+| 55 | `漫剧/视频` | MAGI-2 / Wan2GP 报 Profile OOM、`torch.compile` 爆显存与提交内存溢出排查 | [在线图解 fix-55](https://aifix.us.ci/fixes/fix-55) |
+| 56 | `AI编程/MCP` | Claude Code 终端报错 `403 / 503`、`Socket closed` 长流断连与终端代理排查 | [在线图解 fix-56](https://aifix.us.ci/fixes/fix-56) |
 
 ---
 
@@ -110,7 +112,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 54 张高清 SVG 图解与 54 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 56 张高清 SVG 图解与 56 个独立详情页）
 ```
 
 ---

@@ -15,7 +15,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 54 Troubleshooting Guides (Standalone SEO Pages)
+## 56 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -71,6 +71,8 @@
 - [fix-52](https://aifix.us.ci/fixes/fix-52): [AI编程 & MCP] [AI编程/OpenCode] Windows 配置 OpenCode 接本地 Ollama 报模型未识别、上下文溢出与连接失败排查
 - [fix-53](https://aifix.us.ci/fixes/fix-53): [Ollama] [Ollama/本体装出C盘] Ollama 程序本体强制装在 C 盘 AppData 占满数 GB 与升级还装回 C 盘排查
 - [fix-54](https://aifix.us.ci/fixes/fix-54): [AI编程 & MCP] [AI编程/Claude Code] 报错先跑 claude doctor：公司证书 SELF_SIGNED_CERT、Onboarding 卡死与调试日志排查
+- [fix-55](https://aifix.us.ci/fixes/fix-55): [漫剧 & 视频] [漫剧/MAGI-2 & Wan2GP] 低显存跑 MAGI-2 / Wan2GP 报 Profile 选错 OOM、torch.compile 爆显存与内存提交上限排查
+- [fix-56](https://aifix.us.ci/fixes/fix-56): [AI编程 & MCP] [AI编程/Claude Code] 终端报错 403 / 503 与 Socket closed 长流断连、代理只通浏览器不通终端排查
 
 ## Service Scope & Refund Guarantee
 
