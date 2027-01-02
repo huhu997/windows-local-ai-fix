@@ -11,3 +11,9 @@
   Content-Type: application/octet-stream
   Content-Disposition: attachment
   Cache-Control: public, max-age=86400
+
+https://windows-local-ai-fix.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://aiassist.bot.cd/*
+  X-Robots-Tag: noindex, nofollow
