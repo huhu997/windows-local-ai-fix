@@ -15,7 +15,7 @@
 - [move-ollama-models.bat](https://aifix.us.ci/downloads/move-ollama-models.bat): Safely copy Ollama models off C: drive via `robocopy` and set `OLLAMA_MODELS` without deleting source files.
 - [set-pip-mirror.bat](https://aifix.us.ci/downloads/set-pip-mirror.bat): Switch pip PyPI index between Tsinghua, Aliyun, and official default.
 
-## 58 Troubleshooting Guides (Standalone SEO Pages)
+## 60 Troubleshooting Guides (Standalone SEO Pages)
 
 - [fix-01](https://aifix.us.ci/fixes/fix-01): [Ollama] [Ollama] Windows 模型默认装在 C 盘爆满怎么迁移到 D 盘（OLLAMA_MODELS 不生效解决）
 - [fix-02](https://aifix.us.ci/fixes/fix-02): [Ollama] [Ollama] 拉取模型下载速度慢/断流/报错 EOF 或 connection reset 解决方法
@@ -75,6 +75,8 @@
 - [fix-56](https://aifix.us.ci/fixes/fix-56): [AI编程 & MCP] [AI编程/Claude Code] 终端报错 403 / 503 与 Socket closed 长流断连、代理只通浏览器不通终端排查
 - [fix-57](https://aifix.us.ci/fixes/fix-57): [数字人口播] [数字人口播/InfiniteTalk] ComfyUI 跑 InfiniteTalk 报 wav2vec2 output_attentions SDPA 冲突与显存 OOM 排查
 - [fix-58](https://aifix.us.ci/fixes/fix-58): [AI编程 & MCP] [AI编程/Claude Code] Windows 配 Hook 与 .sh 报 Permission denied / bad interpreter (\r) 及路径转义排查
+- [fix-59](https://aifix.us.ci/fixes/fix-59): [Ollama] [Ollama/本地API] 浏览器插件(Page Assist)/前端调用 Ollama 本地 API 报 403 Forbidden (CORS) 与 /v1 接口 404 排查
+- [fix-60](https://aifix.us.ci/fixes/fix-60): [ComfyUI] [ComfyUI/Git节点安装] Windows 用 git clone 或 Manager 装插件报 Filename too long / dubious ownership / schannel 握手失败排查
 
 ## Service Scope & Refund Guarantee
 

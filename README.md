@@ -20,7 +20,7 @@
 
 1. **纯官方合规思路**：全部方案基于 NVIDIA、PyTorch、Ollama、Git、清华/阿里云 PyPI 等官方或合规开源渠道，不含任何违规、盗版或绕过代理内容。
 2. **脚本开源可审查**：所有 `.bat` 脚本均为纯文本 UTF-8 + CRLF，右键记事本即可逐行查看源码，**绝不自动删除用户文件、绝不修改高危注册表、绝不调用 Win11 已废弃的 `wmic`**。
-3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **58 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
+3. **直击高频真实报错**：聚焦 Windows 独显与打工人最常踩的 **60 个坑**（覆盖大模型、WebUI/LM Studio/Dify、生图、漫剧视频、声音克隆、角色一致、数字人口播、AI 编程 MCP 与本地知识库），每条均配有**高清矢量流程图解**、原始英文报错、核心原因、可直接复制的命令与验证标准。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 58 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
+## 60 大高频报错排查直达表（`docs/` + 独立站点详情页，全篇配高清图解）
 
 | # | 分类 | 高频报错主题 | 文档直达 |
 | :-: | :--- | :--- | :--- |
@@ -98,6 +98,8 @@
 | 56 | `AI编程/MCP` | Claude Code 终端报错 `403 / 503`、`Socket closed` 长流断连与终端代理排查 | [在线图解 fix-56](https://aifix.us.ci/fixes/fix-56) |
 | 57 | `数字人口播` | ComfyUI 跑 InfiniteTalk 报 `wav2vec2 output_attentions` SDPA 冲突与显存 OOM 排查 | [在线图解 fix-57](https://aifix.us.ci/fixes/fix-57) |
 | 58 | `AI编程/MCP` | Windows 配 Claude Code Hook 与 `.sh` 报 `Permission denied` / `\r` 换行及 Git Bash 路径排查 | [在线图解 fix-58](https://aifix.us.ci/fixes/fix-58) |
+| 59 | `Ollama` | 浏览器插件/前端调用 Ollama 本地 API 报 `403 Forbidden (CORS)` 与 `/v1` 接口 `404` 排查 | [在线图解 fix-59](https://aifix.us.ci/fixes/fix-59) |
+| 60 | `ComfyUI` | Windows 用 `git clone`/Manager 装插件报 `Filename too long` / `dubious ownership` / `schannel` 排查 | [在线图解 fix-60](https://aifix.us.ci/fixes/fix-60) |
 
 ---
 
@@ -114,7 +116,7 @@ windows-local-ai-fix/
 ├── scripts/                 # 3 个 Windows 排错脚本 + Issue 批量发布脚本
 ├── docs/                    # 8 份深度排错文档（配高清图解）
 ├── issues/                  # 结构化 SEO GitHub Issue 模板数据
-└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 58 张高清 SVG 图解与 58 个独立详情页）
+└── site/                    # Cloudflare Pages 零外部依赖静态镜像站（含 60 张高清 SVG 图解与 60 个独立详情页）
 ```
 
 ---
